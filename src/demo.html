@@ -42,7 +42,7 @@ img,svg{max-width:100%}
 @media (max-width:820px){.nav{display:none}.hdr{height:64px;padding:0 16px;gap:12px}.announce{font-size:11px;padding:9px 8px}}
 
 /* ---------- common ---------- */
-.wrap{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 20px 30px}
 .screen{display:none}.screen.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
@@ -97,6 +97,69 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
 .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .ph.k-mjacket,.ph.k-mpantsf,.ph.k-mpantsb{aspect-ratio:671/900;border-radius:4px}
 .viewtog{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.ph.k-mjackethood,.ph.k-mjacketpuffy{aspect-ratio:671/900;border-radius:4px}
+.stage .ph.k-mjackethood,.stage .ph.k-mjacketpuffy{width:min(100%,350px)}
+.stage.two .ph.k-mjackethood,.stage.two .ph.k-mjacketpuffy{width:min(100%,280px)}
+/* who are you */
+.who{background:var(--paper-2);border-radius:4px;padding:12px 14px;margin:0 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.who .q{font-weight:600}
+.who .note2{flex-basis:100%;font-size:12px;color:var(--ink-2)}
+.lc .plain{font-size:12px;color:#333;margin-top:6px;background:var(--tip-bg);border-radius:3px;padding:5px 7px}
+/* refine */
+.refine{margin-top:12px}
+.refine .row{align-items:center}
+.refine input{flex:1;min-width:180px}
+/* pick your hides */
+.hidesgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:22px}
+@media (max-width:900px){.hidesgrid{grid-template-columns:1fr;padding:16px}}
+.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hlist.big{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.hd{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:8px;display:block;width:100%}
+.hd.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hd svg{width:100%;height:auto;display:block}
+.hd .id{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.hd .sz{font-size:13px;font-weight:600}
+.hd .mk{font-size:10px;color:var(--warn)}
+.hd .ck{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;border:1.5px solid #bbb;background:#fff;display:grid;place-items:center;font-size:12px;color:#fff}
+.hd.on .ck{background:var(--ink);border-color:var(--ink)}
+.hd .best{position:absolute;top:8px;left:8px;background:var(--announce);font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px}
+.savebar{height:10px;background:#e3e1da;border-radius:5px;overflow:hidden;margin:6px 0}
+.savebar i{display:block;height:100%;background:var(--ink)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cmp2>div{border:1px solid var(--line);border-radius:4px;padding:10px;background:#fff}
+.cmp2 .n{font-size:26px;font-weight:700;line-height:1.1}
+.cmp2 .win{border-color:var(--ink)}
+/* chat */
+.chatfab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;background:var(--header);color:#fff;border:0;border-radius:28px;padding:0 18px 0 14px;height:52px;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.chatfab svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chattease{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:35;background:#fff;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.14);padding:10px 12px;font-size:13px;border-radius:10px;max-width:240px;display:none}
+.chattease.on{display:block}
+.chat{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:36;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 120px));background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.chat .ch{background:var(--header);color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.chat .ch b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;display:block}
+.chat .ch span{font-size:11px;opacity:.8}
+.chat .ch .x{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;line-height:1;min-width:36px;min-height:36px}
+.chat .hum{background:var(--announce);color:#222;border:0;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;text-align:center;width:100%}
+.chat .body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#faf9f6;-webkit-overflow-scrolling:touch}
+.msg{max-width:86%;padding:9px 11px;border-radius:12px;font-size:13px;line-height:1.4}
+.msg.bot,.msg.human{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.me{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.msg.sys{align-self:stretch;max-width:100%;background:var(--tip-bg);border:1px solid #d6dca3;font-size:12px}
+.msg .who2{display:block;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.msg.human .who2{color:var(--ok)}
+.msg .cards2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.msg .lcard{border:1px solid var(--line);border-radius:6px;padding:6px;text-align:left;background:#fff;font-size:11px}
+.msg .lcard .ph{border-radius:4px;margin-bottom:4px}
+.msg .lcard b{display:block;font-size:11px}
+.msg .act{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.chat .quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);background:#fff;-webkit-overflow-scrolling:touch}
+.chat .quick button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:16px;padding:7px 11px;font-size:12px;color:var(--ink-2)}
+.chat form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.chat form input{flex:1;border-width:1px;border-radius:18px;padding:9px 12px}
+.chat form button{border:0;background:var(--ink);color:#fff;border-radius:18px;padding:0 14px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.pow{max-width:1100px;margin:0 auto;padding:0 20px 90px;font-size:11px;color:var(--ink-3);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.pow b{font-weight:600;color:var(--ink-2);letter-spacing:.06em}
 .ph.k-hide .b{background-image:var(--img-hide);background-size:cover;filter:grayscale(1) brightness(1.62) contrast(1.06)}
 .ph.k-hide .t{-webkit-mask-image:none;mask-image:none;background-size:cover}
 .ph.live .b{filter:none}.ph.live .t,.ph.live .g{display:none}
@@ -361,6 +424,7 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
   </ol>
 
   <div class="step" data-step="1">
+    <div class="who" id="who"></div>
     <div class="cards" id="leatherList"></div>
     <div class="stepnav"><div class="muted" id="pickSummary">Tap a color to see it on the hide.</div><button class="btn auto" id="pickGo" onclick="goStep(2)" hidden>Continue ›</button></div>
   </div>
@@ -411,6 +475,7 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
         </div>
         <div class="cap3" id="cap3"></div>
         <div class="viewtog" id="viewtog"></div>
+        <div class="refine" id="refine"></div>
         <p class="lbl" style="margin-top:16px">Change the leather</p>
         <div id="sw3"></div>
         <div class="muted" style="margin-top:6px">Only leathers in stock. Tap to see it in that color.</div>
@@ -465,6 +530,19 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
   </div>
 </section>
 
+<!-- ============ PICK YOUR HIDES ============ -->
+<section class="screen" data-screen="hides">
+  <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t" id="hTitle">Pick your hides</span><span class="ld">LD</span></div>
+  <div class="frame hidesgrid">
+    <div>
+      <div class="hero" style="margin-bottom:10px"><div><h2 class="h2">Every hide in the lot, measured and photographed</h2><div class="muted">No two hides are the same. Choose the exact ones that ship to you, so you know what arrives and you waste less.</div></div><div class="chips" id="hView"></div></div>
+      <div class="hlist" id="hList"></div>
+      <div class="muted" style="margin-top:10px" id="hFoot"></div>
+    </div>
+    <div id="hSum"></div>
+  </div>
+</section>
+
 <!-- ============ SCREEN 5 · CUSTOM PROJECT ============ -->
 <section class="screen" data-screen="project">
   <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t">Custom project</span><span class="ld">LD</span></div>
@@ -492,6 +570,17 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
 </section>
 
 </main>
+<div class="pow"><span>AI images are generated from District's own leather photos. Hide counts come from District's tables and the measured hides in each lot. A District specialist is always one tap away.</span><b>Powered by Sumac</b></div>
+
+<button class="chatfab" id="chatFab" onclick="Chat.open()" aria-label="Ask District"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask District</button>
+<div class="chattease" id="chatTease"></div>
+<div class="chat" id="chat" role="dialog" aria-label="District assistant">
+  <div class="ch"><div><b id="chatName">District assistant · AI</b><span id="chatSub">Trained on District's leather guide and stock</span></div><button class="x" onclick="Chat.close()" aria-label="Close">×</button></div>
+  <button class="hum" id="chatHum" onclick="Chat.handoff('asked')">Talk to a person at District</button>
+  <div class="body" id="chatBody"></div>
+  <div class="quick" id="chatQuick"></div>
+  <form onsubmit="Chat.send();return false"><input type="text" id="chatIn" placeholder="Ask about leather, hides, your project" autocomplete="off"><button>Send</button></form>
+</div>
 
 
 <div class="toast" id="toast"></div>
@@ -514,15 +603,15 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
 /* Real District leathers. Prices and specs for Nappa Lamb, Bambino Cow Lightweight and New England Thin Cow come from
    their site (brief). Kid Skin Goat and Semi-Aniline Cow prices, lots, stock and hide ranges are examples to confirm. */
 const LEATHERS={
-  nappa:{key:'nappa',name:'Italian Nappa Lamb',short:'Nappa Lamb',price:64.99,unit:'per hide',thick:'0.8 mm · 1.5 oz',drape:5,stretch:'Slight',low:6,high:9,avg:8,kind:'lamb',lot:214,stock:14,useful:90,wsq:.045,reviews:122,tag:'Supple | Smooth | Buttery',best:'Jackets, pants, linings, soft bags',
+  nappa:{key:'nappa',plain:'Soft and thin, like a glove. The easiest one to start with.',name:'Italian Nappa Lamb',short:'Nappa Lamb',price:64.99,unit:'per hide',thick:'0.8 mm · 1.5 oz',drape:5,stretch:'Slight',low:6,high:9,avg:8,kind:'lamb',lot:214,stock:14,useful:90,wsq:.045,reviews:122,tag:'Supple | Smooth | Buttery',best:'Jackets, pants, linings, soft bags',
     colors:[['Black','#1b1b1d'],['Off White','#e6e1d6'],['Navy','#1f2b45'],['Cognac','#8b4a22'],['Camel','#b48b57'],['Burgundy','#5e1e2a'],['Forest','#214032'],['Grey','#6f7075'],['Blush','#c89aa0'],['Red','#9b1c22']]},
-  goat:{key:'goat',name:'Kid Skin Goat',short:'Kid Goat',price:54.99,unit:'per hide',thick:'0.7 mm · 1.75 oz',drape:4,stretch:'Slight',low:5,high:7,avg:6,kind:'lamb',lot:233,stock:22,useful:75,wsq:.04,reviews:36,tag:'Fine grain | Strong | Light',best:'Jackets, skirts, small bags, gloves',
+  goat:{key:'goat',plain:'Light but strong. Good for small pieces and skirts.',name:'Kid Skin Goat',short:'Kid Goat',price:54.99,unit:'per hide',thick:'0.7 mm · 1.75 oz',drape:4,stretch:'Slight',low:5,high:7,avg:6,kind:'lamb',lot:233,stock:22,useful:75,wsq:.04,reviews:36,tag:'Fine grain | Strong | Light',best:'Jackets, skirts, small bags, gloves',
     colors:[['Black','#1b1b1d'],['Cognac','#8b4a22'],['Tan','#b48b57'],['Navy','#1f2b45'],['Oxblood','#5e1e2a']]},
-  bambino:{key:'bambino',name:'Bambino Cow · Lightweight',short:'Bambino Cow',price:499.99,unit:'full hide',thick:'1.2 mm · 2–3 oz',drape:2,stretch:'None',low:32,high:40,avg:36,half:18,kind:'cow',lot:188,stock:6,useful:210,wsq:.067,reviews:41,tag:'Light | Structured | Full hides',best:'Structured pants, coats, bags',
+  bambino:{key:'bambino',plain:'Stiffer, keeps its shape. One big hide instead of many small ones.',name:'Bambino Cow · Lightweight',short:'Bambino Cow',price:499.99,unit:'full hide',thick:'1.2 mm · 2–3 oz',drape:2,stretch:'None',low:32,high:40,avg:36,half:18,kind:'cow',lot:188,stock:6,useful:210,wsq:.067,reviews:41,tag:'Light | Structured | Full hides',best:'Structured pants, coats, bags',
     colors:[['Dark Brown','#452718'],['Black','#1b1b1d'],['Cognac','#8b4a22'],['Tan','#b48b57']]},
-  newengland:{key:'newengland',name:'New England Thin Garment Weight Cow',short:'NE Thin Cow',price:529.99,unit:'full hide',thick:'0.5 mm · 1.25 oz',drape:5,stretch:'Slight',low:34,high:44,avg:39,half:19.5,kind:'cow',lot:240,stock:4,useful:215,wsq:.03,reviews:19,tag:'Thin | Fluid | Full hides',best:'Fluid pants and jackets in one piece',
+  newengland:{key:'newengland',plain:'Thin and flowing like lamb, but in one big hide.',name:'New England Thin Garment Weight Cow',short:'NE Thin Cow',price:529.99,unit:'full hide',thick:'0.5 mm · 1.25 oz',drape:5,stretch:'Slight',low:34,high:44,avg:39,half:19.5,kind:'cow',lot:240,stock:4,useful:215,wsq:.03,reviews:19,tag:'Thin | Fluid | Full hides',best:'Fluid pants and jackets in one piece',
     colors:[['Black','#1b1b1d'],['Chocolate','#3b2416'],['Cognac','#8b4a22'],['Navy','#1f2b45']]},
-  semi:{key:'semi',name:'Bambino Semi-Aniline Cow',short:'Semi-Aniline Cow',price:449.99,unit:'full hide',thick:'1.1 mm · 2.75 oz',drape:1,stretch:'None',low:45,high:55,avg:50,kind:'cow',lot:301,stock:9,useful:230,wsq:.075,reviews:18,tag:'Durable | Sun safe | Full hides',best:'Car seats, sofas, chairs',upholstery:true,
+  semi:{key:'semi',plain:'Tough and sun safe. Made for seats and sofas.',name:'Bambino Semi-Aniline Cow',short:'Semi-Aniline Cow',price:449.99,unit:'full hide',thick:'1.1 mm · 2.75 oz',drape:1,stretch:'None',low:45,high:55,avg:50,kind:'cow',lot:301,stock:9,useful:230,wsq:.075,reviews:18,tag:'Durable | Sun safe | Full hides',best:'Car seats, sofas, chairs',upholstery:true,
     colors:[['Cognac','#8b4a22'],['Black','#1b1b1d'],['Tan','#b48b57'],['Oxblood','#5e1e2a'],['Cream','#e6e1d6']]}
 };
 /* Base patterns. area = net sq ft for women M (estimates; District's consumption table replaces them). longest = longest pattern piece in cm. */
@@ -537,7 +626,7 @@ const SIZES={XS:.9,S:.95,M:1,L:1.08,XL:1.16,XXL:1.25};
 const TIERS=[[6,.10],[4,.05]];
 const PALETTES=[{n:'Classic',c:[['nappa',0],['nappa',3]]},{n:'Coastal',c:[['nappa',2],['nappa',1]]},{n:'Fall 26',c:[['nappa',5],['nappa',4]]}];
 const ACCESSORIES=[['card holder',1.5],['coin purse',1.2],['clutch',3]];
-const S={leather:'nappa',color:3,kind:null,generated:false,cart:0,fit:'women',size:'M',waste:.25,picked:false,pattern:null,patternFilled:false,liveImg:null};
+const S={persona:null,variant:'',leather:'nappa',color:3,kind:null,generated:false,cart:0,fit:'women',size:'M',waste:.25,picked:false,pattern:null,patternFilled:false,liveImg:null};
 const K={kind:'jacket',leather:'nappa',color:0,fit:'women',size:'M',waste:.25};
 const CMP={left:'nappa',right:'bambino'};
 const PRJ={what:'Car interior',use:'Daily use, sun',budget:'$500–1,500',kind:'seats',leather:'semi',color:0,hides:2};
@@ -553,7 +642,7 @@ function photo(kind,hex,extra=''){
   return `<div class="ph k-${kind} ${extra}" id="${id}"><img alt=""></div>`;}
 /* Recolor that keeps the garment's own shading: each pixel = target color scaled by its luminance relative to the garment's mean. */
 const PH={n:0,cache:{},imgs:{},
-  src:{jacket:['{{IMG_JACKET}}'],pants:['{{IMG_PANTS}}'],pantscow:['{{IMG_PANTSCOW}}'],seats:['{{IMG_SEATS}}'],sofa:['{{IMG_SOFA}}'],mjacket:['{{IMG_MJACKET}}','{{IMG_MJACKET_M}}'],mpantsf:['{{IMG_MPANTSF}}','{{IMG_MPANTSF_M}}'],mpantsb:['{{IMG_MPANTSB}}','{{IMG_MPANTSB_M}}']},
+  src:{jacket:['{{IMG_JACKET}}'],pants:['{{IMG_PANTS}}'],pantscow:['{{IMG_PANTSCOW}}'],seats:['{{IMG_SEATS}}'],sofa:['{{IMG_SOFA}}'],mjacket:['{{IMG_MJACKET}}','{{IMG_MJACKET_M}}'],mjackethood:['{{IMG_MJHOOD}}','{{IMG_MJHOOD_M}}'],mjacketpuffy:['{{IMG_MJPUFFY}}','{{IMG_MJPUFFY_M}}'],mpantsf:['{{IMG_MPANTSF}}','{{IMG_MPANTSF_M}}'],mpantsb:['{{IMG_MPANTSB}}','{{IMG_MPANTSB_M}}']},
   load(u){return this.imgs[u]||(this.imgs[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;}));},
   async data(kind){if(this.cache['_'+kind])return this.cache['_'+kind];const [bu,mu]=this.src[kind];const b=await this.load(bu),m=mu?await this.load(mu):null;if(!b)return null;
     const w=b.naturalWidth,h=b.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const base=x.getImageData(0,0,w,h);
@@ -578,7 +667,7 @@ function addCart(n,what){S.cart+=n;$('cartN').textContent=S.cart;toast(`Added ${
 function chips(id,items,cur,on){const el=$(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>on(v);el.appendChild(b);});}
 function imgFor(kind,leatherKey){const L=LEATHERS[leatherKey];if(kind==='pants'&&L.drape<=2)return 'pantscow';return GARMENTS[kind].img;}
 /* viewer: garments on a model (front/back), upholstery as product shots */
-function viewImg(kind,view){if(kind==='jacket')return 'mjacket';if(kind==='pants')return view==='back'?'mpantsb':'mpantsf';return GARMENTS[kind].img;}
+function viewImg(kind,view){if(kind==='jacket')return 'mjacket'+(S.variant||'');if(kind==='pants')return view==='back'?'mpantsb':'mpantsf';return GARMENTS[kind].img;}
 S.view='front';S.upload=null;
 const SAMPLE_PHOTO='{{IMG_SAMPLE}}';
 const SAMPLE_SKETCH='{{IMG_SKETCH}}';
@@ -681,6 +770,7 @@ function go(name,opts={}){
   if(name==='cutmap')renderCut();
   if(name==='project')renderProject();
   if(name==='more')renderMocks();
+  if(name==='hides')renderHides();
   if(history.replaceState)history.replaceState(null,'','#'+name);
   if(!opts.keepScroll)window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -702,20 +792,21 @@ function renderProduct(){
 
 /* ======================= FITTING ROOM ======================= */
 function renderLeathers(){
+  renderWho();
   const el=$('leatherList');el.innerHTML='';
   const ps=$('pickSummary'),pg=$('pickGo');const L0=LEATHERS[S.leather];
   if(S.picked){ps.innerHTML=`Selected: <b>${L0.name} · ${L0.colors[S.color][0]}</b> · ${money(L0.price)} ${L0.unit}`;pg.hidden=false;pg.textContent=`Continue with ${L0.colors[S.color][0]} ›`;}else{ps.textContent='Tap a color to see it on the hide.';pg.hidden=true;}
   Object.values(LEATHERS).forEach(L=>{
     const sel=S.picked&&L.key===S.leather;const ci=sel?S.color:0;
     const g=document.createElement('div');g.className='lc'+(sel?' sel':'');
-    g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="stock">${L.stock} in stock · lot ${L.lot}</span></div><div class="name">${L.name}</div><div class="tag2">${L.tag}</div><div class="pr">${money(L.price)} ${L.unit}</div><div class="stars">★★★★★<span>(${L.reviews})</span></div><div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="m">${L.thick} · drape ${drapeWord(L.drape)} ${dots(L.drape)}</div><div class="best">Best for: ${L.best}</div>`;
+    g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="stock">${L.stock} in stock · lot ${L.lot}</span></div><div class="name">${L.name}</div><div class="tag2">${L.tag}</div><div class="pr">${money(L.price)} ${L.unit}</div><div class="stars">★★★★★<span>(${L.reviews})</span></div><div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="m">${L.thick} · drape ${drapeWord(L.drape)} ${dots(L.drape)}</div><div class="best">Best for: ${L.best}</div>${S.persona==='first'?`<div class="plain">${L.plain}</div>`:''}`;
     g.querySelector('.img').onclick=()=>{S.leather=L.key;S.color=ci;S.picked=true;renderLeathers();};
     const w=g.querySelector('.swatches');
     L.colors.forEach(([n,h],i)=>{const b=document.createElement('button');b.className='sw'+(sel&&i===S.color?' on':'');b.title=L.name+' · '+n;b.setAttribute('aria-label',b.title);b.innerHTML=photo('hide',h);b.onclick=()=>{S.leather=L.key;S.color=i;S.picked=true;renderLeathers();};w.appendChild(b);});
     el.appendChild(g);
   });
 }
-function setIdeaText(k){S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
+function setIdeaText(k){S.variant='';S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
 function pickPattern(k){S.pattern=k;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const ta=$('idea');if(!ta.value.trim()||S.patternFilled){ta.value=IDEAS[k]||'';S.patternFilled=true;}if(['sofa','seats'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
 function renderFit(){chips('cFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();if(S.generated)renderNext();});chips('cSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();if(S.generated)renderNext();});chips('cWaste',[[.2,'20%'],[.25,'25%'],[.3,'30%']],S.waste,v=>{S.waste=v;renderFit();if(S.generated)renderNext();});}
 function detectKind(){const t=$('idea').value.toLowerCase();if(S.pattern&&S.patternFilled)return S.pattern;
@@ -752,7 +843,7 @@ async function generate(){
     catch(e){why=e.name==='AbortError'?'timed out':e.message;console.warn('Live AI failed, using backup:',why);}
   }else if(!live){await new Promise(r=>setTimeout(r,1700));}
   if(run!==genRun)return;
-  g.classList.remove('on');S.generated=true;S.liveImg=live;
+  g.classList.remove('on');S.generated=true;S.liveImg=live;Chat.tease();
   if(S.upload&&S.upload.type==='pattern'){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure><div class="ph tall">${patternSVG(S.upload.pattern)}</div><figcaption>Your pattern · ${S.upload.pattern.area} sq ft</figcaption></figure><figure id="patRef">${S.patRef?photo(viewImg('pants','front'),hex):`<div class="ph tall askref"><div><b>Add a sketch or a photo to see it</b><span class="muted">We don't draw the garment from the pieces alone. The hides and the cutting map are already exact.</span><button class="chip" onclick="S.patRef=true;generate()">Use the sample sketch</button></div></div>`}<figcaption>${S.patRef?cn+' · '+L.short:'Image'}</figcaption></figure>`;}
   else if(S.upload){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure>${livePhoto(S.upload.src,'tall')}<figcaption>Your ${S.upload.type}</figcaption></figure><figure>${live?livePhoto(live,'tall'):photo(S.upload.type==='sketch'?'jacket':viewImg(S.kind,S.view),hex)}<figcaption>${cn} · ${L.short}</figcaption></figure>`;}
   else{a.style.display='';a.innerHTML=live?livePhoto(live):photo(viewImg(S.kind,S.view),hex);}
@@ -771,6 +862,7 @@ function renderStep3(pal){
   const L=LEATHERS[S.leather],[cn]=L.colors[S.color];const up=GARMENTS[S.kind].type==='upholstery';
   $('cap3').innerHTML=pal?pal.c.map(([k,i])=>`<span><b>${LEATHERS[k].colors[i][0]}</b> · ${LEATHERS[k].short}</span>`).join(''):`<span><b>${cn}</b> · ${L.short}</span>`;
   $('btnCompareFull').style.display=S.kind==='pants'?'':'none';
+  renderRefine(pal);
   const vt=$('viewtog');vt.innerHTML='';if(!pal&&S.kind==='pants'&&!S.liveImg&&!S.upload){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderStep3();};vt.appendChild(b);});}
   const w=$('sw3');w.innerHTML='';
   Object.values(LEATHERS).forEach(LL=>{if(up!==!!LL.upholstery)return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
@@ -802,11 +894,124 @@ function renderNext(){
     ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <a href="#" onclick="go('cutmap');return false">See cutting map</a> or pick a bigger hide.</div>`}
     ${r.nudge?`<div class="nudge" style="margin-top:10px"><b>Add ${r.nudge.q-r.rec} spare → ${r.nudge.q} for ${money(r.nudge.total)} (${Math.round(r.nudge.d*100)}% off).</b><br>Same lot, in case a piece needs recutting.</div>`:''}</div>
     <div class="spacer"></div><button class="btn" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="openHides()">Pick my exact hides · lot ${L.lot}</button>
     <div class="spacer"></div><button class="btn ghost" onclick="${S.kind==='pants'?"go('cutmap')":"toast('Cutting map for the jacket: Phase 1 (drawn by the pattern maker)')"}">See cutting map</button>
-    <div class="row" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="toast('Opens District chat with the leather, garment, size and calculation already written')">Chat with an expert</button></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="Chat.open();Chat.handoff('asked')">Chat with an expert</button></div>`;
   if(!P){chips('nFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();renderNext();});chips('nSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();renderNext();});}
 }
 function startProject(){const G=GARMENTS[S.kind];const r=compute(S.kind,S.leather,S.fit,S.size,.25);Object.assign(PRJ,{what:G.what,kind:S.kind,leather:S.leather,color:S.color,hides:r.rec,live:S.liveImg,model:S.kind==='seats'?'1967 Corvette, 2 front seats':''});go('project');}
+
+
+/* ======================= WHO ARE YOU (segmentation) ======================= */
+const WHO={first:['First time with leather',"We keep it simple: plain words on every leather, how many hides and what it costs. Ask the assistant anything."],
+  pro:['I work with leather','Technical view on: thickness, drape, longest piece, and your pattern laid on every hide.'],
+  back:["I've bought from District",'']};
+function renderWho(){const el=$('who');if(!el)return;
+  let note=S.persona?WHO[S.persona][1]:'';
+  if(S.persona==='back')note=`Welcome back, Sofía. Last order: Jacket M · Italian Nappa Lamb · Black · 5 hides · Lot 214 (14 left, same dye lot). <span class="chips" style="display:inline-flex;margin-left:8px;vertical-align:middle"><button class="chip" onclick="addCart(5,'Nappa Lamb · Black · Lot 214 (reorder)')">Reorder same lot</button><button class="chip" onclick="openHides('jacket','nappa',0)">Pick the hides</button></span>`;
+  el.innerHTML=`<span class="q">Welcome. What brings you in?</span><span class="chips">${Object.entries(WHO).map(([k,v])=>`<button class="chip${S.persona===k?' on':''}" onclick="setWho('${k}')">${v[0]}</button>`).join('')}</span>${note?`<span class="note2">${note}</span>`:''}`;}
+function setWho(k){S.persona=S.persona===k?null:k;H.view=S.persona==='pro'?'pattern':'simple';renderLeathers();}
+
+/* ======================= CHANGE A DETAIL ======================= */
+const VARIANTS=[['','Shirt collar'],['hood','Hood'],['puffy','Puffy collar']];
+function renderRefine(pal){const el=$('refine');if(!el)return;
+  if(pal||S.kind!=='jacket'||S.upload){el.innerHTML='';return;}
+  el.innerHTML=`<p class="lbl">Change a detail</p><div class="row"><span class="chips">${VARIANTS.map(([v,l])=>`<button class="chip${S.variant===v&&!S.liveImg?' on':''}" onclick="setVariant('${v}')">${l}</button>`).join('')}</span><input type="text" id="refineIn" placeholder="or describe it: hood instead of the collar" onkeydown="if(event.key==='Enter')applyRefine()"><button class="btn sm ghost" onclick="applyRefine()">Apply</button></div>`;}
+function setVariant(v){S.variant=v;S.liveImg=null;const base=IDEAS.jacket;$('idea').value=v==='hood'?base.replace('oversized collar','hood instead of the collar'):v==='puffy'?base.replace('oversized collar','large puffy padded collar'):base;S.pattern='jacket';S.patternFilled=true;generate();}
+function applyRefine(){const t=($('refineIn').value||'').trim();if(!t)return;const low=t.toLowerCase();
+  if(AI.enabled()&&navigator.onLine){$('idea').value=$('idea').value.replace(/\.?\s*$/,'')+'. Change: '+t;S.pattern='jacket';S.patternFilled=true;generate();return;}
+  if(/hood/.test(low))return setVariant('hood');if(/puff|padded|quilt|shearling|big collar/.test(low))return setVariant('puffy');if(/shirt|classic|regular|normal/.test(low))return setVariant('');
+  toast('Try: hood, puffy collar or shirt collar. Any other change is generated when the AI service is connected.');}
+
+/* ======================= PICK YOUR HIDES ======================= */
+const HMARGIN=1.08; /* extra for hide shape: pieces never tile a hide perfectly */
+const H={ctx:null,sel:new Set(),view:'simple',cache:{}};
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const MARKS=['Small scar near the edge','Healed scratch on the belly side','Slight shade variation at the neck'];
+function hidesFor(key){if(H.cache[key])return H.cache[key];const L=LEATHERS[key];const out=[];
+  for(let i=1;i<=L.stock;i++){const r=rng(L.lot*131+i*977);const area=Math.round((L.low+r()*(L.high-L.low))*10)/10;const len=Math.round(L.useful*(.93+r()*.14));const wid=Math.round(area*929/len/.78);
+    const marked=r()<.28;const mark=marked?MARKS[Math.floor(r()*MARKS.length)]:'';out.push({id:`${L.lot}-${String(i).padStart(2,'0')}`,seed:L.lot*31+i*7,area,usable:Math.round((area-(marked?.4:0))*10)/10,len,wid,mark,mx:.25+r()*.5,my:.25+r()*.5});}
+  return H.cache[key]=out;}
+function hidePath(seed,w,h,pad){const r=rng(seed),n=16,pts=[];const cx=w/2,cy=h/2,rx=w/2-pad,ry=h/2-pad;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let k=.8+r()*.1;[.9,2.25,4.03,5.38].forEach(b=>{const d=Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));if(d<.42)k+=.2*(1-d/.42);});const d0=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));if(d0<.3)k+=.08;pts.push([cx+Math.cos(a)*rx*Math.min(k,1.02),cy+Math.sin(a)*ry*Math.min(k,1.02)]);}
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];let d='';for(let i=0;i<n;i++){const p1=pts[(i+1)%n],m=mid(p1,pts[(i+2)%n]);if(i===0){const m0=mid(pts[0],pts[1]);d+=`M${m0[0].toFixed(1)} ${m0[1].toFixed(1)}`;}d+=` Q${p1[0].toFixed(1)} ${p1[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`;}return d+'Z';}
+const PIECES={jacket:{lamb:['F','F','B','B','S','S','S','S','C','P'],cow:['F','F','B','S','S','C','P']},pants:{lamb:['A1','A1','A2','A2','B1','B1','B2','B2','C','D'],cow:['A','A','B','B','C','D']}};
+const PIECE_LEGEND={jacket:'F front · B back · S sleeve · C collar · P pocket',pants:'A front leg · B back leg · C waistband · D pocket · 1 / 2 = top / bottom half'};
+function hideSVG(h,hex,pieces){const w=200,ht=150;const dark=tintHex(hex);
+  let inner='';if(pieces&&pieces.length){const n=pieces.length,gw=Math.min(30,104/n-4),tot=n*(gw+4)-4,x0=(w-tot)/2;pieces.forEach((l,i)=>{const small=/^[CDP]/.test(l),ph=small?30:74,x=x0+i*(gw+4),y=(ht-ph)/2+(small?(i%2?14:-14):0);inner+=`<path d="M${x} ${y} L${x+gw} ${y} L${x+gw-2} ${y+ph} L${x+2} ${y+ph}Z" fill="#efe5d3" stroke="#9c8c70" stroke-width=".8"/><text x="${x+gw/2}" y="${y+ph/2+3}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3b2416">${l}</text>`;});}
+  const mark=h.mark?`<circle cx="${(w*h.mx).toFixed(0)}" cy="${(ht*h.my).toFixed(0)}" r="5" fill="none" stroke="#e9f33b" stroke-width="2"/><circle cx="${(w*h.mx).toFixed(0)}" cy="${(ht*h.my).toFixed(0)}" r="1.6" fill="#e9f33b"/>`:'';
+  return `<svg viewBox="0 0 ${w} ${ht}" aria-label="Hide ${h.id}"><path d="${hidePath(h.seed,w,ht,8)}" fill="${dark}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/><path d="${hidePath(h.seed,w,ht,8)}" fill="url(#hsheen)"/>${inner}${mark}<line x1="14" y1="${ht-7}" x2="${w-14}" y2="${ht-7}" stroke="#999" stroke-width=".8"/><text x="${w/2}" y="${ht-9.5}" font-size="7.5" text-anchor="middle" fill="#666">${h.len} cm</text></svg>`;}
+function priceFor(n,L){const d=(TIERS.find(t=>n>=t[0])||[0,0])[1];return n*L.price*(1-d);}
+function bestHides(hs,need){const clean=hs.slice().sort((a,b)=>(a.mark?1:0)-(b.mark?1:0)||b.usable-a.usable);let pick=[],sum=0;
+  for(const h of hs.slice().sort((a,b)=>b.usable-a.usable)){if(sum>=need)break;pick.push(h);sum+=h.usable;}
+  const k=pick.length;let cand=clean.filter(h=>!h.mark).sort((a,b)=>b.usable-a.usable).slice(0,k);if(cand.length===k&&cand.reduce((q,h)=>q+h.usable,0)>=need)pick=cand;
+  let improved=true;while(improved){improved=false;const rest=hs.filter(h=>!pick.includes(h)&&!h.mark).sort((a,b)=>a.usable-b.usable);for(const p of pick.slice().sort((a,b)=>b.usable-a.usable)){const tot=pick.reduce((q,h)=>q+h.usable,0);const sw=rest.find(h=>h.usable<p.usable&&tot-p.usable+h.usable>=need);if(sw){pick[pick.indexOf(p)]=sw;improved=true;break;}}}
+  return pick;}
+function openHides(kind,leather,color){const c={kind:kind||S.kind||'jacket',leather:leather||S.leather,color:color!=null?color:S.color,fit:S.fit,size:S.size,waste:S.waste,P:(!kind&&S.upload&&S.upload.type==='pattern')?S.upload.pattern:null};
+  if(GARMENTS[c.kind].type!=='garment'){c.kind='jacket';}if(LEATHERS[c.leather].upholstery){c.leather='nappa';c.color=3;}
+  H.ctx=c;const r=compute(c.kind,c.leather,c.fit,c.size,c.waste,c.P);H.sel=new Set(bestHides(hidesFor(c.leather),r.sq*HMARGIN).map(h=>h.id));H.best=new Set(H.sel);go('hides');}
+function renderHides(){if(!H.ctx)return openHides();const c=H.ctx,L=LEATHERS[c.leather],[cn,hex]=L.colors[c.color],G=GARMENTS[c.kind];const hs=hidesFor(c.leather);const r=compute(c.kind,c.leather,c.fit,c.size,c.waste,c.P);
+  $('hTitle').textContent=`Pick your hides · ${L.short} · ${cn} · Lot ${L.lot}`;
+  chips('hView',[['simple','What I save'],['pattern','My pattern on each hide']],H.view,v=>{H.view=v;renderHides();});
+  const sel=hs.filter(h=>H.sel.has(h.id));const pcs=PIECES[c.kind][L.kind==='cow'?'cow':'lamb'];const kk=Math.max(1,sel.length);const assign={};sel.forEach((h,i)=>assign[h.id]=pcs.slice(Math.round(i*pcs.length/kk),Math.round((i+1)*pcs.length/kk)));
+  const list=$('hList');list.className='hlist'+(H.view==='pattern'?' big':'');
+  const show=H.view==='pattern'?sel.concat(hs.filter(h=>!H.sel.has(h.id))):hs;
+  list.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="hsheen" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>`+show.map(h=>{const on=H.sel.has(h.id);return `<button class="hd${on?' on':''}" onclick="toggleHide('${h.id}')">${H.best.has(h.id)?'<span class="best">Best fit</span>':''}<span class="ck">${on?'✓':''}</span>${hideSVG(h,hex,H.view==='pattern'&&on?assign[h.id]:null)}<span class="id">Hide ${h.id}</span><div class="sz">${h.area} sq ft <span class="muted">· ${h.len} × ${h.wid} cm</span></div>${h.mark?`<div class="mk">● ${h.mark}</div>`:'<div class="muted">Clean, grade A</div>'}</button>`;}).join('');
+  $('hFoot').innerHTML=H.view==='pattern'?`${PIECE_LEGEND[c.kind]}. Layout preview drawn from District's cutting maps; the workshop does the final cut. Yellow ring = a natural mark, pieces are placed away from it.`:`${hs.length} hides in lot ${L.lot}, each one measured when it arrives at the showroom. Yellow ring = a natural mark, shown before you buy.`;
+  const need=r.sq*HMARGIN;const tot=sel.reduce((q,h)=>q+h.usable,0),ok=tot>=need,n=sel.length;const blind=priceFor(r.rec,L),mine=priceFor(n,L);const waste=tot?Math.max(0,(tot-r.area)/tot):0,blindWaste=Math.max(0,(r.rec*L.avg-r.area)/(r.rec*L.avg));
+  const unit=L.kind==='cow'?'full hide':'hide';const u=k=>k===1?unit:unit+'s';const ids=sel.map(h=>h.id.split('-')[1]).join(', ');
+  $('hSum').innerHTML=`<p class="lbl">Your selection</p><div class="card"><div class="muted">${c.P?'Your pattern':G.label}${c.P?'':` · ${c.fit==='women'?'Women':'Men'} ${c.size}`} · needs <b>${Math.round(need)} sq ft</b> (${c.P?c.P.area:Math.round(r.area)} + ${Math.round(c.waste*100)}% waste + 8% for hide shape)</div>
+    <div class="big">${n}<small>${u(n)}</small></div>
+    <div class="savebar"><i style="width:${Math.min(100,tot/need*100).toFixed(0)}%"></i></div>
+    <div class="small ${ok?'ok':'warn'}">${ok?`✓ ${tot.toFixed(1)} sq ft selected. Covers your ${G.label.split(',')[0]}.`:`✗ ${tot.toFixed(1)} of ${Math.round(need)} sq ft. Add ${Math.max(1,Math.ceil((need-tot)/L.avg))} more.`}</div>
+    <div class="cmp2"><div><div class="lbl">Ordering blind</div><div class="n">${r.rec}</div><div class="muted">${u(r.rec)} · ${money(blind)}<br>we must assume small hides</div></div><div class="win"><div class="lbl">Picking yours</div><div class="n">${n}</div><div class="muted">${u(n)} · ${money(mine)}<br>${Math.round(waste*100)}% left over${blindWaste>waste?`, not ${Math.round(blindWaste*100)}%`:''}</div></div></div>
+    ${ok&&blind-mine>0.5?`<div class="nudge"><b>You save ${money(blind-mine)}</b> and ${r.rec-n} ${u(r.rec-n)} by choosing the exact hides.</div>`:ok&&n===r.rec?`<div class="note">Same number of hides, but you know exactly which ones arrive${sel.some(h=>h.mark)?'':' and none has a mark'}.</div>`:''}
+    <div class="small ok" style="margin-top:8px">✓ All from lot ${L.lot}: the color matches.</div></div>
+    <div class="spacer"></div><button class="btn" ${ok?'':'disabled style="opacity:.45"'} onclick="addCart(${n},'${L.short} · ${cn} · Lot ${L.lot} · hides ${ids}')">Add these ${n} ${u(n)} · ${money(mine)}</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="H.sel=new Set(H.best);renderHides()">Reset to best fit</button>
+    <div class="muted" style="margin-top:10px">The hide numbers go on the order, so the showroom pulls exactly these. Not sure? <a href="#" onclick="Chat.open();Chat.ask('Help me choose my hides');return false">Ask the assistant</a>.</div>`;}
+function toggleHide(id){H.sel.has(id)?H.sel.delete(id):H.sel.add(id);renderHides();}
+
+/* ======================= CHAT: AI first, a person one tap away ======================= */
+const Chat={human:false,started:false,teased:false,
+  el:id=>document.getElementById(id),
+  open(){this.el('chat').classList.add('on');this.el('chatFab').style.display='none';this.el('chatTease').classList.remove('on');if(!this.started){this.started=true;this.bot(`Hi, I'm District's assistant. I know every leather in stock and I can see the project you are working on. What do you need?`);}this.quick();},
+  close(){this.el('chat').classList.remove('on');this.el('chatFab').style.display='';},
+  tease(){if(this.teased||this.started)return;this.teased=true;const t=this.el('chatTease');t.textContent='Questions about this leather or how many hides? Ask me.';t.classList.add('on');t.onclick=()=>this.open();setTimeout(()=>t.classList.remove('on'),7000);},
+  add(cls,who,html){const b=this.el('chatBody');const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=(who?`<span class="who2">${who}</span>`:'')+html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;},
+  bot(html){return this.add('bot','District assistant · AI',html);},
+  ctx(){const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const kind=S.kind&&GARMENTS[S.kind].type==='garment'?S.kind:null;const r=kind?compute(kind,S.leather,S.fit,S.size,S.waste):null;return{L,cn,hex,kind,r};},
+  cards(keys){return `<div class="cards2">${keys.map(k=>{const L=LEATHERS[k];return `<button class="lcard" onclick="Chat.use('${k}')">${photo('hide',L.colors[k===S.leather?S.color:0][1])}<b>${L.short}</b>${L.thick.split(' · ')[0]} · drape ${L.drape}/5<br>${money(L.price)} ${L.unit}</button>`;}).join('')}</div>`;},
+  use(k){S.leather=k;S.color=0;S.picked=true;renderLeathers();go('fitting');goStep(2);this.bot(`Done. ${LEATHERS[k].name} is selected. Describe what you want to make and I'll show it in that leather.`);},
+  quick(){const q=this.human?['Can you hold the lot for me?','Send me photos of the hides','I will come to the showroom']:['Which leather for a jacket?','How many hides do I need?','What does drape mean?','Lamb or cow for pants?','Will a new lot match?','Leather for car seats','Shipping'];this.el('chatQuick').innerHTML=q.map(t=>`<button onclick="Chat.ask(this.textContent)">${t}</button>`).join('');},
+  send(){const i=this.el('chatIn');const t=i.value.trim();if(!t)return;i.value='';this.ask(t);},
+  ask(t){if(!this.el('chat').classList.contains('on'))this.open();this.add('me','',t.replace(/</g,'&lt;'));setTimeout(()=>this.human?this.humanReply(t):this.answer(t),550);},
+  answer(t){const q=t.toLowerCase(),c=this.ctx();
+    if(/person|human|someone|agent|call|speak|talk to|representative|expert/.test(q))return this.handoff('asked');
+    if(/choose my hides|pick.*hide|which hides/.test(q))return this.bot(`I preselect the hides that cover your piece with the least left over, and I skip the ones with marks. In lot ${c.L.lot} the big clean hides are the ones tagged "Best fit". You can swap any of them and I recount.<div class="act"><button class="chip" onclick="openHides();Chat.close()">Open the hides</button></div>`);
+    if(/\bcars?\b|seat|corvette|upholster|sofa|couch|chair|furniture/.test(q))return this.bot(`For seats and sofas you want a leather that takes sun and wear: Bambino Semi-Aniline Cow, in full hides of 45 to 55 sq ft. Two front bucket seats take about 2 full hides. These projects end with a District specialist who confirms the number.${this.cards(['semi'])}<div class="act"><button class="chip" onclick="go('fitting');goStep(2);setIdeaText('corvette');Chat.close()">Try the 1967 Corvette example</button></div>`);
+    if(/how many|hides do i|how much leather|quantity|sq ?ft|square/.test(q)){if(c.kind)return this.bot(`For your ${GARMENTS[c.kind].label}, ${S.fit==='women'?'women':'men'} ${S.size}, in ${c.L.name}: <b>${c.r.min===c.r.rec?c.r.rec:c.r.min+' to '+c.r.rec} ${c.r.label}</b>. That is ${Math.round(c.r.area)} sq ft plus ${Math.round(S.waste*100)}% waste. Lot ${c.L.lot} has ${c.L.stock} left, so all of them match.${c.r.longOk?'':' One thing: the legs are longer than this hide, so they get a seam at the knee.'}<div class="act"><button class="chip" onclick="openHides();Chat.close()">Pick my exact hides</button></div>`);
+      const a=compute('jacket',S.leather==='semi'?'nappa':S.leather,'women','M',.25),b=compute('pants',S.leather==='semi'?'nappa':S.leather,'women','M',.25),LL=LEATHERS[S.leather==='semi'?'nappa':S.leather];return this.bot(`It depends on the piece and the size. In ${LL.name}, size M: a cropped jacket takes <b>${a.min===a.rec?a.rec:a.min+' to '+a.rec} ${a.label}</b> and wide-leg pants <b>${b.min===b.rec?b.rec:b.min+' to '+b.rec} ${b.label}</b>. Tell me what you are making and I'll count it for your size.<div class="act"><button class="chip" onclick="go('fitting');goStep(2);Chat.close()">Describe my piece</button></div>`);}
+    if(/jacket|coat|bomber|biker|blazer/.test(q))return this.bot(`For a jacket most designers here choose Italian Nappa Lamb: 0.8 mm, soft, drape 5 of 5. If you want it to hold its shape, Bambino Cow Lightweight is 1.2 mm and structured. Tap one to use it.${this.cards(['nappa','bambino'])}`);
+    if(/\bpants?\b|trouser|\blegs?\b/.test(q))return this.bot(`Both work, and they cut very differently. A lamb hide is 6 to 9 sq ft and shorter than a leg, so each leg gets a seam at the knee: 5 hides. A full cow hide fits every leg in one piece: 1 hide. If you want lamb-like drape without the seam, New England Thin Cow is 0.5 mm.${this.cards(['nappa','newengland'])}<div class="act"><button class="chip" onclick="go('cutmap');Chat.close()">See the cutting map</button><button class="chip" onclick="go('compare');Chat.close()">Compare drape</button></div>`);
+    if(/drape|stiff|soft|fluid|structur|\bhand\b/.test(q))return this.bot(`Drape is how the leather falls. We rate it 1 to 5 by hand in the showroom: 1 stands on its own (belts, seats), 5 falls like fabric (dresses, soft pants). Nappa Lamb is a 5. Bambino Cow Lightweight is a 2.<div class="act"><button class="chip" onclick="go('compare');Chat.close()">See both on the same pants</button></div>`);
+    if(/\blots?\b|same color|shade|reorder|will.*match/.test(q))return this.bot(`Leather is dyed in lots and two lots are never identical. That is why I keep your whole order in one lot: ${c.L.name} ${c.cn} is lot ${c.L.lot}, with ${c.L.stock} hides left. If you reorder later I tell you whether that lot still has stock before you pay.`);
+    if(/thick|oz|ounce|mm|weight/.test(q))return this.bot(`Leather thickness is given in ounces: 1 oz is about 0.4 mm. ${c.L.name} is ${c.L.thick}. Under 1 mm sews on a home machine with a leather needle; over 1.2 mm you want a walking foot.`);
+    if(/ship|deliver|arrive|processing/.test(q))return this.bot(`Domestic shipping is free on orders of $250 or more. Orders are processed in 1 to 5 days. When you pick your exact hides, those hide numbers go on the order, so what you chose is what arrives.`);
+    if(/discount|price|cheaper|save|cost/.test(q))return this.bot(`${c.L.name} is ${money(c.L.price)} ${c.L.unit}. Buy more, save more: 4 to 5 hides get 5% off and 6 or more get 10% off. Picking your exact hides often saves one more, because we do not have to assume small ones.`);
+    if(/sample|swatch/.test(q))return this.bot(`Yes. Every leather has a "Sample" size on its product page, so you can feel it before you commit to hides.`);
+    if(/^(hi|hello|hey|hola)\b/.test(q))return this.bot(`Hello. Ask me which leather fits your piece, how many hides you need, or anything about thickness, drape and lots.`);
+    this.bot(`That is one for a District specialist. I'm passing you over with your project attached so you do not repeat anything.`);setTimeout(()=>this.handoff('auto'),700);},
+  handoff(why){if(this.human)return;if(!this.el('chat').classList.contains('on'))this.open();this.human=true;const c=this.ctx();
+    this.add('sys','',`<b>Connecting you to the District showroom.</b><br>They receive, without you typing it again:<br>• ${c.L.name} · ${c.cn} · Lot ${c.L.lot}${c.kind?`<br>• ${GARMENTS[c.kind].label} · ${S.fit==='women'?'Women':'Men'} ${S.size}<br>• ${c.r.min===c.r.rec?c.r.rec:c.r.min+'–'+c.r.rec} ${c.r.label}, ${Math.round(c.r.sq)} sq ft with waste`:''}${S.persona?`<br>• ${WHO[S.persona][0]}`:''}<br>• This conversation. It is also saved on your customer record.`);
+    this.el('chatHum').style.display='none';this.el('chatName').textContent='District showroom';this.el('chatSub').textContent='A person from the sales floor · replies here and by email';this.quick();
+    setTimeout(()=>this.add('human','District specialist · person',`Hi, this is the showroom on 38th St. I have your project open${c.kind?`: ${GARMENTS[c.kind].label} in ${c.L.short} ${c.cn}`:''}. I can pull the hides from lot ${c.L.lot} and look at them with you. What would you like to know?`),1500);},
+  humanReply(t){const q=t.toLowerCase(),c=this.ctx();let a=`Got it. Let me check on the floor and I'll answer here and by email within the hour.`;
+    if(/hold|reserve/.test(q))a=`Done, I'm holding lot ${c.L.lot} under your name until tomorrow at 6 pm. You'll get an email with a link to finish the order.`;
+    else if(/photo|picture|video/.test(q))a=`Sure. I'll lay them on the table and send photos of each hide, front and back, in the next 20 minutes.`;
+    else if(/showroom|visit|come|appointment/.test(q))a=`Great. We are at 263 W 38th St. I'll have your hides from lot ${c.L.lot} pulled and waiting. Want me to book you a time?`;
+    setTimeout(()=>this.add('human','District specialist · person',a),900);}
+};
 
 /* ======================= SCREEN 3 · CALCULATOR ======================= */
 function renderCalc(){
@@ -835,7 +1040,7 @@ function renderCalc(){
     <div class="row"><button class="btn" style="flex:1;min-width:200px" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>${K.kind==='pants'?`<button class="btn ghost" style="flex:1;min-width:200px" onclick="go('cutmap')">See cutting map</button>`:''}</div>
     <div class="spacer"></div>
     <div class="expert"><input type="email" placeholder="you@shop.com"><button class="btn ghost" onclick="toast('Calculation sent by email, with the lot and a link to reorder')">Send me this calculation</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn link" onclick="toast('Opens District chat with the leather, garment, size and calculation already written')">Chat with an expert</button><button class="btn link" onclick="S.leather=K.leather;S.color=K.color;S.picked=true;S.kind=K.kind;openFitting()">See it on my garment</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn link" onclick="toast('Opens District chat with the leather, garment, size and calculation already written')">Chat with an expert</button><button class="btn link" onclick="S.leather=K.leather;S.color=K.color;S.picked=true;S.kind=K.kind;openFitting()">See it on my garment</button>${G.type==='garment'?`<button class="btn link" onclick="S.fit=K.fit;S.size=K.size;S.waste=K.waste;openHides('${K.kind}','${K.leather}',${K.color})">Pick my exact hides</button>`:''}</div>
     <div class="muted" style="margin-top:12px">Rule: sq ft = garment area (District's table) × (1 + waste); hides = sq ft ÷ hide size. Minimum uses the average hide; recommended uses the small end of the range. Cow: cheapest combination that covers it (full or half hides).</div>`;
 }
 
@@ -906,6 +1111,12 @@ function renderMocks(){
     <textarea placeholder="What did you make? Any tips for other designers?" style="margin-top:8px"></textarea>
     <div class="muted" style="margin:8px 0">☑ Show my photo in "Made with this leather" on the product page</div><button class="btn">Share my review</button>
     <div class="muted" style="margin-top:6px">Sent and stored through Loox, District's review app.</div></div></div>
+  <div class="mock"><div class="toolbar"><span class="t">Automatic follow-up · nobody slips away</span></div><div class="body">
+    <div class="h2" style="font-size:13px">Calculated but didn't buy</div>
+    <div class="kv" style="margin-top:6px"><span>Day 0 · assistant answers, saves the project</span><b class="ok">AI</b><span>Day 2 · email: "Your 4 hides are still in lot 214"</span><b class="ok">AI</b><span>Day 5 · lot running low: 6 left</span><b class="ok">AI</b><span>Replies or asks something technical</span><b>Person</b></div>
+    <p class="lbl" style="margin-top:14px">What the salesperson sees</p>
+    <div class="proj"><div class="th">${photo('hide',N.colors[3][1])}</div><div style="flex:1"><b>Studio A · Designer</b><div class="muted">Bomber M · Nappa Cognac · hides 214-03, 07, 11, 12 · asked about drape</div></div><button class="btn sm ghost">Reply</button></div>
+    <div class="muted" style="margin-top:8px">Routine questions never reach the floor. The team only gets the conversations that need a person, with the project attached.</div></div></div>
   <div class="mock wide"><div class="toolbar"><span class="t" style="text-align:left">District Leathers · Panel</span><span class="tag" style="color:#fff;border-color:#fff">Last 30 days ▾</span></div><div class="body">
     <div class="h2" style="font-size:15px;margin-bottom:10px">This month</div>
     <div class="kpis"><div class="kpi"><div class="l">Calculations</div><div class="n">212</div><div class="l">Web and showroom</div></div><div class="kpi"><div class="l">New contacts</div><div class="n">38</div><div class="l">Email and brand</div></div><div class="kpi"><div class="l">Purchases from the tool</div><div class="n">27</div><div class="l">9 took the spare hide</div></div><div class="kpi"><div class="l">Custom projects</div><div class="n">6</div><div class="l">Car, furniture, other</div></div><div class="kpi"><div class="l">Reviews with photo</div><div class="n">11</div><div class="l">From follow-up emails</div></div></div>
@@ -924,7 +1135,7 @@ document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>pickP
 $('idea').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')generate();});
 document.querySelectorAll('.steps li').forEach(li=>li.addEventListener('click',()=>{if(li.classList.contains('done'))goStep(+li.dataset.s);}));
 aiDot();
-(function(){const h=(location.hash||'').replace('#','');if(h==='setup'){go('fitting');openSetup();}else go(['product','fitting','calc','compare','cutmap','project','more'].includes(h)?h:'fitting');})();
+(function(){const h=(location.hash||'').replace('#','');if(h==='setup'){go('fitting');openSetup();}else go(['product','fitting','calc','compare','cutmap','project','more','hides'].includes(h)?h:'fitting');})();
 </script>
 </body>
 </html>

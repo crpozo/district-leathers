@@ -12,7 +12,8 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(ROOT, 'img', 'fullres'); OUT = os.path.join(ROOT, 'img')
 
 FLAT = {'jacket': 40, 'pants': 62, 'pants_cow': 62, 'seats': 62, 'sofa': 48}   # white-distance threshold
-MODEL = {'m_jacket': ((0.5, 0.40), 0.0, 1.0), 'm_pants_f': ((0.5, 0.62), 0.262, 0.955), 'm_pants_b': ((0.5, 0.60), 0.232, 0.935)}  # seed, top, bottom
+MODEL = {'m_jacket': ((0.5, 0.40), 0.0, 1.0), 'm_pants_f': ((0.5, 0.62), 0.262, 0.955), 'm_pants_b': ((0.5, 0.60), 0.232, 0.935),
+         'm_jacket_hood': ([(0.27, 0.45), (0.73, 0.45)], 0.0, 1.0), 'm_jacket_puffy': ([(0.27, 0.45), (0.73, 0.45)], 0.0, 1.0)}  # seed, top, bottom
 
 def flat(name, th):
     im = Image.open(f'{SRC}/{name}.png').convert('RGB')
@@ -24,18 +25,24 @@ def flat(name, th):
     g.crop((max(0, x0 - m), max(0, y0 - m), min(im.width, x1 + m), min(im.height, y1 + m))).save(f'{OUT}/{name}.png', optimize=True)
     print(name, os.path.getsize(f'{OUT}/{name}.png') // 1024, 'KB')
 
+WIDE = {'m_jacket_puffy'}  # darker folds and lighter highlights than the others
+
 def model(name, seed, top, bot):
     im = Image.open(f'{SRC}/{name}.png').convert('RGB'); w, h = im.size
     a = np.asarray(im).astype(np.float32) / 255
     mx = a.max(2); mn = a.min(2); sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
     lum = .2126 * a[..., 0] + .7152 * a[..., 1] + .0722 * a[..., 2]
-    m = (sat < 0.16) & (lum > 0.17) & (lum < 0.80)
+    wide = name in WIDE
+    m = (sat < (0.22 if wide else 0.16)) & (lum > (0.10 if wide else 0.17)) & (lum < (0.70 if wide else 0.80))
     mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(11)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(7))
     mi = mi.point(lambda v: 255 if v > 110 else 0)
-    sx, sy = int(w * seed[0]), int(h * seed[1])
-    if mi.getpixel((sx, sy)) == 0:
-        arr = np.asarray(mi); ys, xs = np.nonzero(arr); i = int(np.argmin((ys - sy) ** 2 + (xs - sx) ** 2)); sy, sx = int(ys[i]), int(xs[i])
-    comp = mi.copy(); ImageDraw.floodfill(comp, (sx, sy), 128); comp = comp.point(lambda v: 255 if v == 128 else 0)
+    seeds = seed if isinstance(seed, list) else [seed]
+    comp = Image.new('L', (w, h), 0)
+    for sd in seeds:
+        sx, sy = int(w * sd[0]), int(h * sd[1])
+        if mi.getpixel((sx, sy)) == 0:
+            arr = np.asarray(mi); ys, xs = np.nonzero(arr); i = int(np.argmin((ys - sy) ** 2 + (xs - sx) ** 2)); sy, sx = int(ys[i]), int(xs[i])
+        one = mi.copy(); ImageDraw.floodfill(one, (sx, sy), 128); comp = ImageChops.lighter(comp, one.point(lambda v: 255 if v == 128 else 0))
     inv = comp.point(lambda v: 0 if v else 255)
     for c in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
         if inv.getpixel(c) == 255: ImageDraw.floodfill(inv, c, 128)

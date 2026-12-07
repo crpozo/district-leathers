@@ -25,6 +25,8 @@ IMAGES = {
     'IMG_MPANTSF_M': 'm_pants_f_mask.png',
     'IMG_MPANTSB': 'm_pants_b_base.jpg',   # AI, pants on model, back
     'IMG_MPANTSB_M': 'm_pants_b_mask.png',
+    'IMG_MJHOOD': 'm_jacket_hood_base.jpg', 'IMG_MJHOOD_M': 'm_jacket_hood_mask.png',     # AI, bomber with a hood (detail change)
+    'IMG_MJPUFFY': 'm_jacket_puffy_base.jpg', 'IMG_MJPUFFY_M': 'm_jacket_puffy_mask.png', # AI, bomber with a puffy collar
     'IMG_SAMPLE': 'sample_jacket.jpg',       # AI, customer-style photo of a cotton bomber (upload example)
     'IMG_SKETCH': 'sample_sketch.jpg',       # AI, pencil sketch of a bomber (upload example)
 }
