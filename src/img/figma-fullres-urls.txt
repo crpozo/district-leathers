@@ -8,3 +8,5 @@ m_pants_b https://www.figma.com/api/mcp/asset/4b7d6667-2c9d-47dc-a008-1d118008f7
 m_jacket  https://www.figma.com/api/mcp/asset/6ce22c11-34de-4200-9745-7e239f9d0328.png
 sample_jacket https://www.figma.com/api/mcp/asset/a92e10d7-b072-49e4-8a6b-43fc94e8b1e4.png
 sample_sketch https://www.figma.com/api/mcp/asset/db3b48fe-d6dc-4ed7-819e-2d60b227a6bf.png
+m_jacket_hood https://www.figma.com/api/mcp/asset/c20e583d-9045-4358-9437-096cd65aa8a4.png
+m_jacket_puffy https://www.figma.com/api/mcp/asset/2a834a45-deb6-437d-81e9-fc1af11d4ff0.png
