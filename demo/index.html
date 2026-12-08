@@ -100,7 +100,29 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
 .ph.k-mjackethood,.ph.k-mjacketpuffy{aspect-ratio:671/900;border-radius:4px}
 .stage .ph.k-mjackethood,.stage .ph.k-mjacketpuffy{width:min(100%,350px)}
 .stage.two .ph.k-mjackethood,.stage.two .ph.k-mjacketpuffy{width:min(100%,280px)}
-/* who are you */
+/* who are you: entry screen, then a flow per kind of customer */
+body.p-first .pro-only{display:none!important}
+body:not(.p-first) .first-only{display:none!important}
+.welcome{max-width:980px;margin:26px auto 40px;text-align:center}
+.welcome .h1{margin-bottom:8px}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;text-align:left}
+@media (max-width:760px){.wcards{grid-template-columns:1fr}}
+.wc{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;min-height:230px;transition:border-color .15s,transform .15s}
+.wc:hover,.wc:active{border-color:var(--ink);transform:translateY(-2px)}
+.wc svg{width:34px;height:34px;fill:none;stroke:#222;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wc{text-align:left}
+.uplprev[hidden]{display:none}
+@media (max-width:1250px){.chatfab{width:52px;padding:0;justify-content:center}.chatfab span{display:none}}
+.wc b{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.wc span{font-size:13px;color:var(--ink-2)}
+.wc ul{margin:0;padding-left:16px;font-size:12px;color:var(--ink-3);line-height:1.6}
+.wc i{margin-top:auto;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--paper-2);border-radius:20px;padding:7px 8px 7px 14px;font-size:12px;white-space:nowrap}
+.pill button{border:0;background:#fff;border-radius:14px;padding:5px 10px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.backhome{max-width:820px;margin:10px auto 40px}
+.backhome .proj{padding:14px;gap:16px}
+.backhome .proj .th{width:72px;height:72px}
+/* (old inline bar, unused) */
 .who{background:var(--paper-2);border-radius:4px;padding:12px 14px;margin:0 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
 .who .q{font-weight:600}
 .who .note2{flex-basis:100%;font-size:12px;color:var(--ink-2)}
@@ -414,8 +436,12 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
 
 <!-- ============ SCREENS 1, 2, 10, 11 · FITTING ROOM ============ -->
 <section class="screen" data-screen="fitting">
+  <div id="welcome"></div>
+  <div id="backHome"></div>
+  <div id="flow">
   <div class="hero">
-    <div><h1 class="h1">Imagine it in our leather</h1><div class="muted">Pick a leather, describe what you want to make, and see it in that leather. Then get the number of hides for your size, from the same lot.</div></div>
+    <div><h1 class="h1">Imagine it in our leather</h1><div class="muted" id="heroSub"></div></div>
+    <div id="whoPill"></div>
   </div>
   <ol class="steps" id="steps">
     <li data-s="1"><b><span>1</span></b><span>Pick a leather</span></li>
@@ -424,7 +450,6 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
   </ol>
 
   <div class="step" data-step="1">
-    <div class="who" id="who"></div>
     <div class="cards" id="leatherList"></div>
     <div class="stepnav"><div class="muted" id="pickSummary">Tap a color to see it on the hide.</div><button class="btn auto" id="pickGo" onclick="goStep(2)" hidden>Continue ›</button></div>
   </div>
@@ -434,8 +459,8 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
       <div class="picked" id="picked2"></div>
       <p class="lbl">What do you want to make?</p>
       <textarea id="idea" aria-label="Describe your idea" placeholder="e.g. Cropped bomber jacket, oversized collar, silver zipper, ribbed cuffs"></textarea>
-      <p class="lbl" style="margin-top:16px">Or pick a District base pattern</p>
-      <div class="patterns" id="patterns">
+      <p class="lbl pro-only" style="margin-top:16px">Or pick a District base pattern</p>
+      <div class="patterns pro-only" id="patterns">
         <button class="pt" data-k="jacket"><svg viewBox="0 0 48 48"><path d="M17 8l7 4 7-4 8 5-3 9-4-1v19H16V21l-4 1-3-9z"/><path d="M24 12v28"/></svg><span>Jacket</span></button>
         <button class="pt" data-k="pants"><svg viewBox="0 0 48 48"><path d="M15 6h18l3 36h-9l-3-20-3 20h-9z"/><path d="M15 12h18"/></svg><span>Pants</span></button>
         <button class="pt" data-k="sofa"><svg viewBox="0 0 48 48"><path d="M8 22v12h32V22"/><path d="M12 22v-8h24v8"/><path d="M8 28h32M12 34v4M36 34v4"/></svg><span>Chair / Sofa</span></button>
@@ -447,18 +472,18 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
         <button onclick="setIdeaText('sofa')">Two-seat sofa, cognac</button>
         <button onclick="setIdeaText('corvette')">1967 Corvette, two front seats</button>
       </div>
-      <p class="lbl" style="margin-top:16px">Or upload a file</p>
+      <p class="lbl" style="margin-top:16px"><span class="pro-only">Or upload a file</span><span class="first-only">Or show us a photo</span></p>
       <div class="upl" id="upl">
         <button class="ut" onclick="pickUpload('photo')"><b>Photo of a piece</b><span>Your jacket, your sofa, your car seat. We change the material to this leather.</span></button>
-        <button class="ut" onclick="pickUpload('sketch')"><b>Sketch or technical drawing</b><span>Becomes a realistic image in this leather.</span></button>
-        <button class="ut" onclick="pickUpload('pattern')"><b>Pattern · DXF or PDF</b><span>Exact sq ft, hides and cutting map from your pieces.</span></button>
+        <button class="ut pro-only" onclick="pickUpload('sketch')"><b>Sketch or technical drawing</b><span>Becomes a realistic image in this leather.</span></button>
+        <button class="ut pro-only" onclick="pickUpload('pattern')"><b>Pattern · DXF or PDF</b><span>Exact sq ft, hides and cutting map from your pieces.</span></button>
       </div>
       <input type="file" id="uplFile" accept="image/*" hidden><input type="file" id="uplPat" accept=".dxf,.pdf,image/*" hidden>
       <div class="uplprev" id="uplPrev" hidden></div>
       <div class="live" id="live"></div>
       <div class="fitrow" id="fitrow">
         <div><p class="lbl">Fit and size</p><div class="chips" id="cFit" style="margin-bottom:8px"></div><div class="chips" id="cSize"></div></div>
-        <div><p class="lbl">Your workshop's waste</p><div class="chips" id="cWaste"></div><div class="muted" style="margin-top:6px">Most garment workshops run 20–30%.</div></div>
+        <div class="pro-only"><p class="lbl">Your workshop's waste</p><div class="chips" id="cWaste"></div><div class="muted" style="margin-top:6px">Most garment workshops run 20–30%.</div></div>
       </div>
       <div class="stepnav"><button class="btn ghost auto" style="min-width:0" onclick="goStep(1)">‹ Back</button><button class="btn auto" onclick="generate()">Create · see it in this leather</button></div>
     </div>
@@ -479,17 +504,18 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
         <p class="lbl" style="margin-top:16px">Change the leather</p>
         <div id="sw3"></div>
         <div class="muted" style="margin-top:6px">Only leathers in stock. Tap to see it in that color.</div>
-        <p class="lbl" style="margin-top:16px">Suggested palettes</p>
-        <div class="pals" id="pals"></div>
+        <p class="lbl pro-only" style="margin-top:16px">Suggested palettes</p>
+        <div class="pals pro-only" id="pals"></div>
         <div class="row" style="margin-top:14px">
-          <button class="btn sm ghost" onclick="compareTwo()">Compare 2 leathers</button>
+          <button class="btn sm ghost pro-only" onclick="compareTwo()">Compare 2 leathers</button>
           <button class="btn sm ghost" onclick="goStep(2)">Edit idea</button>
-          <button class="btn sm ghost" id="btnCompareFull" onclick="go('compare')">Drape &amp; spec sheet</button>
+          <span class="pro-only"><button class="btn sm ghost" id="btnCompareFull" onclick="go('compare')">Drape &amp; spec sheet</button></span>
         </div>
         <div class="muted" style="margin-top:8px">Images are private to your District account. A few per day are included.</div>
       </div>
       <div id="nextStep"></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -535,7 +561,7 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
   <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t" id="hTitle">Pick your hides</span><span class="ld">LD</span></div>
   <div class="frame hidesgrid">
     <div>
-      <div class="hero" style="margin-bottom:10px"><div><h2 class="h2">Every hide in the lot, measured and photographed</h2><div class="muted">No two hides are the same. Choose the exact ones that ship to you, so you know what arrives and you waste less.</div></div><div class="chips" id="hView"></div></div>
+      <div class="hero" style="margin-bottom:10px"><div><h2 class="h2">Every hide in the lot, measured and photographed</h2><div class="muted">No two hides are the same. Choose the exact ones that ship to you, so you know what arrives and you waste less.</div></div><div class="chips pro-only" id="hView"></div></div>
       <div class="hlist" id="hList"></div>
       <div class="muted" style="margin-top:10px" id="hFoot"></div>
     </div>
@@ -572,7 +598,7 @@ table.t th{background:var(--paper-2);font-weight:600;font-size:10px;letter-spaci
 </main>
 <div class="pow"><span>AI images are generated from District's own leather photos. Hide counts come from District's tables and the measured hides in each lot. A District specialist is always one tap away.</span><b>Powered by Sumac</b></div>
 
-<button class="chatfab" id="chatFab" onclick="Chat.open()" aria-label="Ask District"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask District</button>
+<button class="chatfab" id="chatFab" onclick="Chat.open()" aria-label="Ask District"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask District</span></button>
 <div class="chattease" id="chatTease"></div>
 <div class="chat" id="chat" role="dialog" aria-label="District assistant">
   <div class="ch"><div><b id="chatName">District assistant · AI</b><span id="chatSub">Trained on District's leather guide and stock</span></div><button class="x" onclick="Chat.close()" aria-label="Close">×</button></div>
@@ -795,11 +821,11 @@ function renderLeathers(){
   renderWho();
   const el=$('leatherList');el.innerHTML='';
   const ps=$('pickSummary'),pg=$('pickGo');const L0=LEATHERS[S.leather];
-  if(S.picked){ps.innerHTML=`Selected: <b>${L0.name} · ${L0.colors[S.color][0]}</b> · ${money(L0.price)} ${L0.unit}`;pg.hidden=false;pg.textContent=`Continue with ${L0.colors[S.color][0]} ›`;}else{ps.textContent='Tap a color to see it on the hide.';pg.hidden=true;}
-  Object.values(LEATHERS).forEach(L=>{
+  if(S.picked){ps.innerHTML=`Selected: <b>${L0.name} · ${L0.colors[S.color][0]}</b> · ${money(L0.price)} ${L0.unit}`;pg.hidden=false;pg.textContent=`Continue with ${L0.colors[S.color][0]} ›`;}else{ps.textContent=S.persona==='first'?'Tap the color you like. You can change it later.':'Tap a color to see it on the hide.';pg.hidden=true;}
+  Object.values(LEATHERS).filter(L=>S.persona!=='first'||['nappa','bambino','semi'].includes(L.key)).forEach(L=>{
     const sel=S.picked&&L.key===S.leather;const ci=sel?S.color:0;
     const g=document.createElement('div');g.className='lc'+(sel?' sel':'');
-    g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="stock">${L.stock} in stock · lot ${L.lot}</span></div><div class="name">${L.name}</div><div class="tag2">${L.tag}</div><div class="pr">${money(L.price)} ${L.unit}</div><div class="stars">★★★★★<span>(${L.reviews})</span></div><div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="m">${L.thick} · drape ${drapeWord(L.drape)} ${dots(L.drape)}</div><div class="best">Best for: ${L.best}</div>${S.persona==='first'?`<div class="plain">${L.plain}</div>`:''}`;
+    g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="stock pro-only">${L.stock} in stock · lot ${L.lot}</span></div><div class="name">${L.name}</div><div class="tag2 pro-only">${L.tag}</div><div class="pr">${money(L.price)} ${L.unit}</div><div class="stars">★★★★★<span>(${L.reviews})</span></div><div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="m pro-only">${L.thick} · drape ${drapeWord(L.drape)} ${dots(L.drape)}</div><div class="best">Best for: ${L.best}</div>${S.persona==='first'?`<div class="plain">${L.plain}</div>`:''}`;
     g.querySelector('.img').onclick=()=>{S.leather=L.key;S.color=ci;S.picked=true;renderLeathers();};
     const w=g.querySelector('.swatches');
     L.colors.forEach(([n,h],i)=>{const b=document.createElement('button');b.className='sw'+(sel&&i===S.color?' on':'');b.title=L.name+' · '+n;b.setAttribute('aria-label',b.title);b.innerHTML=photo('hide',h);b.onclick=()=>{S.leather=L.key;S.color=i;S.picked=true;renderLeathers();};w.appendChild(b);});
@@ -815,15 +841,15 @@ function detectKind(){const t=$('idea').value.toLowerCase();if(S.pattern&&S.patt
   if(/pant|trouser|jean|legging/.test(t))return 'pants';
   return 'jacket';}
 function renderLive(){const t=$('idea').value.trim();const el=$('live');const fr=$('fitrow');
-  if(!t){el.innerHTML='<span class="muted">Describe the piece or pick an example. We detect the product type and pick the closest District base pattern.</span>';fr.style.display='none';return;}
+  if(!t){el.innerHTML=S.persona==='first'?'<span class="muted">Write it in your own words or tap an example above.</span>':'<span class="muted">Describe the piece or pick an example. We detect the product type and pick the closest District base pattern.</span>';fr.style.display='none';return;}
   const k=detectKind();const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const G=GARMENTS[k];
   el.innerHTML=`<span class="ic">${photo(imgFor(k,S.leather),hex)}</span><span>${S.upload?(S.upload.type==='pattern'?`From your pattern: <b>${S.upload.pattern.pieces.reduce((n,p)=>n+p[2],0)} pieces · ${S.upload.pattern.area} sq ft net · longest piece ${S.upload.pattern.longest} cm</b>. Hides and cutting map use your exact pieces. `:`From your ${S.upload.type}: <b>jacket</b> detected. `):''}Closest base pattern: <b>${G.label}</b>${G.type==='upholstery'?" · estimated from District's upholstery table":''}. <span class="muted">${G.type==='upholstery'?'Finishes with a request to a District expert.':"We'll tell you how many hides for your size."}</span></span>`;
   fr.style.display=G.type==='upholstery'?'none':'grid';const sz=$('cSize');if(sz)sz.parentElement.style.display=S.upload&&S.upload.type==='pattern'?'none':'';}
 function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
   document.querySelectorAll('.steps li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===n);li.classList.toggle('done',s<n);});
   const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
-  $('picked2').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><span><b>${L.name} · ${cn}</b><br><span class="muted">${L.thick} · drape ${L.drape}/5 · lot ${L.lot} · ${L.stock} in stock</span></span><button class="btn link" style="margin-left:auto" onclick="goStep(1)">Change</button>`;
-  $('sumbar').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><b>${L.name} · ${cn}</b><span class="sep">|</span><span>${S.kind?GARMENTS[S.kind].label:''}</span>${S.kind&&GARMENTS[S.kind].type==='garment'?`<span class="sep">|</span><span>${S.fit==='women'?'Women':'Men'} ${S.size} · ${Math.round(S.waste*100)}% waste</span>`:''}`;
+  $('picked2').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><span><b>${L.name} · ${cn}</b><br><span class="muted pro-only">${L.thick} · drape ${L.drape}/5 · lot ${L.lot} · ${L.stock} in stock</span><span class="muted first-only">${L.plain}</span></span><button class="btn link" style="margin-left:auto" onclick="goStep(1)">Change</button>`;
+  $('sumbar').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><b>${L.name} · ${cn}</b><span class="sep">|</span><span>${S.kind?GARMENTS[S.kind].label:''}</span>${S.kind&&GARMENTS[S.kind].type==='garment'?`<span class="sep">|</span><span>${S.fit==='women'?'Women':'Men'} ${S.size}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span></span>`:''}`;
   if(n===2)renderLive();window.scrollTo({top:0,behavior:'smooth'});}
 
 let genRun=0;
@@ -865,7 +891,7 @@ function renderStep3(pal){
   renderRefine(pal);
   const vt=$('viewtog');vt.innerHTML='';if(!pal&&S.kind==='pants'&&!S.liveImg&&!S.upload){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderStep3();};vt.appendChild(b);});}
   const w=$('sw3');w.innerHTML='';
-  Object.values(LEATHERS).forEach(LL=>{if(up!==!!LL.upholstery)return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
+  Object.values(LEATHERS).forEach(LL=>{if(up!==!!LL.upholstery)return;if(S.persona==='first'&&!['nappa','bambino','semi'].includes(LL.key))return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
     LL.colors.forEach(([n,hx],i)=>{const b=document.createElement('button');b.className='sw'+(!pal&&LL.key===S.leather&&i===S.color?' on':'');b.title=LL.name+' · '+n;b.innerHTML=photo('hide',hx);b.onclick=()=>{S.leather=LL.key;S.color=i;S.picked=true;renderLeathers();generate();};ws.appendChild(b);});w.appendChild(g);});
   const ps=$('pals');ps.innerHTML='';
   PALETTES.forEach(p=>{const b=document.createElement('button');b.className='pal'+(pal===p?' on':'');b.innerHTML=`<div class="d">${p.c.map(([k,i])=>`<i style="background:${LEATHERS[k].colors[i][1]}"></i>`).join('')}</div><b>${p.n}</b><span>${p.c.map(([k,i])=>LEATHERS[k].colors[i][0]).join(' + ')}</span>`;b.onclick=()=>showPalette(p);ps.appendChild(b);});
@@ -885,32 +911,44 @@ function renderNext(){
       <div class="spacer"></div><button class="btn" onclick="startProject()">Send to a District expert</button>
       <div class="muted" style="margin-top:8px">The request arrives with the image, car model or piece, use, budget and photos. Your project stays private.</div>`;return;}
   const P=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null;const r=compute(S.kind,S.leather,S.fit,S.size,S.waste,P);
-  n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How many hides?</div><div class="muted">${P?`From your pattern: <b>${P.pieces.reduce((q,p)=>q+p[2],0)} pieces · ${P.area} sq ft net</b> (exact, not an estimate)`:`Closest base pattern: <b>${G.label}</b>`}</div>
+  n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How many hides?</div><div class="muted">${P?`From your pattern: <b>${P.pieces.reduce((q,p)=>q+p[2],0)} pieces · ${P.area} sq ft net</b> (exact, not an estimate)`:`<span class="pro-only">Closest base pattern: <b>${G.label}</b></span><span class="first-only">For your ${G.label.split(',')[0]}, in your size</span>`}</div>
     ${P?`<table class="t" style="margin:8px 0;font-size:11px">${P.pieces.map(p=>`<tr><td><b>${p[0]}</b> ${p[1]}</td><td>×${p[2]}</td><td>${p[3]} sq ft</td><td>${p[4]} cm</td></tr>`).join('')}</table>`:`<div class="chips" style="margin:8px 0" id="nFit"></div><div class="chips" style="margin:0 0 8px" id="nSize"></div>`}
-    <div class="big">${r.min===r.rec?r.rec:r.min+'–'+r.rec}<small>${r.label}</small>${r.min!==r.rec?`<span class="rec">Recommended: ${r.rec}</span>`:''}</div>
-    <div class="muted">${P?r.area:Math.round(r.area)} sq ft + ${Math.round(S.waste*100)}% waste = ${Math.round(r.sq)} sq ft. ${r.note}</div>
+    <div class="big"><span class="pro-only">${r.min===r.rec?r.rec:r.min+'–'+r.rec}</span><span class="first-only">${r.rec}</span><small>${r.label}</small>${r.min!==r.rec?`<span class="rec pro-only">Recommended: ${r.rec}</span>`:''}</div>
+    <div class="muted pro-only">${P?r.area:Math.round(r.area)} sq ft + ${Math.round(S.waste*100)}% waste = ${Math.round(r.sq)} sq ft. ${r.note}</div>
+    <div class="muted first-only">Enough leather for your ${G.label.split(',')[0]} in size ${S.size}, with room for mistakes.</div>
     <div class="small ${r.stockOk?'ok':'warn'}" style="margin-top:6px">${r.stockOk?'✓ Same lot '+L.lot+' · '+L.stock+' left':'✗ Only '+L.stock+' left in lot '+L.lot+'. Talk to District before buying.'}</div>
     <div class="small ok">✓ ${r.rec} × ${money(r.price)}${r.disc?' · '+Math.round(r.disc*100)+'% off':''} = ${money(r.total)}${r.total>=250?' · free shipping':''}</div>
-    ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <a href="#" onclick="go('cutmap');return false">See cutting map</a> or pick a bigger hide.</div>`}
-    ${r.nudge?`<div class="nudge" style="margin-top:10px"><b>Add ${r.nudge.q-r.rec} spare → ${r.nudge.q} for ${money(r.nudge.total)} (${Math.round(r.nudge.d*100)}% off).</b><br>Same lot, in case a piece needs recutting.</div>`:''}</div>
+    ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <span class="pro-only"><a href="#" onclick="go('cutmap');return false">See cutting map</a> or pick a bigger hide.</span></div>`}
+    ${r.nudge?`<div class="nudge pro-only" style="margin-top:10px"><b>Add ${r.nudge.q-r.rec} spare → ${r.nudge.q} for ${money(r.nudge.total)} (${Math.round(r.nudge.d*100)}% off).</b><br>Same lot, in case a piece needs recutting.</div>`:''}</div>
     <div class="spacer"></div><button class="btn" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>
-    <div class="spacer"></div><button class="btn ghost" onclick="openHides()">Pick my exact hides · lot ${L.lot}</button>
-    <div class="spacer"></div><button class="btn ghost" onclick="${S.kind==='pants'?"go('cutmap')":"toast('Cutting map for the jacket: Phase 1 (drawn by the pattern maker)')"}">See cutting map</button>
-    <div class="row" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="Chat.open();Chat.handoff('asked')">Chat with an expert</button></div>`;
+    <div class="spacer"></div><button class="btn ghost" onclick="openHides()"><span class="pro-only">Pick my exact hides · lot ${L.lot}</span><span class="first-only">See the hides and what I can save</span></button>
+    <div class="spacer first-only"></div><button class="btn ghost first-only" onclick="Chat.open()">Ask District a question</button>
+    <div class="spacer pro-only"></div><button class="btn ghost pro-only" onclick="${S.kind==='pants'?"go('cutmap')":"toast('Cutting map for the jacket: Phase 1 (drawn by the pattern maker)')"}">See cutting map</button>
+    <div class="row pro-only" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="Chat.open();Chat.handoff('asked')">Chat with an expert</button></div>`;
   if(!P){chips('nFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();renderNext();});chips('nSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();renderNext();});}
 }
 function startProject(){const G=GARMENTS[S.kind];const r=compute(S.kind,S.leather,S.fit,S.size,.25);Object.assign(PRJ,{what:G.what,kind:S.kind,leather:S.leather,color:S.color,hides:r.rec,live:S.liveImg,model:S.kind==='seats'?'1967 Corvette, 2 front seats':''});go('project');}
 
 
 /* ======================= WHO ARE YOU (segmentation) ======================= */
-const WHO={first:['First time with leather',"We keep it simple: plain words on every leather, how many hides and what it costs. Ask the assistant anything."],
-  pro:['I work with leather','Technical view on: thickness, drape, longest piece, and your pattern laid on every hide.'],
-  back:["I've bought from District",'']};
-function renderWho(){const el=$('who');if(!el)return;
-  let note=S.persona?WHO[S.persona][1]:'';
-  if(S.persona==='back')note=`Welcome back, Sofía. Last order: Jacket M · Italian Nappa Lamb · Black · 5 hides · Lot 214 (14 left, same dye lot). <span class="chips" style="display:inline-flex;margin-left:8px;vertical-align:middle"><button class="chip" onclick="addCart(5,'Nappa Lamb · Black · Lot 214 (reorder)')">Reorder same lot</button><button class="chip" onclick="openHides('jacket','nappa',0)">Pick the hides</button></span>`;
-  el.innerHTML=`<span class="q">Welcome. What brings you in?</span><span class="chips">${Object.entries(WHO).map(([k,v])=>`<button class="chip${S.persona===k?' on':''}" onclick="setWho('${k}')">${v[0]}</button>`).join('')}</span>${note?`<span class="note2">${note}</span>`:''}`;}
-function setWho(k){S.persona=S.persona===k?null:k;H.view=S.persona==='pro'?'pattern':'simple';renderLeathers();}
+const WHO={
+  first:{t:'First time with leather',d:'I have an idea and I want to see it. Keep it simple.',pts:['Three leathers explained in plain words','See your idea, get the number of hides and the price','Ask anything, a person is one tap away'],sub:'Pick a leather, tell us what you want to make and see it. We tell you how many hides to buy.',ic:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'},
+  pro:{t:'I work with leather',d:'Designer, brand, workshop or upholsterer. Show me the technical side.',pts:['Thickness, drape, longest piece, cutting map','Upload a sketch or your own pattern (DXF / PDF)','Pick the exact hides from the lot'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/>'},
+  back:{t:"I've bought from District",d:'Reorder from the same lot or pick up a saved project.',pts:['Your last orders and saved projects','Reorder with the same dye lot','Start something new with your settings'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/><path d="M12 8v4l3 2"/>'}};
+function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)return;
+  document.body.classList.remove('p-first','p-pro','p-back');if(S.persona)document.body.classList.add('p-'+S.persona);
+  const N=LEATHERS.nappa;
+  w.style.display=S.persona?'none':'';bh.style.display=S.persona==='back'&&!S.backStarted?'':'none';fl.style.display=S.persona&&!(S.persona==='back'&&!S.backStarted)?'':'none';
+  if(!S.persona)w.innerHTML=`<div class="welcome"><h1 class="h1">Imagine it in our leather</h1><div class="muted" style="font-size:14px">Welcome to District. Tell us what brings you in and we show you only what you need.</div><div class="wcards">${Object.entries(WHO).map(([k,v])=>`<button class="wc" onclick="setWho('${k}')"><svg viewBox="0 0 24 24">${v.ic}</svg><b>${v.t}</b><span>${v.d}</span><ul>${v.pts.map(x=>`<li>${x}</li>`).join('')}</ul><i>Start ›</i></button>`).join('')}</div></div>`;
+  if(S.persona==='back'&&!S.backStarted)bh.innerHTML=`<div class="backhome"><div class="hero"><div><h1 class="h1" style="font-size:28px">Welcome back, Sofía</h1><div class="muted">Your orders and saved projects. Reorders stay in the same dye lot while it has stock.</div></div><span class="pill">${WHO.back.t}<button onclick="setWho(null)">Change</button></span></div>
+    <p class="lbl">Last order</p>
+    <div class="proj"><div class="th">${photo('mjacket',N.colors[0][1])}</div><div style="flex:1"><b>Bomber jacket · M</b><div class="muted">Italian Nappa Lamb · Black · 5 hides · Lot 214</div><div class="small ok">✓ Lot 214 still has 14 hides. The color will match.</div></div><span class="chips"><button class="chip on" onclick="addCart(5,'Nappa Lamb · Black · Lot 214 (reorder)')">Reorder same lot</button><button class="chip" onclick="openHides('jacket','nappa',0)">Pick the hides</button></span></div>
+    <p class="lbl" style="margin-top:18px">Saved project</p>
+    <div class="proj"><div class="th">${photo('mpantsf',N.colors[3][1])}</div><div style="flex:1"><b>Wide-leg pants · M</b><div class="muted">Italian Nappa Lamb · Cognac · 4 to 5 hides · not ordered yet</div></div><span class="chips"><button class="chip" onclick="resumeSaved()">Open project</button></span></div>
+    <div class="stepnav"><div class="muted">Need something else? A person at District is one tap away.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
+  if(S.persona){$('heroSub').textContent=WHO[S.persona].sub;$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
+function setWho(k){S.persona=k;S.backStarted=false;H.view=k==='pro'?'pattern':'simple';if(k==='first'&&!['nappa','bambino','semi'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}renderLeathers();if(S.generated&&k)renderNext();window.scrollTo({top:0});}
+function resumeSaved(){S.backStarted=true;S.leather='nappa';S.color=3;S.picked=true;renderLeathers();goStep(2);setIdeaText('pants');generate();}
 
 /* ======================= CHANGE A DETAIL ======================= */
 const VARIANTS=[['','Shirt collar'],['hood','Hood'],['puffy','Puffy collar']];
@@ -952,7 +990,7 @@ function openHides(kind,leather,color){const c={kind:kind||S.kind||'jacket',leat
   H.ctx=c;const r=compute(c.kind,c.leather,c.fit,c.size,c.waste,c.P);H.sel=new Set(bestHides(hidesFor(c.leather),r.sq*HMARGIN).map(h=>h.id));H.best=new Set(H.sel);go('hides');}
 function renderHides(){if(!H.ctx)return openHides();const c=H.ctx,L=LEATHERS[c.leather],[cn,hex]=L.colors[c.color],G=GARMENTS[c.kind];const hs=hidesFor(c.leather);const r=compute(c.kind,c.leather,c.fit,c.size,c.waste,c.P);
   $('hTitle').textContent=`Pick your hides · ${L.short} · ${cn} · Lot ${L.lot}`;
-  chips('hView',[['simple','What I save'],['pattern','My pattern on each hide']],H.view,v=>{H.view=v;renderHides();});
+  if(S.persona==='first')H.view='simple';chips('hView',[['simple','What I save'],['pattern','My pattern on each hide']],H.view,v=>{H.view=v;renderHides();});
   const sel=hs.filter(h=>H.sel.has(h.id));const pcs=PIECES[c.kind][L.kind==='cow'?'cow':'lamb'];const kk=Math.max(1,sel.length);const assign={};sel.forEach((h,i)=>assign[h.id]=pcs.slice(Math.round(i*pcs.length/kk),Math.round((i+1)*pcs.length/kk)));
   const list=$('hList');list.className='hlist'+(H.view==='pattern'?' big':'');
   const show=H.view==='pattern'?sel.concat(hs.filter(h=>!H.sel.has(h.id))):hs;
@@ -977,7 +1015,7 @@ const Chat={human:false,started:false,teased:false,
   el:id=>document.getElementById(id),
   open(){this.el('chat').classList.add('on');this.el('chatFab').style.display='none';this.el('chatTease').classList.remove('on');if(!this.started){this.started=true;this.bot(`Hi, I'm District's assistant. I know every leather in stock and I can see the project you are working on. What do you need?`);}this.quick();},
   close(){this.el('chat').classList.remove('on');this.el('chatFab').style.display='';},
-  tease(){if(this.teased||this.started)return;this.teased=true;const t=this.el('chatTease');t.textContent='Questions about this leather or how many hides? Ask me.';t.classList.add('on');t.onclick=()=>this.open();setTimeout(()=>t.classList.remove('on'),7000);},
+  tease(){if(this.teased||this.started)return;this.teased=true;const t=this.el('chatTease');t.textContent='Questions about this leather or how many hides? Ask me.';t.classList.add('on');t.onclick=()=>this.open();setTimeout(()=>t.classList.remove('on'),4500);},
   add(cls,who,html){const b=this.el('chatBody');const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=(who?`<span class="who2">${who}</span>`:'')+html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;},
   bot(html){return this.add('bot','District assistant · AI',html);},
   ctx(){const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const kind=S.kind&&GARMENTS[S.kind].type==='garment'?S.kind:null;const r=kind?compute(kind,S.leather,S.fit,S.size,S.waste):null;return{L,cn,hex,kind,r};},
@@ -1003,7 +1041,7 @@ const Chat={human:false,started:false,teased:false,
     if(/^(hi|hello|hey|hola)\b/.test(q))return this.bot(`Hello. Ask me which leather fits your piece, how many hides you need, or anything about thickness, drape and lots.`);
     this.bot(`That is one for a District specialist. I'm passing you over with your project attached so you do not repeat anything.`);setTimeout(()=>this.handoff('auto'),700);},
   handoff(why){if(this.human)return;if(!this.el('chat').classList.contains('on'))this.open();this.human=true;const c=this.ctx();
-    this.add('sys','',`<b>Connecting you to the District showroom.</b><br>They receive, without you typing it again:<br>• ${c.L.name} · ${c.cn} · Lot ${c.L.lot}${c.kind?`<br>• ${GARMENTS[c.kind].label} · ${S.fit==='women'?'Women':'Men'} ${S.size}<br>• ${c.r.min===c.r.rec?c.r.rec:c.r.min+'–'+c.r.rec} ${c.r.label}, ${Math.round(c.r.sq)} sq ft with waste`:''}${S.persona?`<br>• ${WHO[S.persona][0]}`:''}<br>• This conversation. It is also saved on your customer record.`);
+    this.add('sys','',`<b>Connecting you to the District showroom.</b><br>They receive, without you typing it again:<br>• ${c.L.name} · ${c.cn} · Lot ${c.L.lot}${c.kind?`<br>• ${GARMENTS[c.kind].label} · ${S.fit==='women'?'Women':'Men'} ${S.size}<br>• ${c.r.min===c.r.rec?c.r.rec:c.r.min+'–'+c.r.rec} ${c.r.label}, ${Math.round(c.r.sq)} sq ft with waste`:''}${S.persona?`<br>• ${WHO[S.persona].t}`:''}<br>• This conversation. It is also saved on your customer record.`);
     this.el('chatHum').style.display='none';this.el('chatName').textContent='District showroom';this.el('chatSub').textContent='A person from the sales floor · replies here and by email';this.quick();
     setTimeout(()=>this.add('human','District specialist · person',`Hi, this is the showroom on 38th St. I have your project open${c.kind?`: ${GARMENTS[c.kind].label} in ${c.L.short} ${c.cn}`:''}. I can pull the hides from lot ${c.L.lot} and look at them with you. What would you like to know?`),1500);},
   humanReply(t){const q=t.toLowerCase(),c=this.ctx();let a=`Got it. Let me check on the floor and I'll answer here and by email within the hour.`;
