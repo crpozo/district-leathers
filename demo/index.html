@@ -150,6 +150,34 @@ body:not(.p-first) .ut{border-style:solid;min-height:96px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,243,59,.9)}100%{box-shadow:0 0 0 16px rgba(233,243,59,0)}}
 .btn.pulse{animation:pulse .9s ease-out 2}
 [hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;background:#fff;border:0;border-right:1px solid var(--line);padding:12px 14px;min-height:60px}
+.seg button:last-child{border-right:0}
+.seg svg{grid-row:1/3;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.seg b{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.seg span{font-size:11px;color:var(--ink-3)}
+.seg button.on{background:var(--ink);color:#fff}.seg button.on span{color:#cfcfcf}
+@media (max-width:620px){.seg{grid-template-columns:1fr}.seg button{border-right:0;border-bottom:1px solid var(--line)}}
+.ut svg{width:30px;height:30px;fill:none;stroke:#222;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+body.p-first .ut svg{display:none}
+body:not(.p-first) #gStart{order:1}
+body:not(.p-first) .ideaWrap[data-start] #gUpload,body:not(.p-first) .ideaWrap[data-start] #gBase,body:not(.p-first) .ideaWrap[data-start] #gDescribe,body:not(.p-first) .ideaWrap[data-start] #gEx{display:none;order:2}
+body:not(.p-first) .ideaWrap[data-start="file"] #gUpload,body:not(.p-first) .ideaWrap[data-start="base"] #gBase,body:not(.p-first) .ideaWrap[data-start="text"] #gDescribe,body:not(.p-first) .ideaWrap[data-start="text"] #gEx{display:block}
+body:not(.p-first) .ideaWrap[data-start] #gUpload>.lbl,body:not(.p-first) .ideaWrap[data-start] #gBase>.lbl{margin-top:18px!important}
+body:not(.p-first) .ideaWrap[data-start] #gDescribe{margin-top:18px}
+body:not(.p-first) .ideaWrap[data-start] #gDescribe textarea{min-height:110px}
+body:not(.p-first) .ut{border:1.5px solid var(--line);padding:16px 14px;min-height:0}
+body:not(.p-first) .ut.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+body:not(.p-first) .picked{background:var(--paper-2);border-radius:4px;padding:10px 12px;margin-bottom:18px}
+body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;padding:14px;margin-top:14px}
+.stage{overflow:hidden}
+.stage #imArt>.ph,.stage figure>.ph{transform:scale(var(--sz,1));transition:transform .35s ease}
+.stage .badge.szb{top:auto;bottom:12px;left:12px;font-size:11px;padding:6px 9px}
+@keyframes flashbg{0%{background-color:var(--announce)}100%{background-color:transparent}}
+.flash{animation:flashbg .9s ease-out}
+#sumbar.flash{animation:none;box-shadow:inset 0 0 0 2px var(--announce);transition:box-shadow .9s}
+.calcchip{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:3px;background:#fff;border:1px solid #d6dca3;font-size:12px}
+.live>span:last-child{display:block}
 /* (old inline bar, unused) */
 .who{background:var(--paper-2);border-radius:4px;padding:12px 14px;margin:0 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
 .who .q{font-weight:600}
@@ -485,12 +513,18 @@ body:not(.p-first) .ut{border-style:solid;min-height:96px}
   <div class="step" data-step="2">
     <div class="ideaWrap">
       <div class="picked" id="picked2"></div>
+      <div class="pro-only" id="gStart"><p class="lbl">How do you want to start?</p>
+        <div class="seg" id="startTabs">
+          <button data-t="file"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><b>My own file</b><span>Photo, sketch or pattern</span></button>
+          <button data-t="base"><svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 5 3-2 5-3-1v11H8V10l-3 1-2-5z"/></svg><b>District base pattern</b><span>Made by our pattern makers</span></button>
+          <button data-t="text"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg><b>Describe it</b><span>In your own words</span></button>
+        </div></div>
       <div id="gDescribe">
-      <p class="lbl"><span class="first-only">What do you want to make?</span><span class="pro-only">Or describe it</span></p>
+      <p class="lbl"><span class="first-only">What do you want to make?</span><span class="pro-only">Describe the piece</span></p>
       <textarea id="idea" aria-label="Describe your idea" placeholder="e.g. Cropped bomber jacket, oversized collar, silver zipper, ribbed cuffs"></textarea>
       </div>
       <div id="gBase">
-      <p class="lbl pro-only" style="margin-top:16px">Or start from a District base pattern</p>
+      <p class="lbl pro-only" style="margin-top:16px">Choose a base pattern</p>
       <div class="patterns pro-only" id="patterns">
         <button class="pt" data-k="jacket"><svg viewBox="0 0 48 48"><path d="M17 8l7 4 7-4 8 5-3 9-4-1v19H16V21l-4 1-3-9z"/><path d="M24 12v28"/></svg><span>Jacket</span></button>
         <button class="pt" data-k="pants"><svg viewBox="0 0 48 48"><path d="M15 6h18l3 36h-9l-3-20-3 20h-9z"/><path d="M15 12h18"/></svg><span>Pants</span></button>
@@ -507,11 +541,11 @@ body:not(.p-first) .ut{border-style:solid;min-height:96px}
       </div>
       </div>
       <div id="gUpload">
-      <p class="lbl" style="margin-top:16px"><span class="pro-only">Start from your own file</span><span class="first-only">Or show us a photo</span></p>
+      <p class="lbl" style="margin-top:16px"><span class="pro-only">Choose the file you have</span><span class="first-only">Or show us a photo</span></p>
       <div class="upl" id="upl">
-        <button class="ut" onclick="pickUpload('photo')"><b>Photo of a piece</b><span>Your jacket, your sofa, your car seat. We change the material to this leather.</span></button>
-        <button class="ut pro-only" onclick="pickUpload('sketch')"><b>Sketch or technical drawing</b><span>Becomes a realistic image in this leather.</span></button>
-        <button class="ut pro-only" onclick="pickUpload('pattern')"><b>Pattern · DXF or PDF</b><span>Exact sq ft, hides and cutting map from your pieces.</span></button>
+        <button class="ut" onclick="pickUpload('photo')"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg><b>Photo of a piece</b><span>Your jacket, your sofa, your car seat. We change the material to this leather.</span></button>
+        <button class="ut pro-only" onclick="pickUpload('sketch')"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/><path d="M13 20h7"/></svg><b>Sketch or technical drawing</b><span>Becomes a realistic image in this leather.</span></button>
+        <button class="ut pro-only" onclick="pickUpload('pattern')"><svg viewBox="0 0 24 24"><path d="M5 3h6l1 6c0 2 2 3 4 3l-1 9H6l-1-9z"/><path d="M5 12h3M14 21l1-4"/></svg><b>Pattern · DXF or PDF</b><span>Exact sq ft, hides and cutting map from your pieces.</span></button>
       </div>
       <input type="file" id="uplFile" accept="image/*" hidden><input type="file" id="uplPat" accept=".dxf,.pdf,image/*" hidden>
       <div class="uplprev" id="uplPrev" hidden></div>
@@ -530,7 +564,7 @@ body:not(.p-first) .ut{border-style:solid;min-height:96px}
     <div class="result3">
       <div>
         <div class="stage" id="stage">
-          <span class="badge" id="badge">AI image · for inspiration</span>
+          <span class="badge" id="badge">AI image · for inspiration</span><span class="badge szb" id="szBadge"></span>
           <div id="imArt" style="width:100%;display:grid;place-items:center"></div>
           <div class="gen" id="gen"><div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase" id="genText">Generating…</div><div class="bar"><i></i></div><div class="muted" style="margin-top:8px;min-height:18px" id="genSub">Studio photo · plain background · District leather as texture reference</div></div></div>
         </div>
@@ -872,26 +906,36 @@ function renderLeathers(){
     el.appendChild(g);
   });
 }
+function setStart(t,keep){S.start=t;const w=document.querySelector('.ideaWrap');if(w)w.dataset.start=t;document.querySelectorAll('#startTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(!keep){if(t!=='file'&&S.upload)clearUpload();if(t!=='base'){S.pattern=null;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));}if(t!=='text'&&!S.upload&&!(t==='base'&&S.pattern)){$('idea').value='';S.patternFilled=false;}renderLive();}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#startTabs button');if(b)setStart(b.dataset.t);});
 function pickLeather(k,i){S.leather=k;S.color=i;S.picked=true;renderLeathers();toNext();}
 function toNext(){const b=$('pickGo');if(b&&!b.hidden)setTimeout(()=>{b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');},60);}
-function setIdeaText(k){S.variant='';S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
-function pickPattern(k){S.pattern=k;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const ta=$('idea');if(!ta.value.trim()||S.patternFilled){ta.value=IDEAS[k]||'';S.patternFilled=true;}if(['sofa','seats'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
-function renderFit(){chips('cFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();if(S.generated)renderNext();});chips('cSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();if(S.generated)renderNext();});chips('cWaste',[[.2,'20%'],[.25,'25%'],[.3,'30%']],S.waste,v=>{S.waste=v;renderFit();if(S.generated)renderNext();});}
+function setIdeaText(k){if(S.start&&S.start!=='text')setStart('text',true);if(S.upload)clearUpload();S.variant='';S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
+function pickPattern(k){if(S.persona!=='first'){$('idea').value='';}S.pattern=k;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const ta=$('idea');if(!ta.value.trim()||S.patternFilled){ta.value=IDEAS[k]||'';S.patternFilled=true;}if(['sofa','seats'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
+function fitChanged(){renderFit();renderLive();flash('#liveCalc');if(S.generated)renderNext(true);}
+function renderFit(){chips('cFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;fitChanged();});chips('cSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;fitChanged();});chips('cWaste',[[.2,'20%'],[.25,'25%'],[.3,'30%']],S.waste,v=>{S.waste=v;fitChanged();});}
 function detectKind(){const t=$('idea').value.toLowerCase();if(S.pattern&&S.patternFilled)return S.pattern;
   if(/sofa|couch|settee|loveseat|chair|armchair|ottoman|bench/.test(t))return 'sofa';
   if(/corvette|seat|car |car$|interior|upholster|bucket|mustang|porsche/.test(t))return 'seats';
   if(/pant|trouser|jean|legging/.test(t))return 'pants';
   return 'jacket';}
 function renderLive(){const t=$('idea').value.trim();const el=$('live');const fr=$('fitrow');
-  if(!t){el.innerHTML=S.persona==='first'?'<span class="muted">Write it in your own words or tap an example above.</span>':'<span class="muted">Describe the piece or pick an example. We detect the product type and pick the closest District base pattern.</span>';fr.style.display='none';return;}
+  if(!t){el.innerHTML=S.persona==='first'?'<span class="muted">Write it in your own words or tap an example above.</span>':S.start==='file'?'<span class="muted">Choose the file type. You can use our sample or a file from this iPad.</span>':S.start==='base'?'<span class="muted">Pick a base pattern. You set the fit and size next.</span>':'<span class="muted">Describe the piece or pick an example. We detect the product type and pick the closest District base pattern.</span>';fr.style.display='none';return;}
   const k=detectKind();const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const G=GARMENTS[k];
   el.innerHTML=`<span class="ic">${photo(imgFor(k,S.leather),hex)}</span><span>${S.upload?(S.upload.type==='pattern'?`From your pattern: <b>${S.upload.pattern.pieces.reduce((n,p)=>n+p[2],0)} pieces · ${S.upload.pattern.area} sq ft net · longest piece ${S.upload.pattern.longest} cm</b>. Hides and cutting map use your exact pieces. `:`From your ${S.upload.type}: <b>jacket</b> detected. `):''}Closest base pattern: <b>${G.label}</b>${G.type==='upholstery'?" · estimated from District's upholstery table":''}. <span class="muted">${G.type==='upholstery'?'Finishes with a request to a District expert.':"We'll tell you how many hides for your size."}</span></span>`;
+  if(G.type==='garment'){const P0=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,r0=compute(k,S.leather,S.fit,S.size,S.waste,P0);el.querySelector('span:last-child').insertAdjacentHTML('beforeend',`<span id="liveCalc" class="calcchip">${P0?'Your pattern':`${S.fit==='women'?'Women':'Men'} ${S.size}`}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span> → <b>${Math.round(r0.sq)} sq ft · ${S.persona==='first'||r0.min===r0.rec?r0.rec:r0.min+'–'+r0.rec} ${r0.label}</b></span>`);}
   fr.style.display=G.type==='upholstery'?'none':'grid';const sz=$('cSize');if(sz)sz.parentElement.style.display=S.upload&&S.upload.type==='pattern'?'none':'';}
+function updateSum(){const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
+  $('sumbar').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><b>${L.name} · ${cn}</b><span class="sep">|</span><span>${S.kind?GARMENTS[S.kind].label:''}</span>${S.kind&&GARMENTS[S.kind].type==='garment'?`<span class="sep">|</span><span>${S.fit==='women'?'Women':'Men'} ${S.size}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span></span>`:''}`;}
+function sizeScale(){if(!S.kind||GARMENTS[S.kind].type!=='garment')return 1;return (0.88+(SIZES[S.size]-0.9)/0.35*0.18)*(S.fit==='men'?1.04:1);}
+function flash(sel){document.querySelectorAll(sel).forEach(e=>{e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');});}
+function applySize(){const st=$('stage');if(!st)return;st.style.setProperty('--sz',sizeScale().toFixed(3));const g=S.kind&&GARMENTS[S.kind].type==='garment';const bd=$('szBadge');bd.style.display=g?'':'none';if(g)bd.innerHTML=`${S.fit==='women'?'Women':'Men'} · <b>${S.size}</b>`;}
 function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
   document.querySelectorAll('.steps li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===n);li.classList.toggle('done',s<n);});
   const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
   $('picked2').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><span><b>${L.name} · ${cn}</b><br><span class="muted pro-only">${L.thick} · drape ${L.drape}/5 · lot ${L.lot} · ${L.stock} in stock</span><span class="muted first-only">${L.plain}</span></span><button class="btn link" style="margin-left:auto" onclick="goStep(1)">Change</button>`;
-  $('sumbar').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><b>${L.name} · ${cn}</b><span class="sep">|</span><span>${S.kind?GARMENTS[S.kind].label:''}</span>${S.kind&&GARMENTS[S.kind].type==='garment'?`<span class="sep">|</span><span>${S.fit==='women'?'Women':'Men'} ${S.size}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span></span>`:''}`;
+  updateSum();
   if(n===2)renderLive();window.scrollTo({top:0,behavior:'smooth'});}
 
 let genRun=0;
@@ -926,13 +970,14 @@ function compareTwo(){
   $('badge').textContent='AI images · for inspiration';
   renderStep3({n:'',c:[[S.leather,S.color],[altKey,ai]]});
 }
+function renderStep3Spec(){const L=LEATHERS[S.leather];const G3=GARMENTS[S.kind],P3=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,lg=P3?P3.longest:G3.longest;const r3=G3.type==='garment'?compute(S.kind,S.leather,S.fit,S.size,S.waste,P3):null;
+   $('spec3').innerHTML=`<div><p class="lbl">Thickness</p><b>${L.thick.split(' · ')[0]}</b><br>${L.thick.split(' · ')[1]||''}</div><div><p class="lbl">Drape</p><b>${L.drape}/5</b> ${drapeWord(L.drape)}</div><div><p class="lbl">Stretch</p><b>${L.stretch}</b></div><div><p class="lbl">Hide size</p><b>${L.low}–${L.high}</b> sq ft</div><div><p class="lbl">Longest piece</p>${lg?`<b class="${L.useful>=lg?'ok':'warn'}">${lg} cm ${L.useful>=lg?'fits':'needs a seam'}</b><br>hide ≈ ${L.useful} cm`:'<b>By table</b>'}</div><div><p class="lbl">Weight</p>${r3?`<b>≈ ${r3.weight.toFixed(1)} kg</b>`:'<b>n/a</b>'}</div>`;}
 function renderStep3(pal){
   const L=LEATHERS[S.leather],[cn]=L.colors[S.color];const up=GARMENTS[S.kind].type==='upholstery';
   $('cap3').innerHTML=pal?pal.c.map(([k,i])=>`<span><b>${LEATHERS[k].colors[i][0]}</b> · ${LEATHERS[k].short}</span>`).join(''):`<span><b>${cn}</b> · ${L.short}</span>`;
   $('btnCompareFull').style.display=S.kind==='pants'?'':'none';
   renderRefine(pal);
-  {const G3=GARMENTS[S.kind],P3=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,lg=P3?P3.longest:G3.longest;const r3=G3.type==='garment'?compute(S.kind,S.leather,S.fit,S.size,S.waste,P3):null;
-   $('spec3').innerHTML=`<div><p class="lbl">Thickness</p><b>${L.thick.split(' · ')[0]}</b><br>${L.thick.split(' · ')[1]||''}</div><div><p class="lbl">Drape</p><b>${L.drape}/5</b> ${drapeWord(L.drape)}</div><div><p class="lbl">Stretch</p><b>${L.stretch}</b></div><div><p class="lbl">Hide size</p><b>${L.low}–${L.high}</b> sq ft</div><div><p class="lbl">Longest piece</p>${lg?`<b class="${L.useful>=lg?'ok':'warn'}">${lg} cm ${L.useful>=lg?'fits':'needs a seam'}</b><br>hide ≈ ${L.useful} cm`:'<b>By table</b>'}</div><div><p class="lbl">Weight</p>${r3?`<b>≈ ${r3.weight.toFixed(1)} kg</b>`:'<b>n/a</b>'}</div>`;}
+  renderStep3Spec();
   const vt=$('viewtog');vt.innerHTML='';if(!pal&&S.kind==='pants'&&!S.liveImg&&!S.upload){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderStep3();};vt.appendChild(b);});}
   const w=$('sw3');w.innerHTML='';
   Object.values(LEATHERS).forEach(LL=>{if(up!==!!LL.upholstery)return;if(S.persona==='first'&&!['nappa','bambino','semi'].includes(LL.key))return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
@@ -945,7 +990,7 @@ function showPalette(p){
   a.innerHTML=p.c.map(([k,i])=>{const L=LEATHERS[k];return `<figure>${photo(viewImg(S.kind,S.view),L.colors[i][1])}<figcaption>${L.colors[i][0]} · ${L.short}</figcaption></figure>`;}).join('');
   $('badge').textContent='AI images · for inspiration';renderStep3(p);
 }
-function renderNext(){
+function renderNext(changed){updateSum();applySize();if(changed)setTimeout(()=>flash('#nextStep .big,#nextStep .needline,#sumbar,#szBadge,#spec3'),0);if(changed&&S.kind&&GARMENTS[S.kind].type==='garment'&&$('spec3'))renderStep3Spec();
   const n=$('nextStep');const L=LEATHERS[S.leather],G=GARMENTS[S.kind],[cn]=L.colors[S.color];
   if(G.type==='upholstery'){
     const r=compute(S.kind,S.leather,S.fit,S.size,.25);const tbl=G.table==='auto'?"District's auto upholstery table":"District's furniture table (1 yard of fabric ≈ 18 sq ft)";
@@ -958,8 +1003,8 @@ function renderNext(){
   n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How many hides?</div><div class="muted">${P?`From your pattern: <b>${P.pieces.reduce((q,p)=>q+p[2],0)} pieces · ${P.area} sq ft net</b> (exact, not an estimate)`:`<span class="pro-only">Closest base pattern: <b>${G.label}</b></span><span class="first-only">For your ${G.label.split(',')[0]}, in your size</span>`}</div>
     ${P?`<table class="t" style="margin:8px 0;font-size:11px">${P.pieces.map(p=>`<tr><td><b>${p[0]}</b> ${p[1]}</td><td>×${p[2]}</td><td>${p[3]} sq ft</td><td>${p[4]} cm</td></tr>`).join('')}</table>`:`<div class="chips" style="margin:8px 0" id="nFit"></div><div class="chips" style="margin:0 0 8px" id="nSize"></div>`}
     <div class="big"><span class="pro-only">${r.min===r.rec?r.rec:r.min+'–'+r.rec}</span><span class="first-only">${r.rec}</span><small>${r.label}</small>${r.min!==r.rec?`<span class="rec pro-only">Recommended: ${r.rec}</span>`:''}</div>
-    <div class="muted pro-only">${P?r.area:Math.round(r.area)} sq ft + ${Math.round(S.waste*100)}% waste = ${Math.round(r.sq)} sq ft. ${r.note}</div>
-    <div class="muted first-only">Enough leather for your ${G.label.split(',')[0]} in size ${S.size}, with room for mistakes.</div>
+    <div class="muted pro-only needline">${P?r.area:Math.round(r.area)} sq ft + ${Math.round(S.waste*100)}% waste = ${Math.round(r.sq)} sq ft. ${r.note}</div>
+    <div class="muted first-only needline">Size ${S.size} needs about <b>${Math.round(r.sq)} sq ft</b> of leather, with room for mistakes.</div>
     <div class="small ${r.stockOk?'ok':'warn'}" style="margin-top:6px">${r.stockOk?'✓ Same lot '+L.lot+' · '+L.stock+' left':'✗ Only '+L.stock+' left in lot '+L.lot+'. Talk to District before buying.'}</div>
     <div class="small ok">✓ ${r.rec} × ${money(r.price)}${r.disc?' · '+Math.round(r.disc*100)+'% off':''} = ${money(r.total)}${r.total>=250?' · free shipping':''}</div>
     ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <span class="pro-only"><a href="#" onclick="go('cutmap');return false">See cutting map</a> or pick a bigger hide.</span></div>`}
@@ -970,7 +1015,7 @@ function renderNext(){
     <div class="spacer first-only"></div><button class="btn ghost first-only" onclick="Chat.open()">Ask District a question</button>
     <div class="spacer pro-only"></div><button class="btn ghost pro-only" onclick="${S.kind==='pants'?"go('cutmap')":"toast('Cutting map for the jacket: Phase 1 (drawn by the pattern maker)')"}">See cutting map</button>
     <div class="row pro-only" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="Chat.open();Chat.handoff('asked')">Chat with an expert</button></div>`;
-  if(!P){chips('nFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();renderNext();});chips('nSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();renderNext();});}
+  if(!P){chips('nFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();renderLive();renderNext(true);});chips('nSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();renderLive();renderNext(true);});}
 }
 function startProject(){const G=GARMENTS[S.kind];const r=compute(S.kind,S.leather,S.fit,S.size,.25);Object.assign(PRJ,{what:G.what,kind:S.kind,leather:S.leather,color:S.color,hides:r.rec,live:S.liveImg,model:S.kind==='seats'?'1967 Corvette, 2 front seats':''});go('project');}
 
@@ -992,7 +1037,7 @@ function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)re
     <div class="proj"><div class="th">${photo('mpantsf',N.colors[3][1])}</div><div style="flex:1"><b>Wide-leg pants · M</b><div class="muted">Italian Nappa Lamb · Cognac · 4 to 5 hides · not ordered yet</div></div><span class="chips"><button class="chip" onclick="resumeSaved()">Open project</button></span></div>
     <div class="stepnav"><div class="muted">Need something else? A person at District is one tap away.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
   if(S.persona){$('heroSub').textContent=WHO[S.persona].sub;$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
-function setWho(k){S.persona=k;S.backStarted=false;H.view=k==='pro'?'pattern':'simple';if(k==='first'&&!['nappa','bambino','semi'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);window.scrollTo({top:0});}
+function setWho(k){S.persona=k;S.backStarted=false;H.view=k==='pro'?'pattern':'simple';if(k==='first'&&!['nappa','bambino','semi'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);setStart('file',true);$('idea').value='';S.pattern=null;window.scrollTo({top:0});}
 function resumeSaved(){S.backStarted=true;S.leather='nappa';S.color=3;S.picked=true;renderLeathers();goStep(2);setIdeaText('pants');generate();}
 
 /* ======================= CHANGE A DETAIL ======================= */
