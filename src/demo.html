@@ -122,6 +122,34 @@ body:not(.p-first) .first-only{display:none!important}
 .backhome{max-width:820px;margin:10px auto 40px}
 .backhome .proj{padding:14px;gap:16px}
 .backhome .proj .th{width:72px;height:72px}
+/* professional flow: files first, spec table, spec strip */
+body:not(.p-first) .ideaWrap{display:flex;flex-direction:column}
+body:not(.p-first) .ideaWrap>*{order:5}
+body:not(.p-first) #picked2{order:0}
+body:not(.p-first) #gUpload{order:1}body:not(.p-first) #gUpload>.lbl{margin-top:0!important}
+body:not(.p-first) #gBase{order:2}body:not(.p-first) #gDescribe{order:3;margin-top:16px}body:not(.p-first) #gEx{order:4}
+body:not(.p-first) #gDescribe textarea{min-height:70px}
+body:not(.p-first) .ut{border-style:solid;min-height:96px}
+.ltable{display:block!important;margin:6px 0 20px}
+.lrow{display:grid;grid-template-columns:64px minmax(150px,1.5fr) .9fr 1.1fr .7fr .9fr .8fr 1fr minmax(150px,1.3fr);gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);font-size:12px}
+.lrow.head{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:6px 8px;border-bottom:1.5px solid var(--ink)}
+.lrow.sel{background:var(--paper-2);box-shadow:inset 3px 0 0 var(--ink)}
+.lrow .th{width:64px;height:64px;border-radius:3px;overflow:hidden;cursor:pointer}
+.lrow .th .ph{height:100%}
+.lrow .nm b{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.lrow .nm span{color:var(--ink-3);font-size:11px}
+.lrow .swatches{gap:5px}.lrow .sw{width:26px;height:26px}
+.lrow .pr2 b{display:block;font-size:13px}
+@media (max-width:900px){.lrow{grid-template-columns:56px 1fr 1fr 1fr}.lrow.head{display:none}.lrow>*:nth-child(n+5):not(.swatches){display:none}.lrow .swatches{grid-column:1/-1}}
+.spec3{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:4px;margin-top:12px;background:#fff}
+.spec3>div{padding:9px 10px;border-right:1px solid var(--line);font-size:12px;min-width:0}
+.spec3>div:last-child{border-right:0}
+.spec3 .lbl{margin:0 0 3px;font-size:9px}
+.spec3 b{font-weight:600}
+@media (max-width:760px){.spec3{grid-template-columns:repeat(3,1fr)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,243,59,.9)}100%{box-shadow:0 0 0 16px rgba(233,243,59,0)}}
+.btn.pulse{animation:pulse .9s ease-out 2}
+[hidden]{display:none!important}
 /* (old inline bar, unused) */
 .who{background:var(--paper-2);border-radius:4px;padding:12px 14px;margin:0 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
 .who .q{font-weight:600}
@@ -444,9 +472,9 @@ body:not(.p-first) .first-only{display:none!important}
     <div id="whoPill"></div>
   </div>
   <ol class="steps" id="steps">
-    <li data-s="1"><b><span>1</span></b><span>Pick a leather</span></li>
-    <li data-s="2"><b><span>2</span></b><span>Describe your idea</span></li>
-    <li data-s="3"><b><span>3</span></b><span>See it &amp; buy</span></li>
+    <li data-s="1"><b><span>1</span></b><span><span class="first-only">Pick a leather</span><span class="pro-only">Leather &amp; specs</span></span></li>
+    <li data-s="2"><b><span>2</span></b><span><span class="first-only">Describe your idea</span><span class="pro-only">Pattern or idea</span></span></li>
+    <li data-s="3"><b><span>3</span></b><span><span class="first-only">See it &amp; buy</span><span class="pro-only">Hides &amp; cut</span></span></li>
   </ol>
 
   <div class="step" data-step="1">
@@ -457,22 +485,29 @@ body:not(.p-first) .first-only{display:none!important}
   <div class="step" data-step="2">
     <div class="ideaWrap">
       <div class="picked" id="picked2"></div>
-      <p class="lbl">What do you want to make?</p>
+      <div id="gDescribe">
+      <p class="lbl"><span class="first-only">What do you want to make?</span><span class="pro-only">Or describe it</span></p>
       <textarea id="idea" aria-label="Describe your idea" placeholder="e.g. Cropped bomber jacket, oversized collar, silver zipper, ribbed cuffs"></textarea>
-      <p class="lbl pro-only" style="margin-top:16px">Or pick a District base pattern</p>
+      </div>
+      <div id="gBase">
+      <p class="lbl pro-only" style="margin-top:16px">Or start from a District base pattern</p>
       <div class="patterns pro-only" id="patterns">
         <button class="pt" data-k="jacket"><svg viewBox="0 0 48 48"><path d="M17 8l7 4 7-4 8 5-3 9-4-1v19H16V21l-4 1-3-9z"/><path d="M24 12v28"/></svg><span>Jacket</span></button>
         <button class="pt" data-k="pants"><svg viewBox="0 0 48 48"><path d="M15 6h18l3 36h-9l-3-20-3 20h-9z"/><path d="M15 12h18"/></svg><span>Pants</span></button>
         <button class="pt" data-k="sofa"><svg viewBox="0 0 48 48"><path d="M8 22v12h32V22"/><path d="M12 22v-8h24v8"/><path d="M8 28h32M12 34v4M36 34v4"/></svg><span>Chair / Sofa</span></button>
         <button class="pt" data-k="seats"><svg viewBox="0 0 48 48"><path d="M17 8c6 0 8 2 8 6l-2 16H15z"/><path d="M13 30h20c3 0 4 2 4 5v3H11v-3c0-3 1-5 2-5z"/><path d="M15 38v4M34 38v4"/></svg><span>Car seat</span></button>
       </div>
+      </div>
+      <div id="gEx">
       <div class="ex">
         <button onclick="setIdeaText('jacket')">Cropped bomber jacket</button>
         <button onclick="setIdeaText('pants')">Wide-leg pants</button>
         <button onclick="setIdeaText('sofa')">Two-seat sofa, cognac</button>
         <button onclick="setIdeaText('corvette')">1967 Corvette, two front seats</button>
       </div>
-      <p class="lbl" style="margin-top:16px"><span class="pro-only">Or upload a file</span><span class="first-only">Or show us a photo</span></p>
+      </div>
+      <div id="gUpload">
+      <p class="lbl" style="margin-top:16px"><span class="pro-only">Start from your own file</span><span class="first-only">Or show us a photo</span></p>
       <div class="upl" id="upl">
         <button class="ut" onclick="pickUpload('photo')"><b>Photo of a piece</b><span>Your jacket, your sofa, your car seat. We change the material to this leather.</span></button>
         <button class="ut pro-only" onclick="pickUpload('sketch')"><b>Sketch or technical drawing</b><span>Becomes a realistic image in this leather.</span></button>
@@ -480,6 +515,7 @@ body:not(.p-first) .first-only{display:none!important}
       </div>
       <input type="file" id="uplFile" accept="image/*" hidden><input type="file" id="uplPat" accept=".dxf,.pdf,image/*" hidden>
       <div class="uplprev" id="uplPrev" hidden></div>
+      </div>
       <div class="live" id="live"></div>
       <div class="fitrow" id="fitrow">
         <div><p class="lbl">Fit and size</p><div class="chips" id="cFit" style="margin-bottom:8px"></div><div class="chips" id="cSize"></div></div>
@@ -499,6 +535,7 @@ body:not(.p-first) .first-only{display:none!important}
           <div class="gen" id="gen"><div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase" id="genText">Generating…</div><div class="bar"><i></i></div><div class="muted" style="margin-top:8px;min-height:18px" id="genSub">Studio photo · plain background · District leather as texture reference</div></div></div>
         </div>
         <div class="cap3" id="cap3"></div>
+        <div class="spec3 pro-only" id="spec3"></div>
         <div class="viewtog" id="viewtog"></div>
         <div class="refine" id="refine"></div>
         <p class="lbl" style="margin-top:16px">Change the leather</p>
@@ -822,16 +859,21 @@ function renderLeathers(){
   const el=$('leatherList');el.innerHTML='';
   const ps=$('pickSummary'),pg=$('pickGo');const L0=LEATHERS[S.leather];
   if(S.picked){ps.innerHTML=`Selected: <b>${L0.name} · ${L0.colors[S.color][0]}</b> · ${money(L0.price)} ${L0.unit}`;pg.hidden=false;pg.textContent=`Continue with ${L0.colors[S.color][0]} ›`;}else{ps.textContent=S.persona==='first'?'Tap the color you like. You can change it later.':'Tap a color to see it on the hide.';pg.hidden=true;}
+  el.className='cards'+(S.persona&&S.persona!=='first'?' ltable':'');
+  if(S.persona&&S.persona!=='first'){el.innerHTML=`<div class="lrow head"><span></span><span>Leather</span><span>Thickness</span><span>Drape</span><span>Stretch</span><span>Hide size</span><span>Usable length</span><span>Lot · stock</span><span>Colors</span></div>`+Object.values(LEATHERS).map(L=>{const sel=S.picked&&L.key===S.leather,ci=sel?S.color:0;
+      return `<div class="lrow${sel?' sel':''}" data-k="${L.key}"><div class="th" onclick="pickLeather('${L.key}',${ci})">${photo('hide',L.colors[ci][1])}</div><div class="nm"><b>${L.name}</b><span>${L.best}</span><div class="pr2"><b>${money(L.price)} <span style="font-weight:400;color:var(--ink-3)">${L.unit}</span></b></div></div><div>${L.thick.replace(' · ','<br>')}</div><div>${dots(L.drape).replace('margin-left:6px','')}<br>${L.drape}/5 ${drapeWord(L.drape)}</div><div>${L.stretch}</div><div>${L.low}–${L.high} sq ft${L.half?'<br><span class="muted">half '+L.half+'</span>':''}</div><div>≈ ${L.useful} cm</div><div>Lot ${L.lot}<br><span class="${L.stock<=5?'warn':'ok'}" style="font-weight:400">${L.stock} in stock</span></div><div><div class="swatches">${L.colors.map(([n,h],i)=>`<button class="sw${sel&&i===S.color?' on':''}" title="${n}" aria-label="${L.name} · ${n}" onclick="pickLeather('${L.key}',${i})">${photo('hide',h)}</button>`).join('')}</div><div class="muted" style="margin-top:3px;min-height:14px">${sel?L.colors[ci][0]:''}</div></div></div>`;}).join('');return;}
   Object.values(LEATHERS).filter(L=>S.persona!=='first'||['nappa','bambino','semi'].includes(L.key)).forEach(L=>{
     const sel=S.picked&&L.key===S.leather;const ci=sel?S.color:0;
     const g=document.createElement('div');g.className='lc'+(sel?' sel':'');
     g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="stock pro-only">${L.stock} in stock · lot ${L.lot}</span></div><div class="name">${L.name}</div><div class="tag2 pro-only">${L.tag}</div><div class="pr">${money(L.price)} ${L.unit}</div><div class="stars">★★★★★<span>(${L.reviews})</span></div><div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="m pro-only">${L.thick} · drape ${drapeWord(L.drape)} ${dots(L.drape)}</div><div class="best">Best for: ${L.best}</div>${S.persona==='first'?`<div class="plain">${L.plain}</div>`:''}`;
-    g.querySelector('.img').onclick=()=>{S.leather=L.key;S.color=ci;S.picked=true;renderLeathers();};
+    g.querySelector('.img').onclick=()=>pickLeather(L.key,ci);
     const w=g.querySelector('.swatches');
-    L.colors.forEach(([n,h],i)=>{const b=document.createElement('button');b.className='sw'+(sel&&i===S.color?' on':'');b.title=L.name+' · '+n;b.setAttribute('aria-label',b.title);b.innerHTML=photo('hide',h);b.onclick=()=>{S.leather=L.key;S.color=i;S.picked=true;renderLeathers();};w.appendChild(b);});
+    L.colors.forEach(([n,h],i)=>{const b=document.createElement('button');b.className='sw'+(sel&&i===S.color?' on':'');b.title=L.name+' · '+n;b.setAttribute('aria-label',b.title);b.innerHTML=photo('hide',h);b.onclick=()=>pickLeather(L.key,i);w.appendChild(b);});
     el.appendChild(g);
   });
 }
+function pickLeather(k,i){S.leather=k;S.color=i;S.picked=true;renderLeathers();toNext();}
+function toNext(){const b=$('pickGo');if(b&&!b.hidden)setTimeout(()=>{b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');},60);}
 function setIdeaText(k){S.variant='';S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
 function pickPattern(k){S.pattern=k;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const ta=$('idea');if(!ta.value.trim()||S.patternFilled){ta.value=IDEAS[k]||'';S.patternFilled=true;}if(['sofa','seats'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
 function renderFit(){chips('cFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();if(S.generated)renderNext();});chips('cSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();if(S.generated)renderNext();});chips('cWaste',[[.2,'20%'],[.25,'25%'],[.3,'30%']],S.waste,v=>{S.waste=v;renderFit();if(S.generated)renderNext();});}
@@ -870,7 +912,7 @@ async function generate(){
   }else if(!live){await new Promise(r=>setTimeout(r,1700));}
   if(run!==genRun)return;
   g.classList.remove('on');S.generated=true;S.liveImg=live;Chat.tease();
-  if(S.upload&&S.upload.type==='pattern'){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure><div class="ph tall">${patternSVG(S.upload.pattern)}</div><figcaption>Your pattern · ${S.upload.pattern.area} sq ft</figcaption></figure><figure id="patRef">${S.patRef?photo(viewImg('pants','front'),hex):`<div class="ph tall askref"><div><b>Add a sketch or a photo to see it</b><span class="muted">We don't draw the garment from the pieces alone. The hides and the cutting map are already exact.</span><button class="chip" onclick="S.patRef=true;generate()">Use the sample sketch</button></div></div>`}<figcaption>${S.patRef?cn+' · '+L.short:'Image'}</figcaption></figure>`;}
+  if(S.upload&&S.upload.type==='pattern'){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure><div class="ph tall" style="aspect-ratio:6/7">${patternSVG(S.upload.pattern)}</div><figcaption>Your pattern · ${S.upload.pattern.area} sq ft</figcaption></figure><figure id="patRef">${S.patRef?photo(viewImg('pants','front'),hex):`<div class="ph tall askref"><div><b>Add a sketch or a photo to see it</b><span class="muted">We don't draw the garment from the pieces alone. The hides and the cutting map are already exact.</span><button class="chip" onclick="S.patRef=true;generate()">Use the sample sketch</button></div></div>`}<figcaption>${S.patRef?cn+' · '+L.short:'Image'}</figcaption></figure>`;}
   else if(S.upload){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure>${livePhoto(S.upload.src,'tall')}<figcaption>Your ${S.upload.type}</figcaption></figure><figure>${live?livePhoto(live,'tall'):photo(S.upload.type==='sketch'?'jacket':viewImg(S.kind,S.view),hex)}<figcaption>${cn} · ${L.short}</figcaption></figure>`;}
   else{a.style.display='';a.innerHTML=live?livePhoto(live):photo(viewImg(S.kind,S.view),hex);}
   $('badge').textContent=live?'AI image · live · for inspiration':'AI image · for inspiration';
@@ -889,6 +931,8 @@ function renderStep3(pal){
   $('cap3').innerHTML=pal?pal.c.map(([k,i])=>`<span><b>${LEATHERS[k].colors[i][0]}</b> · ${LEATHERS[k].short}</span>`).join(''):`<span><b>${cn}</b> · ${L.short}</span>`;
   $('btnCompareFull').style.display=S.kind==='pants'?'':'none';
   renderRefine(pal);
+  {const G3=GARMENTS[S.kind],P3=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,lg=P3?P3.longest:G3.longest;const r3=G3.type==='garment'?compute(S.kind,S.leather,S.fit,S.size,S.waste,P3):null;
+   $('spec3').innerHTML=`<div><p class="lbl">Thickness</p><b>${L.thick.split(' · ')[0]}</b><br>${L.thick.split(' · ')[1]||''}</div><div><p class="lbl">Drape</p><b>${L.drape}/5</b> ${drapeWord(L.drape)}</div><div><p class="lbl">Stretch</p><b>${L.stretch}</b></div><div><p class="lbl">Hide size</p><b>${L.low}–${L.high}</b> sq ft</div><div><p class="lbl">Longest piece</p>${lg?`<b class="${L.useful>=lg?'ok':'warn'}">${lg} cm ${L.useful>=lg?'fits':'needs a seam'}</b><br>hide ≈ ${L.useful} cm`:'<b>By table</b>'}</div><div><p class="lbl">Weight</p>${r3?`<b>≈ ${r3.weight.toFixed(1)} kg</b>`:'<b>n/a</b>'}</div>`;}
   const vt=$('viewtog');vt.innerHTML='';if(!pal&&S.kind==='pants'&&!S.liveImg&&!S.upload){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderStep3();};vt.appendChild(b);});}
   const w=$('sw3');w.innerHTML='';
   Object.values(LEATHERS).forEach(LL=>{if(up!==!!LL.upholstery)return;if(S.persona==='first'&&!['nappa','bambino','semi'].includes(LL.key))return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
@@ -920,8 +964,9 @@ function renderNext(){
     <div class="small ok">✓ ${r.rec} × ${money(r.price)}${r.disc?' · '+Math.round(r.disc*100)+'% off':''} = ${money(r.total)}${r.total>=250?' · free shipping':''}</div>
     ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <span class="pro-only"><a href="#" onclick="go('cutmap');return false">See cutting map</a> or pick a bigger hide.</span></div>`}
     ${r.nudge?`<div class="nudge pro-only" style="margin-top:10px"><b>Add ${r.nudge.q-r.rec} spare → ${r.nudge.q} for ${money(r.nudge.total)} (${Math.round(r.nudge.d*100)}% off).</b><br>Same lot, in case a piece needs recutting.</div>`:''}</div>
-    <div class="spacer"></div><button class="btn" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>
-    <div class="spacer"></div><button class="btn ghost" onclick="openHides()"><span class="pro-only">Pick my exact hides · lot ${L.lot}</span><span class="first-only">See the hides and what I can save</span></button>
+    <div class="spacer pro-only"></div><button class="btn pro-only" onclick="openHides()">Pick my exact hides · lot ${L.lot}</button>
+    <div class="spacer"></div><button class="btn${S.persona==='first'?'':' ghost'}" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>
+    <div class="spacer"></div><button class="btn ghost first-only" onclick="openHides()">See the hides and what I can save</button>
     <div class="spacer first-only"></div><button class="btn ghost first-only" onclick="Chat.open()">Ask District a question</button>
     <div class="spacer pro-only"></div><button class="btn ghost pro-only" onclick="${S.kind==='pants'?"go('cutmap')":"toast('Cutting map for the jacket: Phase 1 (drawn by the pattern maker)')"}">See cutting map</button>
     <div class="row pro-only" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="Chat.open();Chat.handoff('asked')">Chat with an expert</button></div>`;
@@ -947,7 +992,7 @@ function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)re
     <div class="proj"><div class="th">${photo('mpantsf',N.colors[3][1])}</div><div style="flex:1"><b>Wide-leg pants · M</b><div class="muted">Italian Nappa Lamb · Cognac · 4 to 5 hides · not ordered yet</div></div><span class="chips"><button class="chip" onclick="resumeSaved()">Open project</button></span></div>
     <div class="stepnav"><div class="muted">Need something else? A person at District is one tap away.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
   if(S.persona){$('heroSub').textContent=WHO[S.persona].sub;$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
-function setWho(k){S.persona=k;S.backStarted=false;H.view=k==='pro'?'pattern':'simple';if(k==='first'&&!['nappa','bambino','semi'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}renderLeathers();if(S.generated&&k)renderNext();window.scrollTo({top:0});}
+function setWho(k){S.persona=k;S.backStarted=false;H.view=k==='pro'?'pattern':'simple';if(k==='first'&&!['nappa','bambino','semi'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);window.scrollTo({top:0});}
 function resumeSaved(){S.backStarted=true;S.leather='nappa';S.color=3;S.picked=true;renderLeathers();goStep(2);setIdeaText('pants');generate();}
 
 /* ======================= CHANGE A DETAIL ======================= */
