@@ -173,9 +173,9 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 .stage{overflow:hidden}
 .stage #imArt>.ph,.stage figure>.ph{transform:scale(var(--sz,1));transition:transform .35s ease}
 .stage .badge.szb{top:auto;bottom:12px;left:12px;font-size:11px;padding:6px 9px}
-@keyframes flashbg{0%{background-color:var(--announce)}100%{background-color:transparent}}
-.flash{animation:flashbg .9s ease-out}
-#sumbar.flash{animation:none;box-shadow:inset 0 0 0 2px var(--announce);transition:box-shadow .9s}
+@keyframes tick{0%{opacity:.25;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.flash{animation:tick .35s ease-out}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
 .calcchip{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:3px;background:#fff;border:1px solid #d6dca3;font-size:12px}
 .live>span:last-child{display:block}
 /* (old inline bar, unused) */
