@@ -10,3 +10,6 @@ sample_jacket https://www.figma.com/api/mcp/asset/a92e10d7-b072-49e4-8a6b-43fc94
 sample_sketch https://www.figma.com/api/mcp/asset/db3b48fe-d6dc-4ed7-819e-2d60b227a6bf.png
 m_jacket_hood https://www.figma.com/api/mcp/asset/c20e583d-9045-4358-9437-096cd65aa8a4.png
 m_jacket_puffy https://www.figma.com/api/mcp/asset/2a834a45-deb6-437d-81e9-fc1af11d4ff0.png
+mm_jacket https://www.figma.com/api/mcp/asset/618c0461-8a75-4ca5-bf9e-fdda6687b32b.png
+mm_pants_f https://www.figma.com/api/mcp/asset/4cd1a439-62ef-447f-abe6-b65dfd57630f.png
+exotic_skin https://www.figma.com/api/mcp/asset/bfc38c64-3a56-49c1-95a8-06375abf45ae.png
