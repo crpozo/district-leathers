@@ -29,6 +29,9 @@ IMAGES = {
     'IMG_MJPUFFY': 'm_jacket_puffy_base.jpg', 'IMG_MJPUFFY_M': 'm_jacket_puffy_mask.png', # AI, bomber with a puffy collar
     'IMG_MMJACKET': 'mm_jacket_base.jpg', 'IMG_MMJACKET_M': 'mm_jacket_mask.png',   # bomber on a male model
     'IMG_MMPANTSF': 'mm_pants_f_base.jpg', 'IMG_MMPANTSF_M': 'mm_pants_f_mask.png', # pants on a male model, front
+    'IMG_MMJSHIRT': 'mm_jacket_shirt_base.jpg', 'IMG_MMJSHIRT_M': 'mm_jacket_shirt_mask.png', # male model, shirt collar
+    'IMG_MMJHOOD': 'mm_jacket_hood_base.jpg', 'IMG_MMJHOOD_M': 'mm_jacket_hood_mask.png',     # male model, hood
+    'IMG_MMPANTSB': 'mm_pants_b_base.jpg', 'IMG_MMPANTSB_M': 'mm_pants_b_mask.png',         # male model, pants from behind
     'IMG_EXOTIC': 'exotic_skin.png',   # reference exotic skin, tinted per skin until District's 1x1 photos are added
     'IMG_SAMPLE': 'sample_jacket.jpg',       # AI, customer-style photo of a cotton bomber (upload example)
     'IMG_SKETCH': 'sample_sketch.jpg',       # AI, pencil sketch of a bomber (upload example)

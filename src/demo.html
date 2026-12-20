@@ -190,9 +190,9 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 .allleathers{grid-column:1/-1;text-align:center;font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
 .allleathers a{font-weight:600;text-transform:uppercase;color:var(--ink)}
 .lrow.exorow{background:var(--paper-2)}
-.ph.k-mmjacket,.ph.k-mmpantsf{aspect-ratio:671/900;border-radius:4px}
-.stage .ph.k-mmjacket,.stage .ph.k-mmpantsf{width:min(100%,350px)}
-.stage.two .ph.k-mmjacket,.stage.two .ph.k-mmpantsf{width:min(100%,280px)}
+.ph.k-mmjacket,.ph.k-mmpantsf,.ph.k-mmjacketshirt,.ph.k-mmjackethood,.ph.k-mmpantsb{aspect-ratio:671/900;border-radius:4px}
+.stage .ph.k-mmjacket,.stage .ph.k-mmpantsf,.stage .ph.k-mmjacketshirt,.stage .ph.k-mmjackethood,.stage .ph.k-mmpantsb{width:min(100%,350px)}
+.stage.two .ph.k-mmjacket,.stage.two .ph.k-mmpantsf,.stage.two .ph.k-mmjacketshirt,.stage.two .ph.k-mmjackethood,.stage.two .ph.k-mmpantsb{width:min(100%,280px)}
 .ph.k-exotic{aspect-ratio:16/9}
 .ph.k-exotic.real img{object-fit:cover}
 .stage.noscale #imArt>.ph,.stage.noscale figure>.ph{transform:none}
@@ -836,7 +836,7 @@ function photo(kind,hex,extra=''){
   return `<div class="ph k-${kind} ${extra}" id="${id}"><img alt=""></div>`;}
 /* Recolor that keeps the garment's own shading: each pixel = target color scaled by its luminance relative to the garment's mean. */
 const PH={n:0,cache:{},imgs:{},
-  src:{jacket:['{{IMG_JACKET}}'],pants:['{{IMG_PANTS}}'],pantscow:['{{IMG_PANTSCOW}}'],seats:['{{IMG_SEATS}}'],sofa:['{{IMG_SOFA}}'],mjacket:['{{IMG_MJACKET}}','{{IMG_MJACKET_M}}'],mjackethood:['{{IMG_MJHOOD}}','{{IMG_MJHOOD_M}}'],mjacketpuffy:['{{IMG_MJPUFFY}}','{{IMG_MJPUFFY_M}}'],mpantsf:['{{IMG_MPANTSF}}','{{IMG_MPANTSF_M}}'],mpantsb:['{{IMG_MPANTSB}}','{{IMG_MPANTSB_M}}'],mmjacket:['{{IMG_MMJACKET}}','{{IMG_MMJACKET_M}}'],mmpantsf:['{{IMG_MMPANTSF}}','{{IMG_MMPANTSF_M}}'],exotic:['{{IMG_EXOTIC}}']},
+  src:{jacket:['{{IMG_JACKET}}'],pants:['{{IMG_PANTS}}'],pantscow:['{{IMG_PANTSCOW}}'],seats:['{{IMG_SEATS}}'],sofa:['{{IMG_SOFA}}'],mjacket:['{{IMG_MJACKET}}','{{IMG_MJACKET_M}}'],mjackethood:['{{IMG_MJHOOD}}','{{IMG_MJHOOD_M}}'],mjacketpuffy:['{{IMG_MJPUFFY}}','{{IMG_MJPUFFY_M}}'],mpantsf:['{{IMG_MPANTSF}}','{{IMG_MPANTSF_M}}'],mpantsb:['{{IMG_MPANTSB}}','{{IMG_MPANTSB_M}}'],mmjacket:['{{IMG_MMJACKET}}','{{IMG_MMJACKET_M}}'],mmpantsf:['{{IMG_MMPANTSF}}','{{IMG_MMPANTSF_M}}'],mmjacketshirt:['{{IMG_MMJSHIRT}}','{{IMG_MMJSHIRT_M}}'],mmjackethood:['{{IMG_MMJHOOD}}','{{IMG_MMJHOOD_M}}'],mmpantsb:['{{IMG_MMPANTSB}}','{{IMG_MMPANTSB_M}}'],exotic:['{{IMG_EXOTIC}}']},
   load(u){return this.imgs[u]||(this.imgs[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;}));},
   async data(kind){if(this.cache['_'+kind])return this.cache['_'+kind];const [bu,mu]=this.src[kind];const b=await this.load(bu),m=mu?await this.load(mu):null;if(!b)return null;
     const w=b.naturalWidth,h=b.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const base=x.getImageData(0,0,w,h);
@@ -862,7 +862,7 @@ function emptyCart(){if(!S.cart)return;S.cart=0;S.cartTotal=0;$('cartN').textCon
 function chips(id,items,cur,on){const el=$(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>on(v);el.appendChild(b);});}
 function imgFor(kind,leatherKey){const L=LEATHERS[leatherKey];if(kind==='pants'&&L.drape<=2)return 'pantscow';return GARMENTS[kind].img;}
 /* viewer: garments on a model (front/back), upholstery as product shots */
-function viewImg(kind,view){const men=S.fit==='men';if(kind==='jacket')return men?'mmjacket':'mjacket'+(S.variant||'');if(kind==='pants')return men?'mmpantsf':(view==='back'?'mpantsb':'mpantsf');return GARMENTS[kind].img;}
+function viewImg(kind,view){const men=S.fit==='men';if(kind==='jacket')return men?({'':'mmjacketshirt',hood:'mmjackethood',puffy:'mmjacket'})[S.variant||'']:'mjacket'+(S.variant||'');if(kind==='pants')return men?(view==='back'?'mmpantsb':'mmpantsf'):(view==='back'?'mpantsb':'mpantsf');return GARMENTS[kind].img;}
 S.view='front';S.upload=null;
 const SAMPLE_PHOTO='{{IMG_SAMPLE}}';
 const SAMPLE_SKETCH='{{IMG_SKETCH}}';
@@ -1083,7 +1083,7 @@ function compareTwo(){
 }
 function renderStep3Spec(){const L=LEATHERS[S.leather];const G3=GARMENTS[S.kind],P3=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,lg=P3?P3.longest:G3.longest;const r3=G3.type==='garment'?compute(S.kind,S.leather,S.fit,S.size,S.waste,P3):null;const th=L.thick.split(' · ');
    $('spec3').innerHTML=`<div><p class="lbl">Thickness</p><b>${L.mm?th[0]:'—'}</b><br>${L.mm?(th[1]||''):'to confirm'}</div><div><p class="lbl">Drape</p><b>${L.drape}/5</b> ${drapeWord(L.drape)}</div><div><p class="lbl">Stretch</p><b>${L.stretch}</b></div><div><p class="lbl">Hide size</p><b>${L.low}–${L.high}</b> sq ft</div><div><p class="lbl">Longest piece</p>${lg?`<b class="${L.useful>=lg?'ok':'warn'}">${lg} cm ${L.useful>=lg?'fits':'needs a seam'}</b><br>hide ≈ ${L.useful} cm`:'<b>By table</b>'}</div><div><p class="lbl">Extra</p>${r3?`<b>≈ ${Math.round(r3.extra*10)/10} sq ft</b><br>over what you need`:'<b>n/a</b>'}</div>`;}
-function renderViewTog(){const vt=$('viewtog');if(!vt)return;vt.innerHTML='';const L=LEATHERS[S.leather];if(S.kind==='pants'&&S.fit!=='men'&&!S.liveImg&&!S.upload&&S.tab==='garment'&&!$('stage').classList.contains('two')){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderViewTog();};vt.appendChild(b);});}}
+function renderViewTog(){const vt=$('viewtog');if(!vt)return;vt.innerHTML='';const L=LEATHERS[S.leather];if(S.kind==='pants'&&!S.liveImg&&!S.upload&&S.tab==='garment'&&!$('stage').classList.contains('two')){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderViewTog();};vt.appendChild(b);});}}
 function renderStep3(pal){
   const L=LEATHERS[S.leather],[cn]=L.colors[S.color];const up=GARMENTS[S.kind].type==='upholstery';
   $('cap3').innerHTML=pal?pal.c.map(([k,i])=>`<span><b>${LEATHERS[k].colors[i][0]}</b> · ${LEATHERS[k].short}</span>`).join(''):`<span><b>${cn}</b> · ${L.short}</span>`;
@@ -1154,7 +1154,7 @@ function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)re
   if(S.persona==='back'&&!S.backStarted)bh.innerHTML=`<div class="backhome"><div class="hero"><div><h1 class="h1" style="font-size:28px">Welcome back, Sofía</h1><div class="muted">Repeat a past order in one tap. We use the waste % and sizes you saved last time.</div></div><span class="pill">${WHO.back.t}<button onclick="setWho(null)">Change</button></span></div>
     <p class="lbl">Your orders</p>
     ${ORDERS.map((o,i)=>{const L=LEATHERS[o.leather],[cn,hex]=L.colors[o.color];const r=compute(o.kind,o.leather,o.fit,o.size,.25,null,{units:o.units});
-      return `<div class="proj"><div class="th">${photo(o.fit==='men'?'mmjacket':'mjacket',hex)}</div><div style="flex:1"><b>${o.when} · ${L.name} · ${cn}</b><div class="muted">${o.what} · Lot ${o.lot} · ${hidesText(r)} · ${money(r.total)}</div>${o.same?`<div class="small ok">✓ Same lot available: ${L.stock} hides</div>`:`<div class="small warn" style="color:#8a5a00">Lot sold out · new lot in stock</div>`}</div><span class="chips">${o.same?`<button class="chip on" id="again${i}" onclick="makeAgain(${i})">Make it again</button>`:`<button class="chip" onclick="this.textContent='Swatch requested';this.disabled=true;toast('We send a swatch of the new lot so you can compare the color')">Request a swatch to compare</button>`}</span></div>`;}).join('')}
+      return `<div class="proj"><div class="th">${photo(o.fit==='men'?'mmjacketshirt':'mjacket',hex)}</div><div style="flex:1"><b>${o.when} · ${L.name} · ${cn}</b><div class="muted">${o.what} · Lot ${o.lot} · ${hidesText(r)} · ${money(r.total)}</div>${o.same?`<div class="small ok">✓ Same lot available: ${L.stock} hides</div>`:`<div class="small warn" style="color:#8a5a00">Lot sold out · new lot in stock</div>`}</div><span class="chips">${o.same?`<button class="chip on" id="again${i}" onclick="makeAgain(${i})">Make it again</button>`:`<button class="chip" onclick="this.textContent='Swatch requested';this.disabled=true;toast('We send a swatch of the new lot so you can compare the color')">Request a swatch to compare</button>`}</span></div>`;}).join('')}
     <div class="stepnav"><div class="muted">Need something else? <a href="#" onclick="Chat.open();return false">Quick answers</a>, or talk to our team.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
   if(S.persona){$('heroSub').textContent=WHO[S.persona].sub;$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
 function setWho(k){S.persona=k;S.backStarted=false;if(k==='first'&&!['nappa','amour','bambino'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';S.tab='garment';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);setStart('file',true);$('idea').value='';S.pattern=null;window.scrollTo({top:0});}
@@ -1162,7 +1162,7 @@ function setWho(k){S.persona=k;S.backStarted=false;if(k==='first'&&!['nappa','am
 /* ======================= CHANGE A DETAIL ======================= */
 const VARIANTS=[['','Shirt collar'],['hood','Hood'],['puffy','Puffy collar']];
 function renderRefine(pal){const el=$('refine');if(!el)return;
-  if(pal||S.kind!=='jacket'||S.upload||S.fit==='men'||S.tab!=='garment'){el.innerHTML='';return;}
+  if(pal||S.kind!=='jacket'||S.upload||S.tab!=='garment'){el.innerHTML='';return;}
   el.innerHTML=`<p class="lbl">Change a detail</p><div class="row"><span class="chips">${VARIANTS.map(([v,l])=>`<button class="chip${S.variant===v&&!S.liveImg?' on':''}" onclick="setVariant('${v}')">${l}</button>`).join('')}</span><input type="text" id="refineIn" placeholder="or describe it: hood instead of the collar" onkeydown="if(event.key==='Enter')applyRefine()"><button class="btn sm ghost" onclick="applyRefine()">Apply</button></div>`;}
 function setVariant(v){S.variant=v;S.liveImg=null;const base=IDEAS.jacket;$('idea').value=v==='hood'?base.replace('oversized collar','hood instead of the collar'):v==='puffy'?base.replace('oversized collar','large puffy padded collar'):base;S.pattern='jacket';S.patternFilled=true;generate();}
 function applyRefine(){const t=($('refineIn').value||'').trim();if(!t)return;const low=t.toLowerCase();

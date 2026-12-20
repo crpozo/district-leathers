@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(ROOT, 'img
 
 FLAT = {'jacket': 40, 'pants': 62, 'pants_cow': 62, 'seats': 62, 'sofa': 48}   # white-distance threshold
 MODEL = {'m_jacket': ((0.5, 0.40), 0.0, 1.0), 'm_pants_f': ((0.5, 0.62), 0.262, 0.955), 'm_pants_b': ((0.5, 0.60), 0.232, 0.935),
-         'mm_jacket': ([(0.3, 0.45), (0.7, 0.45)], 0.0, 1.0), 'mm_pants_f': ([(0.42, 0.6), (0.58, 0.6)], 0.10, 0.93),
+         'mm_jacket': ([(0.3, 0.45), (0.7, 0.45)], 0.0, 1.0), 'mm_jacket_shirt': ([(0.3, 0.5), (0.7, 0.5)], 0.0, 1.0), 'mm_jacket_hood': ([(0.25, 0.5), (0.78, 0.5)], 0.0, 1.0), 'mm_pants_b': ([(0.38, 0.6), (0.5, 0.6)], 0.26, 0.93), 'mm_pants_f': ([(0.42, 0.6), (0.58, 0.6)], 0.10, 0.93),
          'm_jacket_hood': ([(0.27, 0.45), (0.73, 0.45)], 0.0, 1.0), 'm_jacket_puffy': ([(0.27, 0.45), (0.73, 0.45)], 0.0, 1.0)}  # seed, top, bottom
 
 def flat(name, th):
@@ -29,16 +29,18 @@ def flat(name, th):
 WIDE = {'m_jacket_puffy', 'mm_jacket'}  # darker folds and lighter highlights than the others
 
 def model(name, seed, top, bot):
-    im = Image.open(f'{SRC}/{name}.png').convert('RGB'); w, h = im.size
+    im = Image.open(f'{SRC}/{name}.png').convert('RGB')
+    if im.width > 900: im = im.resize((896, round(im.height * 896 / im.width)), Image.LANCZOS)
+    w, h = im.size
     a = np.asarray(im).astype(np.float32) / 255
     mx = a.max(2); mn = a.min(2); sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
     lum = .2126 * a[..., 0] + .7152 * a[..., 1] + .0722 * a[..., 2]
     wide = name in WIDE
-    hi = 0.84 if name == 'mm_jacket' else (0.70 if wide else 0.80)
+    hi = {'mm_jacket': 0.84, 'mm_jacket_hood': 0.64, 'mm_pants_b': 0.64, 'mm_jacket_shirt': 0.68}.get(name, 0.70 if wide else 0.80)
     m = (sat < (0.22 if wide else 0.16)) & (lum > (0.10 if wide else 0.17)) & (lum < hi)
     mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(11)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(7))
     mi = mi.point(lambda v: 255 if v > 110 else 0)
-    if name == 'mm_jacket':  # close small holes left by highlights on the sleeves
+    if name in ('mm_jacket', 'mm_jacket_hood', 'mm_pants_b', 'mm_jacket_shirt'):  # close small holes left by highlights on the sleeves
         mi = mi.filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.MinFilter(25))
     seeds = seed if isinstance(seed, list) else [seed]
     comp = Image.new('L', (w, h), 0)
