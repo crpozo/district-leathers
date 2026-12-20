@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(ROOT, 'img
 
 FLAT = {'jacket': 40, 'pants': 62, 'pants_cow': 62, 'seats': 62, 'sofa': 48}   # white-distance threshold
 MODEL = {'m_jacket': ((0.5, 0.40), 0.0, 1.0), 'm_pants_f': ((0.5, 0.62), 0.262, 0.955), 'm_pants_b': ((0.5, 0.60), 0.232, 0.935),
+         'mm_jacket': ([(0.3, 0.45), (0.7, 0.45)], 0.0, 1.0), 'mm_pants_f': ([(0.42, 0.6), (0.58, 0.6)], 0.10, 0.93),
          'm_jacket_hood': ([(0.27, 0.45), (0.73, 0.45)], 0.0, 1.0), 'm_jacket_puffy': ([(0.27, 0.45), (0.73, 0.45)], 0.0, 1.0)}  # seed, top, bottom
 
 def flat(name, th):
@@ -25,7 +26,7 @@ def flat(name, th):
     g.crop((max(0, x0 - m), max(0, y0 - m), min(im.width, x1 + m), min(im.height, y1 + m))).save(f'{OUT}/{name}.png', optimize=True)
     print(name, os.path.getsize(f'{OUT}/{name}.png') // 1024, 'KB')
 
-WIDE = {'m_jacket_puffy'}  # darker folds and lighter highlights than the others
+WIDE = {'m_jacket_puffy', 'mm_jacket'}  # darker folds and lighter highlights than the others
 
 def model(name, seed, top, bot):
     im = Image.open(f'{SRC}/{name}.png').convert('RGB'); w, h = im.size
@@ -33,9 +34,12 @@ def model(name, seed, top, bot):
     mx = a.max(2); mn = a.min(2); sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
     lum = .2126 * a[..., 0] + .7152 * a[..., 1] + .0722 * a[..., 2]
     wide = name in WIDE
-    m = (sat < (0.22 if wide else 0.16)) & (lum > (0.10 if wide else 0.17)) & (lum < (0.70 if wide else 0.80))
+    hi = 0.84 if name == 'mm_jacket' else (0.70 if wide else 0.80)
+    m = (sat < (0.22 if wide else 0.16)) & (lum > (0.10 if wide else 0.17)) & (lum < hi)
     mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(11)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(7))
     mi = mi.point(lambda v: 255 if v > 110 else 0)
+    if name == 'mm_jacket':  # close small holes left by highlights on the sleeves
+        mi = mi.filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.MinFilter(25))
     seeds = seed if isinstance(seed, list) else [seed]
     comp = Image.new('L', (w, h), 0)
     for sd in seeds:
@@ -56,6 +60,16 @@ def model(name, seed, top, bot):
     im.save(f'{OUT}/{name}_base.jpg', quality=86, optimize=True)
     print(name, os.path.getsize(f'{OUT}/{name}_base.jpg') // 1024, 'KB base,', os.path.getsize(f'{OUT}/{name}_mask.png') // 1024, 'KB mask')
 
+def exotic(name, th=80, width=1100):
+    im = Image.open(f'{SRC}/{name}.png').convert('RGB')
+    a = np.asarray(im).astype(np.float32); dist = np.sqrt(((255 - a) ** 2).sum(axis=2))
+    al = Image.fromarray((np.clip((dist - th) / 36, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.0))
+    g = ImageOps.grayscale(im).convert('LA'); g.putalpha(al)
+    x0, y0, x1, y1 = al.point(lambda v: 255 if v > 40 else 0).getbbox(); m = 16
+    g = g.crop((max(0, x0 - m), max(0, y0 - m), min(im.width, x1 + m), min(im.height, y1 + m)))
+    g = g.resize((width, round(g.height * width / g.width)), Image.LANCZOS); g.save(f'{OUT}/{name}.png', optimize=True)
+    print(name, g.size, os.path.getsize(f'{OUT}/{name}.png') // 1024, 'KB')
+
 def plain(name, height=900, quality=84):
     im = Image.open(f'{SRC}/{name}.png').convert('RGB'); w, h = im.size
     im.resize((round(w * height / h), height), Image.LANCZOS).save(f'{OUT}/{name}.jpg', quality=quality, optimize=True)
@@ -63,5 +77,6 @@ def plain(name, height=900, quality=84):
 
 if __name__ == '__main__':
     for n, th in FLAT.items(): flat(n, th)
+    exotic('exotic_skin')
     plain('sample_jacket'); plain('sample_sketch', quality=80)
     for n, (seed, top, bot) in MODEL.items(): model(n, seed, top, bot)

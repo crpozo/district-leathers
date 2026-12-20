@@ -27,6 +27,9 @@ IMAGES = {
     'IMG_MPANTSB_M': 'm_pants_b_mask.png',
     'IMG_MJHOOD': 'm_jacket_hood_base.jpg', 'IMG_MJHOOD_M': 'm_jacket_hood_mask.png',     # AI, bomber with a hood (detail change)
     'IMG_MJPUFFY': 'm_jacket_puffy_base.jpg', 'IMG_MJPUFFY_M': 'm_jacket_puffy_mask.png', # AI, bomber with a puffy collar
+    'IMG_MMJACKET': 'mm_jacket_base.jpg', 'IMG_MMJACKET_M': 'mm_jacket_mask.png',   # bomber on a male model
+    'IMG_MMPANTSF': 'mm_pants_f_base.jpg', 'IMG_MMPANTSF_M': 'mm_pants_f_mask.png', # pants on a male model, front
+    'IMG_EXOTIC': 'exotic_skin.png',   # reference exotic skin, tinted per skin until District's 1x1 photos are added
     'IMG_SAMPLE': 'sample_jacket.jpg',       # AI, customer-style photo of a cotton bomber (upload example)
     'IMG_SKETCH': 'sample_sketch.jpg',       # AI, pencil sketch of a bomber (upload example)
 }
@@ -43,6 +46,17 @@ def main():
         uri = 'data:%s;base64,%s' % (MIME[os.path.splitext(fn)[1].lower()], base64.b64encode(data).decode('ascii'))
         html, n = re.subn(r'\{\{%s\}\}' % key, lambda m: uri, html)
         print(f'{key:16} {fn:22} {len(data)//1024:5} KB  x{n}')
+    # real 1x1 photos of exotic skins: src/img/exotics/<id>.jpg (ids as in EXO in src/demo.html)
+    import json
+    exo = {}
+    xdir = os.path.join(IMG, 'exotics')
+    if os.path.isdir(xdir):
+        for fn in sorted(os.listdir(xdir)):
+            ext = os.path.splitext(fn)[1].lower()
+            if ext in MIME:
+                exo[os.path.splitext(fn)[0]] = 'data:%s;base64,%s' % (MIME[ext], base64.b64encode(open(os.path.join(xdir, fn), 'rb').read()).decode('ascii'))
+    html = html.replace('{{EXO_PHOTOS}}', json.dumps(exo))
+    print('exotic skin photos:', sorted(exo) or 'none (using the tinted reference photo)')
     left = re.findall(r'\{\{[A-Z_]+\}\}', html)
     if left:
         sys.exit(f'unreplaced placeholders: {sorted(set(left))}')

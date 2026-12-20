@@ -178,6 +178,92 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
 .calcchip{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:3px;background:#fff;border:1px solid #d6dca3;font-size:12px}
 .live>span:last-child{display:block}
+.cards.three{grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:760px){.cards.three{grid-template-columns:1fr}}
+.cards.three .lc{border:1px solid var(--line);padding:10px 10px 14px}
+.cards.three .lc.sel{border-color:var(--ink)}
+.lc .img .ph.k-exotic{height:100%}
+.lbadge{position:absolute;top:0;left:0;background:var(--announce);color:#222;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px}
+.lbadge.dark{background:var(--ink);color:#fff}
+.lc.exo{border:2px solid var(--ink)!important}
+.lc.exo .img{background:#f3f2ee}
+.allleathers{grid-column:1/-1;text-align:center;font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
+.allleathers a{font-weight:600;text-transform:uppercase;color:var(--ink)}
+.lrow.exorow{background:var(--paper-2)}
+.ph.k-mmjacket,.ph.k-mmpantsf{aspect-ratio:671/900;border-radius:4px}
+.stage .ph.k-mmjacket,.stage .ph.k-mmpantsf{width:min(100%,350px)}
+.stage.two .ph.k-mmjacket,.stage.two .ph.k-mmpantsf{width:min(100%,280px)}
+.ph.k-exotic{aspect-ratio:16/9}
+.ph.k-exotic.real img{object-fit:cover}
+.stage.noscale #imArt>.ph,.stage.noscale figure>.ph{transform:none}
+.needline{font-size:13px;margin-top:4px}
+.same{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:12px;background:var(--paper-2)}
+.same a{font-weight:600;white-space:nowrap}
+details.how{margin-top:10px;font-size:12px}
+details.how summary{font-weight:600;text-decoration:underline;cursor:pointer;list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how div{background:var(--paper-2);border-radius:4px;padding:10px;margin-top:8px;color:var(--ink-2)}
+.stylechips{display:inline-flex;margin:6px 0 0;vertical-align:middle}
+.vtabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.vtabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);min-height:36px}
+.vtabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.stage.two .ph.k-hide{width:min(100%,280px);margin:0 auto;border-radius:4px}
+.flatph{width:min(100%,460px);margin:0 auto;border-radius:4px;overflow:hidden}
+.flatph .ph .b,.flatph .ph .t{background-size:260%!important;background-position:20% 15%!important}
+.card.drape{margin-top:12px}
+.dbar{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3)}
+.dtrack{position:relative;height:8px;border-radius:4px;margin-top:22px;background:linear-gradient(90deg,#d8d2c6,#5a3a26)}
+.dtrack i{position:absolute;top:-5px;width:2px;height:18px;background:var(--ink)}
+.dtrack i b{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;white-space:nowrap}
+.dtrack i.b b{bottom:auto;top:22px;color:var(--ink-2)}
+table.sheet td{padding:6px 4px;border:0;border-bottom:1px solid var(--line);font-size:12px}
+table.sheet td:last-child{text-align:right;font-weight:600}
+/* calculator */
+.kgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:14px}
+@media (max-width:620px){.kgrid{grid-template-columns:1fr}}
+.runs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.run{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.run select{width:auto;padding:6px 8px;border-width:1px}
+.edit{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:2px}
+.edit button{background:none;border:0;width:32px;height:32px;font-size:16px}
+.edit b{min-width:38px;text-align:center;font-size:13px}
+table.math td{font-size:13px}table.math td:last-child{text-align:right}
+table.math .tag{background:#fbe6c8;border-color:#fbe6c8;color:#7a4b00;margin-left:6px}
+/* exotics */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.xc{position:relative;border:1.5px solid var(--line);border-radius:4px;padding:8px;background:#fff;font-size:12px}
+.xc.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.xc .xi{position:relative;background:#f3f2ee;border-radius:3px;cursor:pointer;margin-bottom:6px}
+.xc .one{position:absolute;left:6px;bottom:6px;font-size:9px;color:#8a5a00;font-weight:600}
+.xc .xn{font-weight:600;cursor:pointer;line-height:1.3;margin-bottom:2px}
+.xc .xp{font-size:13px;font-weight:600;margin-top:3px}.xc .xp s{font-weight:400;color:var(--ink-3);font-size:11px}
+.xc .ck{position:absolute;top:12px;right:12px;z-index:2;width:28px;height:28px;border-radius:50%;border:1.5px solid #888;background:#fff;color:#fff;font-size:14px;display:grid;place-items:center;padding:0}
+.xc.on .ck{background:var(--ink);border-color:var(--ink)}
+.xc.made{opacity:.55}.xc.made .ck{display:none}
+.needrow{display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:10px}
+.xrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;align-items:start}
+.xadd{display:flex;flex-direction:column;gap:6px;font-size:13px;padding:8px}
+.skinstage{min-height:0!important;max-height:none!important;padding:0!important;display:block!important}
+.board{width:100%;height:auto;display:block;touch-action:none;border-radius:4px}
+.board .pc{cursor:grab;touch-action:none}
+.board .pc.sel rect{stroke-width:4;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
+#placeBoard .pc.sel rect{stroke-width:1.2}
+.skintools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.placestage{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+/* chat funnel */
+.chat .cfoot{padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.tbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tbtns button{border:1px solid var(--ink-2);background:#fff;border-radius:16px;padding:8px 12px;font-size:12px;text-align:left;min-height:36px}
+.livebox{background:var(--tip-bg);border:1px solid #d6dca3;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px}
+.pform{display:flex;flex-direction:column;gap:8px}
+.pform input,.pform textarea{border-width:1px;border-radius:4px}
+.rcv{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;font-size:11px}
+.rcv .rh{background:var(--header);color:#fff;display:flex;justify-content:space-between;padding:8px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.rcv .rh i{font-style:normal;opacity:.7;text-transform:none;letter-spacing:0}
+.rcv table{width:100%;border-collapse:collapse}.rcv td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}.rcv td:first-child{color:var(--ink-3);width:92px}
+/* header on a portrait iPad: one line, logo keeps its size */
+.logo{flex:none}.nav a{white-space:nowrap}
+@media (max-width:1100px){.hdr{gap:18px;padding:0 20px}.nav{gap:16px;font-size:12px}.hdr .icons{gap:14px}}
 /* (old inline bar, unused) */
 .who{background:var(--paper-2);border-radius:4px;padding:12px 14px;margin:0 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
 .who .q{font-weight:600}
@@ -451,7 +537,7 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 <header class="hdr">
   <button class="logo" onclick="monoTap()" aria-label="District Leathers"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M11 6 V48 H31" fill="none" stroke="#fff" stroke-width="6"/><path d="M23 6 H31 a19 19 0 0 1 0 38 M23 6 V22" fill="none" stroke="#fff" stroke-width="6"/></svg><span><span class="w1">DISTRICT</span><br><span class="w2">LEATHERS</span></span></button>
   <nav class="nav"><a href="#product" onclick="go('product');return false">Shop</a><a href="#" onclick="return false">Leather Buying Guide</a><a href="#" onclick="return false">Reviews</a><a href="#" onclick="return false">Book an appointment</a><a href="#" onclick="return false">About us</a></nav>
-  <div class="icons"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="cart"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></span></div>
+  <div class="icons"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="cart" onclick="emptyCart()" title="Tap to empty the cart" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></span></div>
 </header>
 
 <main class="wrap">
@@ -471,18 +557,14 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
       <div class="row" style="margin-bottom:14px"><button class="sizebtn on">6-10 sqft hide</button><button class="sizebtn">Sample</button></div>
       <p class="lbl">Color: <span id="ppColorName">Cognac</span></p>
       <div class="swatches" id="ppSwatches" style="margin-bottom:16px"></div>
-      <div class="row" style="align-items:center;margin-bottom:18px"><div class="qty"><button onclick="qty(-1)">−</button><span id="ppQty">1</span><button onclick="qty(1)">+</button></div><button class="btn" style="flex:1;min-width:200px" onclick="addCart(+document.getElementById('ppQty').textContent,'Italian Nappa Lamb')">Add to cart</button></div>
+      <div class="row" style="align-items:center;margin-bottom:18px"><div class="qty"><button onclick="qty(-1)">−</button><span id="ppQty">1</span><button onclick="qty(1)">+</button></div><button class="btn" style="flex:1;min-width:200px" onclick="addCart(PP.qty,'Italian Nappa Lamb',PP.qty*64.99)">Add to cart</button></div>
       <p class="lbl">Buy more, save more!</p>
       <table class="t"><tr><th>Quantity</th><th>1–3</th><th>4–5</th><th>6+</th></tr><tr><td>Discount</td><td>—</td><td>5% off</td><td>10% off</td></tr></table>
-      <div class="muted" style="margin-top:4px">Example tiers. The tool reads District's real discount app.</div>
-      <div class="toolblock">
-        <div style="font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase">Not sure how many hides you need?</div>
-        <div class="muted" style="margin:4px 0 12px">See this leather on your garment and get the number of hides for your size, from the same lot.</div>
-        <div class="row"><button class="btn" onclick="openCalc('nappa')">How many hides do I need?</button><button class="btn ghost" onclick="openFitting('nappa')">See it on my garment</button></div>
-        <div class="muted" style="margin-top:10px">0.8 mm · 1.5 oz · Hides 6–9 sq ft · Lot 214 · 14 hides in stock</div>
-      </div>
+      
+      <button class="btn ghost" style="margin-top:14px" onclick="openFitting('nappa')">Visualize &amp; calculate hides</button>
+      <div class="muted" style="margin-top:6px">See this leather and color on your piece and get the number of hides for your size.</div>
       <div class="tabs"><span class="on">Description</span><span>Returns &amp; Exchanges</span></div>
-      <p class="small" style="margin-top:12px">Soft, buttery Italian lamb nappa for jackets, pants, linings and soft bags. About 0.8 mm (1.5 oz). Hides run 6 to 9 square feet. Sold by the hide; samples available.</p>
+      <p class="small" style="margin-top:12px">Soft, buttery Italian lamb nappa for jackets, pants, trim and lining. About 0.8 mm (1.5 oz). Hides run 6 to 9 square feet. Sold by the hide; samples available.</p>
     </div>
   </div>
   <hr class="sep">
@@ -563,11 +645,13 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
     <div class="sumbar" id="sumbar"></div>
     <div class="result3">
       <div>
+        <div class="vtabs" id="viewTabs" style="display:none"></div>
         <div class="stage" id="stage">
-          <span class="badge" id="badge">AI image · for inspiration</span><span class="badge szb" id="szBadge"></span>
+          <span class="badge" id="badge">Preview · for reference</span><span class="badge szb" id="szBadge"></span>
           <div id="imArt" style="width:100%;display:grid;place-items:center"></div>
           <div class="gen" id="gen"><div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase" id="genText">Generating…</div><div class="bar"><i></i></div><div class="muted" style="margin-top:8px;min-height:18px" id="genSub">Studio photo · plain background · District leather as texture reference</div></div></div>
         </div>
+        <div id="drapeBox"></div>
         <div class="cap3" id="cap3"></div>
         <div class="spec3 pro-only" id="spec3"></div>
         <div class="viewtog" id="viewtog"></div>
@@ -582,7 +666,7 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
           <button class="btn sm ghost" onclick="goStep(2)">Edit idea</button>
           <span class="pro-only"><button class="btn sm ghost" id="btnCompareFull" onclick="go('compare')">Drape &amp; spec sheet</button></span>
         </div>
-        <div class="muted" style="margin-top:8px">Images are private to your District account. A few per day are included.</div>
+        <div class="muted" style="margin-top:8px">Previews are private to your District account.</div>
       </div>
       <div id="nextStep"></div>
     </div>
@@ -590,19 +674,10 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
   </div>
 </section>
 
-<!-- ============ SCREEN 3 · CALCULATOR ============ -->
+<!-- ============ SCREEN 3 · CALCULATOR (level 2: every number visible and editable) ============ -->
 <section class="screen" data-screen="calc">
-  <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t">How many hides?</span><span class="ld">LD</span></div>
-  <div class="frame calc">
-    <div>
-      <div class="grp"><p class="lbl">Garment</p><div class="chips" id="kGarment"></div></div>
-      <div class="grp" id="kFitWrap"><p class="lbl">Fit and size</p><div class="chips" id="kFit" style="margin-bottom:8px"></div><div class="chips" id="kSize"></div></div>
-      <div class="grp" id="kWasteWrap"><p class="lbl">Your workshop's waste</p><div class="chips" id="kWaste"></div></div>
-      <div class="grp"><p class="lbl">Leather</p><div class="chips" id="kLeather"></div></div>
-      <div class="grp"><p class="lbl">Color</p><div class="swatches" id="kColor"></div></div>
-    </div>
-    <div id="kResult"></div>
-  </div>
+  <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t">Calculator · every line of the math</span><span class="ld">LD</span></div>
+  <div class="frame" style="padding:22px"><div id="kMain" style="max-width:760px;margin:0 auto"></div></div>
 </section>
 
 <!-- ============ SCREEN 8 · COMPARE ============ -->
@@ -618,26 +693,45 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 
 <!-- ============ SCREEN 9 · CUTTING MAP ============ -->
 <section class="screen" data-screen="cutmap">
-  <div class="toolbar"><button class="back" onclick="go('compare')">‹</button><span class="t">Cutting map · Pants · Women M · ~30 sq ft</span><span class="ld">LD</span></div>
+  <div class="toolbar"><button class="back" onclick="go('compare')">‹</button><span class="t">Cutting map · Pants · Women M</span><span class="ld">LD</span></div>
   <div class="frame">
     <div class="cut" id="cutMap"></div>
     <div class="legend"><span><i></i>Pattern piece</span><span><u></u>Extra seam</span><span><b>A</b> front leg · <b>B</b> back leg · <b>C</b> waistband · <b>D</b> pocket · 1/2 = top / bottom half</span><span style="margin-left:auto"><span style="display:inline-block;width:70px;border-bottom:2px solid var(--ink);vertical-align:middle;margin-right:4px"></span>1 m · same scale</span></div>
     <div class="muted" style="padding:8px 22px 0">Pre-built layouts per garment, fit and size, drawn once by the pattern maker. Not a live nesting calculation. Real hides vary; the workshop does the final cut.</div>
-    <div class="row" style="padding:18px 22px 22px"><button class="btn ghost" style="flex:1;min-width:180px" onclick="go('compare')">Back to compare</button><button class="btn" style="flex:1;min-width:180px" onclick="addCart(5,'Italian Nappa Lamb · Black · Lot 214')">Add 5 lamb hides</button><button class="btn" style="flex:1;min-width:180px" onclick="addCart(1,'Bambino Cow Lightweight · Dark Brown · Lot 188')">Add 1 cow hide</button></div>
+    <div class="row" id="cutBtns" style="padding:18px 22px 22px"></div>
   </div>
 </section>
 
-<!-- ============ PICK YOUR HIDES ============ -->
-<section class="screen" data-screen="hides">
-  <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t" id="hTitle">Pick your hides</span><span class="ld">LD</span></div>
+<!-- ============ EXOTICS · EVERY SKIN WITH ITS PHOTO ============ -->
+<section class="screen" data-screen="exotics">
+  <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t">Exotic skins · alligator · crocodile · caiman</span><span class="ld">LD</span></div>
   <div class="frame hidesgrid">
     <div>
-      <div class="hero" style="margin-bottom:10px"><div><h2 class="h2">Every hide in the lot, measured and photographed</h2><div class="muted">No two hides are the same. Choose the exact ones that ship to you, so you know what arrives and you waste less.</div></div><div class="chips pro-only" id="hView"></div></div>
-      <div class="hlist" id="hList"></div>
-      <div class="muted" style="margin-top:10px" id="hFoot"></div>
+      <div class="hero" style="margin-bottom:10px"><div><h2 class="h2">Exotic skins</h2><div class="muted">Every photo is the exact skin that ships. Pick it like you pick clothes.</div></div><div class="chips" id="xSort"></div></div>
+      <div class="chips" id="xFilter" style="margin-bottom:12px"></div>
+      <div class="xgrid" id="xGrid"></div>
     </div>
-    <div id="hSum"></div>
+    <div id="xSum"></div>
   </div>
+</section>
+
+<!-- ============ ONE EXOTIC SKIN · PATTERN ON THE PHOTO ============ -->
+<section class="screen" data-screen="skin">
+  <div class="toolbar"><button class="back" onclick="go('exotics')">‹</button><span class="t" id="skinTitle">Exotic skin</span><span class="ld">LD</span></div>
+  <div class="frame" style="padding:18px 22px 22px">
+    <div class="sumbar" id="skinSum"></div>
+    <div class="result3">
+      <div><div class="stage noscale skinstage" id="skinStage"></div><div class="skintools" id="skinTools"></div><div class="muted" id="skinLegend" style="margin-top:8px"></div></div>
+      <div id="skinNext"></div>
+    </div>
+    <div id="skinMatch"></div>
+  </div>
+</section>
+
+<!-- ============ PLACE YOUR PATTERNS ON THE HIDE ============ -->
+<section class="screen" data-screen="place">
+  <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t" id="placeTitle">Place your patterns</span><span class="ld">LD</span></div>
+  <div class="frame" style="padding:18px 22px 22px"><div class="result3"><div><div class="placestage" id="placeStage"></div><div class="muted" style="margin-top:8px">Standard hide shape built from District's published sizes. Pieces are dragged by hand.</div></div><div id="placeSide"></div></div></div>
 </section>
 
 <!-- ============ SCREEN 5 · CUSTOM PROJECT ============ -->
@@ -667,24 +761,22 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 </section>
 
 </main>
-<div class="pow"><span>AI images are generated from District's own leather photos. Hide counts come from District's tables and the measured hides in each lot. A District specialist is always one tap away.</span><b>Powered by Sumac</b></div>
+<div class="pow"><span>Previews use District's own leather photos. Hide counts come from District's yield tables. A District specialist is always one tap away.</span><b>Powered by Sumak</b></div>
 
 <button class="chatfab" id="chatFab" onclick="Chat.open()" aria-label="Ask District"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask District</span></button>
 <div class="chattease" id="chatTease"></div>
-<div class="chat" id="chat" role="dialog" aria-label="District assistant">
-  <div class="ch"><div><b id="chatName">District assistant · AI</b><span id="chatSub">Trained on District's leather guide and stock</span></div><button class="x" onclick="Chat.close()" aria-label="Close">×</button></div>
-  <button class="hum" id="chatHum" onclick="Chat.handoff('asked')">Talk to a person at District</button>
+<div class="chat" id="chat" role="dialog" aria-label="Quick answers">
+  <div class="ch"><div><b id="chatName">Quick answers</b><span id="chatSub">Leather, hides, shipping · District Leathers</span></div><button class="x" onclick="Chat.close()" aria-label="Close">×</button></div>
+  <button class="hum" id="chatHum" onclick="Chat.person()">Talk to a person at District</button>
   <div class="body" id="chatBody"></div>
-  <div class="quick" id="chatQuick"></div>
-  <form onsubmit="Chat.send();return false"><input type="text" id="chatIn" placeholder="Ask about leather, hides, your project" autocomplete="off"><button>Send</button></form>
+  <div class="cfoot" id="chatFoot"></div>
 </div>
-
 
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="setup">
   <div class="box">
-    <h2 class="h2">Live AI setup</h2>
+    <h2 class="h2">Live preview setup</h2>
     <div class="muted" style="margin-bottom:14px">Optional. With a key the demo generates the image live, using the leather photo as the color and grain reference. Without a key, or if the call fails or the iPad is offline, it falls back to the pregenerated images. The key stays on this device only.</div>
     <div class="grp"><p class="lbl">Provider</p><select id="aiProvider"><option value="gemini">Google Gemini (image model, reference image supported)</option><option value="openai">OpenAI (gpt-image-1, edits with reference)</option></select></div>
     <div class="grp"><p class="lbl">Model</p><input type="text" id="aiModel" placeholder="gemini-2.5-flash-image"></div>
@@ -697,20 +789,25 @@ body:not(.p-first) .fitrow{border:1px solid var(--line);border-radius:4px;paddin
 
 <script>
 /* ======================= DATA ======================= */
-/* Real District leathers. Prices and specs for Nappa Lamb, Bambino Cow Lightweight and New England Thin Cow come from
-   their site (brief). Kid Skin Goat and Semi-Aniline Cow prices, lots, stock and hide ranges are examples to confirm. */
+/* District leathers. Nappa Lamb, Bambino (Lightweight / Standard) and Amour Cow use the names, prices and hide sizes District publishes
+   (corrections doc, 18 Dec 2026). Lots, stock, colors, drape ratings and usable length are sample data until District confirms them.
+   units = what District sells, counted at the SMALLEST published size so the customer never comes up short. */
 const LEATHERS={
-  nappa:{key:'nappa',plain:'Soft and thin, like a glove. The easiest one to start with.',name:'Italian Nappa Lamb',short:'Nappa Lamb',price:64.99,unit:'per hide',thick:'0.8 mm · 1.5 oz',drape:5,stretch:'Slight',low:6,high:9,avg:8,kind:'lamb',lot:214,stock:14,useful:90,wsq:.045,reviews:122,tag:'Supple | Smooth | Buttery',best:'Jackets, pants, linings, soft bags',
+  nappa:{key:'nappa',badge:'Most popular',plain:'Soft and thin, like a glove. The easiest one to start with.',name:'Italian Nappa Lamb',short:'Nappa Lamb',price:64.99,unit:'per hide',thick:'0.8 mm · 1.5 oz',mm:.8,drape:5,stretch:'Slight',low:6,high:9,kind:'lamb',lot:214,stock:14,useful:90,wsq:.045,reviews:122,tag:'Supple | Smooth | Buttery',best:'Jackets, pants, trim, lining',uses:'Apparel, jackets, pants, trim, lining',
+    units:[['hide',6,64.99]],
     colors:[['Black','#1b1b1d'],['Off White','#e6e1d6'],['Navy','#1f2b45'],['Cognac','#8b4a22'],['Camel','#b48b57'],['Burgundy','#5e1e2a'],['Forest','#214032'],['Grey','#6f7075'],['Blush','#c89aa0'],['Red','#9b1c22']]},
-  goat:{key:'goat',plain:'Light but strong. Good for small pieces and skirts.',name:'Kid Skin Goat',short:'Kid Goat',price:54.99,unit:'per hide',thick:'0.7 mm · 1.75 oz',drape:4,stretch:'Slight',low:5,high:7,avg:6,kind:'lamb',lot:233,stock:22,useful:75,wsq:.04,reviews:36,tag:'Fine grain | Strong | Light',best:'Jackets, skirts, small bags, gloves',
-    colors:[['Black','#1b1b1d'],['Cognac','#8b4a22'],['Tan','#b48b57'],['Navy','#1f2b45'],['Oxblood','#5e1e2a']]},
-  bambino:{key:'bambino',plain:'Stiffer, keeps its shape. One big hide instead of many small ones.',name:'Bambino Cow · Lightweight',short:'Bambino Cow',price:499.99,unit:'full hide',thick:'1.2 mm · 2–3 oz',drape:2,stretch:'None',low:32,high:40,avg:36,half:18,kind:'cow',lot:188,stock:6,useful:210,wsq:.067,reviews:41,tag:'Light | Structured | Full hides',best:'Structured pants, coats, bags',
+  amour:{key:'amour',badge:'Commercial',plain:'One big hide instead of many small ones.',name:'Amour Cow',short:'Amour Cow',price:529.99,unit:'full hide',thick:'Thickness to confirm',mm:null,drape:4,stretch:'Slight',low:38,high:45,kind:'cow',lot:305,stock:8,useful:215,wsq:null,tag:'Lightweight | Apparel | Full hides',best:'Lightweight apparel',uses:'Lightweight apparel',
+    units:[['full',38,529.99]],
+    colors:[['Black','#1b1b1d'],['Dark Brown','#452718'],['Cognac','#8b4a22'],['Navy','#1f2b45']]},
+  bambino:{key:'bambino',plain:'Firm, keeps its shape. Sold as full, half or quarter hides.',name:'Bambino Cow · Lightweight',short:'Bambino Cow',price:499.99,unit:'full hide',thick:'1.2 mm · 2–3 oz',mm:1.2,drape:2,stretch:'None',low:32,high:40,kind:'cow',lot:188,stock:6,useful:210,wsq:.067,tag:'Smooth | Semi-aniline | Firm',best:'Firm bags, belts, straps, footwear',uses:'Firm bags, belts, straps, footwear',
+    units:[['full',32,499.99],['half',16,249.99],['quarter',8,124.99]],
     colors:[['Dark Brown','#452718'],['Black','#1b1b1d'],['Cognac','#8b4a22'],['Tan','#b48b57']]},
-  newengland:{key:'newengland',plain:'Thin and flowing like lamb, but in one big hide.',name:'New England Thin Garment Weight Cow',short:'NE Thin Cow',price:529.99,unit:'full hide',thick:'0.5 mm · 1.25 oz',drape:5,stretch:'Slight',low:34,high:44,avg:39,half:19.5,kind:'cow',lot:240,stock:4,useful:215,wsq:.03,reviews:19,tag:'Thin | Fluid | Full hides',best:'Fluid pants and jackets in one piece',
-    colors:[['Black','#1b1b1d'],['Chocolate','#3b2416'],['Cognac','#8b4a22'],['Navy','#1f2b45']]},
-  semi:{key:'semi',plain:'Tough and sun safe. Made for seats and sofas.',name:'Bambino Semi-Aniline Cow',short:'Semi-Aniline Cow',price:449.99,unit:'full hide',thick:'1.1 mm · 2.75 oz',drape:1,stretch:'None',low:45,high:55,avg:50,kind:'cow',lot:301,stock:9,useful:230,wsq:.075,reviews:18,tag:'Durable | Sun safe | Full hides',best:'Car seats, sofas, chairs',upholstery:true,
-    colors:[['Cognac','#8b4a22'],['Black','#1b1b1d'],['Tan','#b48b57'],['Oxblood','#5e1e2a'],['Cream','#e6e1d6']]}
+  bambinostd:{key:'bambinostd',plain:'The firmest Bambino. Holds an edge.',name:'Bambino Cow · Standard',short:'Bambino Standard',price:519.99,unit:'full hide',thick:'1.5 mm',mm:1.5,drape:1,stretch:'None',low:32,high:40,kind:'cow',lot:301,stock:9,useful:210,wsq:.08,tag:'Smooth | Semi-aniline | Firm',best:'Firm bags, belts, straps, footwear',uses:'Firm bags, belts, straps, footwear',
+    units:[['full',32,519.99]],
+    colors:[['Cognac','#8b4a22'],['Black','#1b1b1d'],['Tan','#b48b57'],['Oxblood','#5e1e2a']]}
 };
+const UPH='bambinostd'; /* leather used for seat / sofa estimates until District names one */
+const SHAPE=.08;        /* extra for the hide's shape: pieces never tile a hide perfectly */
 /* Base patterns. area = net sq ft for women M (estimates; District's consumption table replaces them). longest = longest pattern piece in cm. */
 const GARMENTS={
   jacket:{label:'bomber jacket, cropped',area:20,longest:65,type:'garment',img:'jacket'},
@@ -723,10 +820,10 @@ const SIZES={XS:.9,S:.95,M:1,L:1.08,XL:1.16,XXL:1.25};
 const TIERS=[[6,.10],[4,.05]];
 const PALETTES=[{n:'Classic',c:[['nappa',0],['nappa',3]]},{n:'Coastal',c:[['nappa',2],['nappa',1]]},{n:'Fall 26',c:[['nappa',5],['nappa',4]]}];
 const ACCESSORIES=[['card holder',1.5],['coin purse',1.2],['clutch',3]];
-const S={persona:null,variant:'',leather:'nappa',color:3,kind:null,generated:false,cart:0,fit:'women',size:'M',waste:.25,picked:false,pattern:null,patternFilled:false,liveImg:null};
+const S={cartTotal:0,persona:null,variant:'',leather:'nappa',color:3,kind:null,generated:false,cart:0,fit:'women',size:'M',waste:.25,picked:false,pattern:null,patternFilled:false,liveImg:null};
 const K={kind:'jacket',leather:'nappa',color:0,fit:'women',size:'M',waste:.25};
 const CMP={left:'nappa',right:'bambino'};
-const PRJ={what:'Car interior',use:'Daily use, sun',budget:'$500–1,500',kind:'seats',leather:'semi',color:0,hides:2};
+const PRJ={what:'Car interior',use:'Daily use, sun',budget:'$500–1,500',kind:'seats',leather:UPH,color:0,hides:2};
 
 /* ======================= HELPERS ======================= */
 const $=id=>document.getElementById(id);
@@ -739,7 +836,7 @@ function photo(kind,hex,extra=''){
   return `<div class="ph k-${kind} ${extra}" id="${id}"><img alt=""></div>`;}
 /* Recolor that keeps the garment's own shading: each pixel = target color scaled by its luminance relative to the garment's mean. */
 const PH={n:0,cache:{},imgs:{},
-  src:{jacket:['{{IMG_JACKET}}'],pants:['{{IMG_PANTS}}'],pantscow:['{{IMG_PANTSCOW}}'],seats:['{{IMG_SEATS}}'],sofa:['{{IMG_SOFA}}'],mjacket:['{{IMG_MJACKET}}','{{IMG_MJACKET_M}}'],mjackethood:['{{IMG_MJHOOD}}','{{IMG_MJHOOD_M}}'],mjacketpuffy:['{{IMG_MJPUFFY}}','{{IMG_MJPUFFY_M}}'],mpantsf:['{{IMG_MPANTSF}}','{{IMG_MPANTSF_M}}'],mpantsb:['{{IMG_MPANTSB}}','{{IMG_MPANTSB_M}}']},
+  src:{jacket:['{{IMG_JACKET}}'],pants:['{{IMG_PANTS}}'],pantscow:['{{IMG_PANTSCOW}}'],seats:['{{IMG_SEATS}}'],sofa:['{{IMG_SOFA}}'],mjacket:['{{IMG_MJACKET}}','{{IMG_MJACKET_M}}'],mjackethood:['{{IMG_MJHOOD}}','{{IMG_MJHOOD_M}}'],mjacketpuffy:['{{IMG_MJPUFFY}}','{{IMG_MJPUFFY_M}}'],mpantsf:['{{IMG_MPANTSF}}','{{IMG_MPANTSF_M}}'],mpantsb:['{{IMG_MPANTSB}}','{{IMG_MPANTSB_M}}'],mmjacket:['{{IMG_MMJACKET}}','{{IMG_MMJACKET_M}}'],mmpantsf:['{{IMG_MMPANTSF}}','{{IMG_MMPANTSF_M}}'],exotic:['{{IMG_EXOTIC}}']},
   load(u){return this.imgs[u]||(this.imgs[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;}));},
   async data(kind){if(this.cache['_'+kind])return this.cache['_'+kind];const [bu,mu]=this.src[kind];const b=await this.load(bu),m=mu?await this.load(mu):null;if(!b)return null;
     const w=b.naturalWidth,h=b.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const base=x.getImageData(0,0,w,h);
@@ -760,11 +857,12 @@ function livePhoto(dataUrl,extra=''){return `<div class="ph live ${extra}"><div 
 function swatch(hex,on,title){return `<button class="sw${on?' on':''}" title="${title||''}" aria-label="${title||''}">${photo('hide',hex)}</button>`;}
 function dots(n){return '<span class="drapebar">'+[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')+'</span>';}
 function drapeWord(n){return n<=2?'structured':n>=4?'fluid':'medium';}
-function addCart(n,what){S.cart+=n;$('cartN').textContent=S.cart;toast(`Added ${n} × ${what} to cart`);}
+function addCart(n,what,amt){S.cart+=n;S.cartTotal+=(+amt||0);$('cartN').textContent=S.cart;toast(`Added ${n} × ${what} to cart`);}
+function emptyCart(){if(!S.cart)return;S.cart=0;S.cartTotal=0;$('cartN').textContent=0;toast('Cart emptied');}
 function chips(id,items,cur,on){const el=$(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>on(v);el.appendChild(b);});}
 function imgFor(kind,leatherKey){const L=LEATHERS[leatherKey];if(kind==='pants'&&L.drape<=2)return 'pantscow';return GARMENTS[kind].img;}
 /* viewer: garments on a model (front/back), upholstery as product shots */
-function viewImg(kind,view){if(kind==='jacket')return 'mjacket'+(S.variant||'');if(kind==='pants')return view==='back'?'mpantsb':'mpantsf';return GARMENTS[kind].img;}
+function viewImg(kind,view){const men=S.fit==='men';if(kind==='jacket')return men?'mmjacket':'mjacket'+(S.variant||'');if(kind==='pants')return men?'mmpantsf':(view==='back'?'mpantsb':'mpantsf');return GARMENTS[kind].img;}
 S.view='front';S.upload=null;
 const SAMPLE_PHOTO='{{IMG_SAMPLE}}';
 const SAMPLE_SKETCH='{{IMG_SKETCH}}';
@@ -798,34 +896,39 @@ function pickUpload(t){
 }
 function setUpload(type,dataUrl,name){S.patRef=false;const U=UPL[type];S.upload={type,src:dataUrl,name,pattern:type==='pattern'?SAMPLE_PATTERN:null};
   const ta=$('idea');ta.value=U.idea;S.pattern=U.pat;S.patternFilled=true;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===U.pat));
-  if(LEATHERS[S.leather].upholstery){S.leather='nappa';S.color=3;S.picked=true;renderLeathers();}
+  if(S.leather===UPH){S.leather='nappa';S.color=3;S.picked=true;renderLeathers();}
   const thumb=dataUrl?`<img src="${dataUrl}" alt="">`:`<span style="width:64px;height:64px;flex:none">${patternSVG(SAMPLE_PATTERN,true)}</span>`;
   const pv=$('uplPrev');pv.hidden=false;pv.innerHTML=`${thumb}<span><b>${type==='photo'?'Your photo':type==='sketch'?'Your sketch':'Your pattern'}</b> · ${name}<br><span class="muted">${U.note}</span></span><button class="btn link" onclick="clearUpload()">Remove</button>`;renderLive();}
 function clearUpload(){S.upload=null;S.patRef=false;$('uplPrev').hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLive();}
 
-/* core rule: sq ft = net area × (1 + waste); hides = sq ft ÷ hide size. Range = hide size variance; recommended = the safe side. */
-function compute(kind,leatherKey,fit,size,waste,P){
-  const G0=GARMENTS[kind],L=LEATHERS[leatherKey];const G=P?Object.assign({},G0,{area:P.area,longest:P.longest}):G0;
-  const area=P?P.area:G.type==='garment'?G.area*SIZES[size]*(fit==='men'?1.1:1):G.area;
-  const sq=area*(1+waste);
-  let min,rec,price=L.price,label,unitSq=L.avg,note='';
-  if(L.kind==='cow'){
-    const full=Math.ceil(sq/L.avg);
-    if(L.half&&Math.ceil(sq/L.half)*(L.price/2)<full*L.price){rec=min=Math.ceil(sq/L.half);price=L.price/2;label=rec>1?'half hides':'half hide';unitSq=L.half;note='Cheapest option that covers it: half hides.';}
-    else{rec=min=full;label=rec>1?'full hides':'full hide';note=`One ${L.low}–${L.high} sq ft hide fits every piece in one.`;}
-  }else{
-    min=Math.ceil(sq/L.avg);rec=Math.ceil(sq/L.low);label=rec>1?'hides':'hide';
-    note=`Hides run ${L.low}–${L.high} sq ft; ${rec} covers it even with small hides.`;
-  }
-  const disc=(TIERS.find(t=>rec>=t[0])||[0,0])[1];
-  let nudge=null;for(const [q,d] of TIERS.slice().reverse()){if(rec<q&&q-rec<=2&&d>disc){nudge={q,d,total:q*price*(1-d)};break;}}
-  const longOk=!G.longest||L.useful>=G.longest;
-  const leftover=Math.max(0,rec*unitSq-sq);
-  const acc=[];let left=leftover;for(const [n,a] of [ACCESSORIES[0],ACCESSORIES[1]]){const c=Math.min(4,Math.floor(left/(a*1.3)));if(c>0){acc.push(`${c} ${n}${c>1?'s':''}`);left-=c*a*1.3;}}
-  return {area,sq,min,rec,price,disc,total:rec*price*(1-disc),label,stockOk:L.stock>=rec,nudge,longOk,leftover,acc,weight:area*L.wsq,note};
+/* One rule everywhere: sq ft needed = pattern area × units × (1 + cutting waste + hide shape).
+   Hides are counted at the smallest size District publishes. Cow: cheapest mix of full / half / quarter that covers it. */
+function cheapestMix(units,need){let best=null;const [f,h,q]=[units.find(u=>u[0]==='full'),units.find(u=>u[0]==='half'),units.find(u=>u[0]==='quarter')];
+  const maxF=Math.ceil(need/f[1]);for(let nf=0;nf<=maxF;nf++)for(let nh=0;nh<=(h?3:0);nh++)for(let nq=0;nq<=(q?3:0);nq++){const cov=nf*f[1]+(h?nh*h[1]:0)+(q?nq*q[1]:0);if(cov<need-1e-9)continue;const cost=nf*f[2]+(h?nh*h[2]:0)+(q?nq*q[2]:0),n=nf+nh+nq;
+    if(!best||cost<best.cost-.5||(Math.abs(cost-best.cost)<=.5&&n<best.n))best={nf,nh,nq,cov,cost,n};}
+  return best;}
+function mixText(m){const p=[];if(m.nf)p.push(`${m.nf} full`);if(m.nh)p.push(`${m.nh} half`);if(m.nq)p.push(`${m.nq} quarter`);return p.join(' + ');}
+function compute(kind,leatherKey,fit,size,waste,P,o){o=o||{};
+  const G0=GARMENTS[kind],L=LEATHERS[leatherKey];const G=P?Object.assign({},G0,{area:P.area,longest:P.longest}):G0;const garment=G.type==='garment';
+  const area=P?P.area:garment?Math.round(G.area*SIZES[size]*(fit==='men'?1.1:1)*10)/10:G.area;
+  const n=o.units||1,shape=o.shape!=null?o.shape:(garment?SHAPE:0);
+  const sq=(o.areaTotal!=null?o.areaTotal:area*n)*(1+waste+shape);
+  let rec,label,total,disc=0,covered,spare=0,mix=null,line,note;
+  if(L.kind==='cow'){mix=cheapestMix(L.units,sq);rec=mix.n;covered=mix.cov;total=mix.cost;
+    const only=mix.nf&&!mix.nh&&!mix.nq?'full':mix.nh&&!mix.nf&&!mix.nq?'half':mix.nq&&!mix.nf&&!mix.nh?'quarter':null;
+    label=only?`${only} hide${rec>1?'s':''}`:'pieces';line=only?`${rec} × ${money(L.units.find(u=>u[0]===only)[2])}`:mixText(mix);
+    note=`${L.short} full hides run ${L.low}–${L.high} sq ft. We count the smallest (${L.low}), so you never come up short.`;
+  }else{rec=Math.ceil(sq/L.low-1e-9);const avgN=Math.ceil(sq/((L.low+L.high)/2)-1e-9);spare=Math.max(0,rec-avgN);covered=rec*L.low;
+    disc=(TIERS.find(t=>rec>=t[0])||[0,0])[1];total=rec*L.price*(1-disc);label=rec>1?'hides':'hide';line=`${rec} × ${money(L.price)}${disc?' · '+Math.round(disc*100)+'% off':''}`;
+    note=`${L.short} hides run ${L.low}–${L.high} sq ft. We count the smallest (${L.low}), so you never come up short.`;}
+  const fullCount=mix?mix.nf:rec;
+  return {area,sq,need:Math.ceil(sq-1e-9),rec,min:rec,label,total,price:total/rec,disc,covered,extra:Math.max(0,covered-sq),spare,mix,line,note,waste,shape,units:n,
+    stockOk:L.stock>=fullCount,fullCount,longOk:!G.longest||L.useful>=G.longest,weight:L.wsq?area*L.wsq:null,
+    formula:`${o.areaTotal!=null?Math.round(o.areaTotal*10)/10:area*n} sq ft pattern + ${Math.round(waste*100)}% cutting waste${shape?` + ${Math.round(shape*100)}% hide shape`:''}`};
 }
+function hidesText(r){return `${r.rec} ${r.label}${r.mix&&r.label==='pieces'?' ('+mixText(r.mix)+')':''}`;}
 
-/* ======================= AI (live with fallback) ======================= */
+/* ======================= LIVE PREVIEW (optional, with fallback) ======================= */
 const AI={
   get cfg(){try{return JSON.parse(localStorage.getItem('dl_ai')||'{}');}catch(e){return{};}},
   save(c){try{localStorage.setItem('dl_ai',JSON.stringify(c));}catch(e){}},
@@ -853,7 +956,7 @@ const AI={
 let monoTaps=0,monoT;
 function monoTap(){monoTaps++;clearTimeout(monoT);monoT=setTimeout(()=>monoTaps=0,1500);if(monoTaps>=5){monoTaps=0;openSetup();}}
 function openSetup(){const c=AI.cfg;$('aiProvider').value=c.provider||'gemini';$('aiModel').value=c.model||'';$('aiKey').value=c.key||'';$('aiOff').checked=!!c.off;$('aiStatus').textContent=c.key?'A key is saved on this device.':'No key saved: the demo uses the pregenerated images.';$('setup').classList.add('on');}
-function saveSetup(){AI.save({provider:$('aiProvider').value,model:$('aiModel').value.trim(),key:$('aiKey').value.trim(),off:$('aiOff').checked});aiDot();$('aiStatus').textContent='Saved.';toast(AI.enabled()?'Live AI on (falls back to backups if it fails)':'Using pregenerated images');}
+function saveSetup(){AI.save({provider:$('aiProvider').value,model:$('aiModel').value.trim(),key:$('aiKey').value.trim(),off:$('aiOff').checked});aiDot();$('aiStatus').textContent='Saved.';toast(AI.enabled()?'Live preview on (falls back to saved previews if it fails)':'Using saved previews');}
 async function testSetup(){saveSetup();if(!AI.enabled()){$('aiStatus').textContent='Nothing to test: no key or backups forced.';return;}$('aiStatus').textContent='Testing… (one small call)';try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),90000);const L=LEATHERS.nappa;const url=await AI.generate('a small square leather swatch card',L,'Cognac','#8b4a22',ctl.signal);$('aiStatus').innerHTML=`OK. <img src="${url}" style="width:60px;height:60px;vertical-align:middle;margin-left:8px;border:1px solid #ddd">`;}catch(e){$('aiStatus').textContent='Failed: '+e.message;}}
 function aiDot(){}
 $('aiProvider').addEventListener('change',()=>{$('aiModel').placeholder=$('aiProvider').value==='openai'?'gpt-image-1':'gemini-2.5-flash-image';});
@@ -867,12 +970,13 @@ function go(name,opts={}){
   if(name==='cutmap')renderCut();
   if(name==='project')renderProject();
   if(name==='more')renderMocks();
-  if(name==='hides')renderHides();
+  if(name==='exotics')renderExotics();
+  if(name==='skin')renderSkin();
+  if(name==='place')renderPlace();
   if(history.replaceState)history.replaceState(null,'','#'+name);
   if(!opts.keepScroll)window.scrollTo({top:0,behavior:'smooth'});
 }
-function openCalc(leather,kind){if(leather)K.leather=leather;K.color=0;if(kind)K.kind=kind;if(S.kind&&!kind)K.kind=S.kind;K.fit=S.fit;K.size=S.size;K.waste=S.waste;go('calc');}
-function openFitting(leather){if(leather){S.leather=leather;S.color=PP.color;S.picked=true;}go('fitting');renderLeathers();goStep(S.picked?2:1);}
+function openFitting(leather){if(leather){S.leather=leather;S.color=PP.color;S.picked=true;}if(!S.persona){S.persona='first';}S.backStarted=true;go('fitting');renderLeathers();goStep(S.picked?2:1);}
 
 /* ======================= SCREEN 0 · PRODUCT ======================= */
 const PP={color:3,qty:1};
@@ -893,26 +997,29 @@ function renderLeathers(){
   const el=$('leatherList');el.innerHTML='';
   const ps=$('pickSummary'),pg=$('pickGo');const L0=LEATHERS[S.leather];
   if(S.picked){ps.innerHTML=`Selected: <b>${L0.name} · ${L0.colors[S.color][0]}</b> · ${money(L0.price)} ${L0.unit}`;pg.hidden=false;pg.textContent=`Continue with ${L0.colors[S.color][0]} ›`;}else{ps.textContent=S.persona==='first'?'Tap the color you like. You can change it later.':'Tap a color to see it on the hide.';pg.hidden=true;}
-  el.className='cards'+(S.persona&&S.persona!=='first'?' ltable':'');
-  if(S.persona&&S.persona!=='first'){el.innerHTML=`<div class="lrow head"><span></span><span>Leather</span><span>Thickness</span><span>Drape</span><span>Stretch</span><span>Hide size</span><span>Usable length</span><span>Lot · stock</span><span>Colors</span></div>`+Object.values(LEATHERS).map(L=>{const sel=S.picked&&L.key===S.leather,ci=sel?S.color:0;
-      return `<div class="lrow${sel?' sel':''}" data-k="${L.key}"><div class="th" onclick="pickLeather('${L.key}',${ci})">${photo('hide',L.colors[ci][1])}</div><div class="nm"><b>${L.name}</b><span>${L.best}</span><div class="pr2"><b>${money(L.price)} <span style="font-weight:400;color:var(--ink-3)">${L.unit}</span></b></div></div><div>${L.thick.replace(' · ','<br>')}</div><div>${dots(L.drape).replace('margin-left:6px','')}<br>${L.drape}/5 ${drapeWord(L.drape)}</div><div>${L.stretch}</div><div>${L.low}–${L.high} sq ft${L.half?'<br><span class="muted">half '+L.half+'</span>':''}</div><div>≈ ${L.useful} cm</div><div>Lot ${L.lot}<br><span class="${L.stock<=5?'warn':'ok'}" style="font-weight:400">${L.stock} in stock</span></div><div><div class="swatches">${L.colors.map(([n,h],i)=>`<button class="sw${sel&&i===S.color?' on':''}" title="${n}" aria-label="${L.name} · ${n}" onclick="pickLeather('${L.key}',${i})">${photo('hide',h)}</button>`).join('')}</div><div class="muted" style="margin-top:3px;min-height:14px">${sel?L.colors[ci][0]:''}</div></div></div>`;}).join('');return;}
-  Object.values(LEATHERS).filter(L=>S.persona!=='first'||['nappa','bambino','semi'].includes(L.key)).forEach(L=>{
+  const pro=S.persona&&S.persona!=='first';el.className='cards'+(pro?' ltable':' three');
+  const exoFrom=Math.min(...EXO.map(x=>x.price));
+  if(pro){el.innerHTML=`<div class="lrow head"><span></span><span>Leather</span><span>Thickness</span><span>Drape</span><span>Stretch</span><span>Hide size</span><span>Usable length</span><span>Lot · stock</span><span>Colors</span></div>`+Object.values(LEATHERS).map(L=>{const sel=S.picked&&L.key===S.leather,ci=sel?S.color:0;
+      return `<div class="lrow${sel?' sel':''}" data-k="${L.key}"><div class="th" onclick="pickLeather('${L.key}',${ci})">${photo('hide',L.colors[ci][1])}</div><div class="nm"><b>${L.name}</b><span>${L.best}</span><div class="pr2"><b>${money(L.price)} <span style="font-weight:400;color:var(--ink-3)">${L.unit}</span></b></div></div><div>${L.thick.replace(' · ','<br>')}</div><div>${dots(L.drape).replace('margin-left:6px','')}<br>${L.drape}/5 ${drapeWord(L.drape)}</div><div>${L.stretch}</div><div>${L.low}–${L.high} sq ft${L.units.length>1?'<br><span class="muted">'+L.units.slice(1).map(u=>u[0]+' '+u[1]).join(' · ')+'</span>':''}</div><div>≈ ${L.useful} cm</div><div>Lot ${L.lot}<br><span class="${L.stock<=5?'warn':'ok'}" style="font-weight:400">${L.stock} in stock</span></div><div><div class="swatches">${L.colors.map(([n,h],i)=>`<button class="sw${sel&&i===S.color?' on':''}" title="${n}" aria-label="${L.name} · ${n}" onclick="pickLeather('${L.key}',${i})">${photo('hide',h)}</button>`).join('')}</div><div class="muted" style="margin-top:3px;min-height:14px">${sel?L.colors[ci][0]:''}</div></div></div>`;}).join('')
+      +`<div class="lrow exorow"><div class="th" onclick="go('exotics')">${exoPhoto(EXO[0])}</div><div class="nm"><b>Alligator · Crocodile · Caiman</b><span>Exotics &amp; high-end. One-of-a-kind skins, each with its own photo.</span><div class="pr2"><b>from ${money(exoFrom)}</b></div></div><div style="grid-column:3/-1;text-align:right"><button class="btn sm" onclick="go('exotics')">See every skin →</button></div></div>`;return;}
+  ['nappa','amour'].forEach(k=>{const L=LEATHERS[k];
     const sel=S.picked&&L.key===S.leather;const ci=sel?S.color:0;
     const g=document.createElement('div');g.className='lc'+(sel?' sel':'');
-    g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="stock pro-only">${L.stock} in stock · lot ${L.lot}</span></div><div class="name">${L.name}</div><div class="tag2 pro-only">${L.tag}</div><div class="pr">${money(L.price)} ${L.unit}</div><div class="stars">★★★★★<span>(${L.reviews})</span></div><div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="m pro-only">${L.thick} · drape ${drapeWord(L.drape)} ${dots(L.drape)}</div><div class="best">Best for: ${L.best}</div>${S.persona==='first'?`<div class="plain">${L.plain}</div>`:''}`;
+    g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="lbadge">${L.badge}</span></div><div class="name">${L.name}</div><div class="pr">${money(L.price)} ${L.unit} · ${L.low}–${L.high} sq ft</div>${L.reviews?`<div class="stars">★★★★★<span>(${L.reviews})</span></div>`:''}<div class="swatches"></div><div class="cn">${sel?L.colors[ci][0]:''}</div><div class="best">Best for: ${L.best.toLowerCase()}</div><div class="plain">${L.plain}</div>`;
     g.querySelector('.img').onclick=()=>pickLeather(L.key,ci);
     const w=g.querySelector('.swatches');
     L.colors.forEach(([n,h],i)=>{const b=document.createElement('button');b.className='sw'+(sel&&i===S.color?' on':'');b.title=L.name+' · '+n;b.setAttribute('aria-label',b.title);b.innerHTML=photo('hide',h);b.onclick=()=>pickLeather(L.key,i);w.appendChild(b);});
-    el.appendChild(g);
-  });
+    el.appendChild(g);});
+  const x=document.createElement('div');x.className='lc exo';x.innerHTML=`<div class="img" onclick="go('exotics')">${exoPhoto(EXO[0])}<span class="lbadge dark">Exotics &amp; high-end</span></div><div class="name">Alligator · Crocodile · Caiman</div><div class="pr">One-of-a-kind skins · from ${money(exoFrom)}</div><div class="best">Best for: high-end bags, small goods, accents</div><button class="btn" style="margin-top:10px" onclick="go('exotics')">See every skin →</button>`;el.appendChild(x);
+  const all=document.createElement('div');all.className='allleathers';all.innerHTML=`<a href="#" onclick="toast('Opens District\'s full catalog');return false">See all leathers</a> · lamb · cow · embossed · patent · metallic · exotics`;el.appendChild(all);
 }
 function setStart(t,keep){S.start=t;const w=document.querySelector('.ideaWrap');if(w)w.dataset.start=t;document.querySelectorAll('#startTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(!keep){if(t!=='file'&&S.upload)clearUpload();if(t!=='base'){S.pattern=null;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));}if(t!=='text'&&!S.upload&&!(t==='base'&&S.pattern)){$('idea').value='';S.patternFilled=false;}renderLive();}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#startTabs button');if(b)setStart(b.dataset.t);});
 function pickLeather(k,i){S.leather=k;S.color=i;S.picked=true;renderLeathers();toNext();}
 function toNext(){const b=$('pickGo');if(b&&!b.hidden)setTimeout(()=>{b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');},60);}
-function setIdeaText(k){if(S.start&&S.start!=='text')setStart('text',true);if(S.upload)clearUpload();S.variant='';S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
-function pickPattern(k){if(S.persona!=='first'){$('idea').value='';}S.pattern=k;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const ta=$('idea');if(!ta.value.trim()||S.patternFilled){ta.value=IDEAS[k]||'';S.patternFilled=true;}if(['sofa','seats'].includes(k)&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}renderLive();}
+function setIdeaText(k){if(S.start&&S.start!=='text')setStart('text',true);if(S.upload)clearUpload();S.variant='';S.pattern=null;S.patternFilled=false;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));$('idea').value=IDEAS[k];if(['corvette','seats','sofa'].includes(k)&&S.leather!==UPH){S.leather=UPH;S.color=0;S.picked=true;renderLeathers();}renderLive();}
+function pickPattern(k){if(S.persona!=='first'){$('idea').value='';}S.pattern=k;document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const ta=$('idea');if(!ta.value.trim()||S.patternFilled){ta.value=IDEAS[k]||'';S.patternFilled=true;}if(['sofa','seats'].includes(k)&&S.leather!==UPH){S.leather=UPH;S.color=0;S.picked=true;renderLeathers();}renderLive();}
 function fitChanged(){renderFit();renderLive();flash('#liveCalc');if(S.generated)renderNext(true);}
 function renderFit(){chips('cFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;fitChanged();});chips('cSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;fitChanged();});chips('cWaste',[[.2,'20%'],[.25,'25%'],[.3,'30%']],S.waste,v=>{S.waste=v;fitChanged();});}
 function detectKind(){const t=$('idea').value.toLowerCase();if(S.pattern&&S.patternFilled)return S.pattern;
@@ -921,16 +1028,20 @@ function detectKind(){const t=$('idea').value.toLowerCase();if(S.pattern&&S.patt
   if(/pant|trouser|jean|legging/.test(t))return 'pants';
   return 'jacket';}
 function renderLive(){const t=$('idea').value.trim();const el=$('live');const fr=$('fitrow');
-  if(!t){el.innerHTML=S.persona==='first'?'<span class="muted">Write it in your own words or tap an example above.</span>':S.start==='file'?'<span class="muted">Choose the file type. You can use our sample or a file from this iPad.</span>':S.start==='base'?'<span class="muted">Pick a base pattern. You set the fit and size next.</span>':'<span class="muted">Describe the piece or pick an example. We detect the product type and pick the closest District base pattern.</span>';fr.style.display='none';return;}
-  const k=detectKind();const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const G=GARMENTS[k];
-  el.innerHTML=`<span class="ic">${photo(imgFor(k,S.leather),hex)}</span><span>${S.upload?(S.upload.type==='pattern'?`From your pattern: <b>${S.upload.pattern.pieces.reduce((n,p)=>n+p[2],0)} pieces · ${S.upload.pattern.area} sq ft net · longest piece ${S.upload.pattern.longest} cm</b>. Hides and cutting map use your exact pieces. `:`From your ${S.upload.type}: <b>jacket</b> detected. `):''}Closest base pattern: <b>${G.label}</b>${G.type==='upholstery'?" · estimated from District's upholstery table":''}. <span class="muted">${G.type==='upholstery'?'Finishes with a request to a District expert.':"We'll tell you how many hides for your size."}</span></span>`;
-  if(G.type==='garment'){const P0=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,r0=compute(k,S.leather,S.fit,S.size,S.waste,P0);el.querySelector('span:last-child').insertAdjacentHTML('beforeend',`<span id="liveCalc" class="calcchip">${P0?'Your pattern':`${S.fit==='women'?'Women':'Men'} ${S.size}`}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span> → <b>${Math.round(r0.sq)} sq ft · ${S.persona==='first'||r0.min===r0.rec?r0.rec:r0.min+'–'+r0.rec} ${r0.label}</b></span>`);}
-  fr.style.display=G.type==='upholstery'?'none':'grid';const sz=$('cSize');if(sz)sz.parentElement.style.display=S.upload&&S.upload.type==='pattern'?'none':'';}
+  if(!t){el.innerHTML=S.persona==='first'?'<span class="muted">Write it in your own words or tap an example above.</span>':S.start==='file'?'<span class="muted">Choose the file type. You can use our sample or a file from this iPad.</span>':S.start==='base'?'<span class="muted">Pick a base pattern. You set the fit and size next.</span>':'<span class="muted">Describe the piece or pick an example. We show the District base patterns that match.</span>';fr.style.display='none';return;}
+  const k=detectKind();const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const G=GARMENTS[k];const P0=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null;
+  const cur=(S.style&&S.style[k])||(STYLES[k]?STYLES[k][0][0]:'');
+  const base=G.type==='upholstery'?`Closest base: <b>${G.label}</b> · estimated from District's upholstery table. <span class="muted">Finishes with a request to a District expert.</span>`
+    :P0?`From your pattern: <b>${P0.pieces.reduce((n,p)=>n+p[2],0)} pieces · ${P0.area} sq ft · longest piece ${P0.longest} cm</b>. The count uses your exact pieces.`
+    :`${S.upload?`From your ${S.upload.type}: <b>${k==='pants'?'pants':'jacket'}</b>. `:''}Pick the base pattern closest to your idea: <span class="chips stylechips">${STYLES[k].map(s=>`<button class="chip${s[0]===cur?' on':''}" onclick="pickStyle('${k}','${s[0]}')">${s[1]}</button>`).join('')}</span>`;
+  el.innerHTML=`<span class="ic">${photo(imgFor(k,S.leather),hex)}</span><span>${base}</span>`;
+  if(G.type==='garment'){const r0=compute(k,S.leather,S.fit,S.size,S.waste,P0);el.querySelector(':scope>span:last-child').insertAdjacentHTML('beforeend',`<span id="liveCalc" class="calcchip">${P0?'Your pattern':`${S.fit==='women'?'Women':'Men'} ${S.size}`}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span> → needs <b>${r0.need} sq ft · ${hidesText(r0)}</b></span>`);}
+  fr.style.display=G.type==='upholstery'?'none':'grid';const sz=$('cSize');if(sz)sz.parentElement.style.display=P0?'none':'';}
 function updateSum(){const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
   $('sumbar').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><b>${L.name} · ${cn}</b><span class="sep">|</span><span>${S.kind?GARMENTS[S.kind].label:''}</span>${S.kind&&GARMENTS[S.kind].type==='garment'?`<span class="sep">|</span><span>${S.fit==='women'?'Women':'Men'} ${S.size}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span></span>`:''}`;}
 function sizeScale(){if(!S.kind||GARMENTS[S.kind].type!=='garment')return 1;return (0.88+(SIZES[S.size]-0.9)/0.35*0.18)*(S.fit==='men'?1.04:1);}
 function flash(sel){document.querySelectorAll(sel).forEach(e=>{e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');});}
-function applySize(){const st=$('stage');if(!st)return;st.style.setProperty('--sz',sizeScale().toFixed(3));const g=S.kind&&GARMENTS[S.kind].type==='garment';const bd=$('szBadge');bd.style.display=g?'':'none';if(g)bd.innerHTML=`${S.fit==='women'?'Women':'Men'} · <b>${S.size}</b>`;}
+function applySize(){const st=$('stage');if(!st)return;st.style.setProperty('--sz',sizeScale().toFixed(3));const g=S.kind&&GARMENTS[S.kind].type==='garment'&&(S.tab||'garment')==='garment';const bd=$('szBadge');bd.style.display=g?'':'none';if(g)bd.innerHTML=`${S.fit==='women'?'Women':'Men'} · <b>${S.size}</b>`;}
 function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
   document.querySelectorAll('.steps li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===n);li.classList.toggle('done',s<n);});
   const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
@@ -941,7 +1052,7 @@ function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.tog
 let genRun=0;
 async function generate(){
   const idea=$('idea').value.trim();if(!idea){toast('Describe what you want to make first');return;}
-  S.kind=detectKind();if(GARMENTS[S.kind].type==='upholstery'&&!LEATHERS[S.leather].upholstery){S.leather='semi';S.color=0;S.picked=true;renderLeathers();}
+  S.kind=detectKind();if(GARMENTS[S.kind].type==='upholstery'&&S.leather!==UPH){S.leather=UPH;S.color=0;S.picked=true;renderLeathers();}
   goStep(3);const run=++genRun;
   const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
   const st=$('stage');st.classList.remove('two');const a=$('imArt');a.innerHTML='';
@@ -952,35 +1063,36 @@ async function generate(){
   let live=AI.cache[key]||null,why='';
   if(!live&&AI.enabled()&&navigator.onLine&&!(S.upload&&S.upload.type==='pattern')){
     try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),75000);live=await AI.generate(idea,L,cn,hex,ctl.signal);clearTimeout(to);AI.cache[key]=live;}
-    catch(e){why=e.name==='AbortError'?'timed out':e.message;console.warn('Live AI failed, using backup:',why);}
+    catch(e){why=e.name==='AbortError'?'timed out':e.message;console.warn('Live preview failed, using the saved one:',why);}
   }else if(!live){await new Promise(r=>setTimeout(r,1700));}
   if(run!==genRun)return;
-  g.classList.remove('on');S.generated=true;S.liveImg=live;Chat.tease();
+  g.classList.remove('on');S.generated=true;S.liveImg=live;S.tab='garment';st.classList.remove('noscale');$('drapeBox').innerHTML='';Chat.tease();
   if(S.upload&&S.upload.type==='pattern'){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure><div class="ph tall" style="aspect-ratio:6/7">${patternSVG(S.upload.pattern)}</div><figcaption>Your pattern · ${S.upload.pattern.area} sq ft</figcaption></figure><figure id="patRef">${S.patRef?photo(viewImg('pants','front'),hex):`<div class="ph tall askref"><div><b>Add a sketch or a photo to see it</b><span class="muted">We don't draw the garment from the pieces alone. The hides and the cutting map are already exact.</span><button class="chip" onclick="S.patRef=true;generate()">Use the sample sketch</button></div></div>`}<figcaption>${S.patRef?cn+' · '+L.short:'Image'}</figcaption></figure>`;}
   else if(S.upload){st.classList.add('two');a.style.display='contents';a.innerHTML=`<figure>${livePhoto(S.upload.src,'tall')}<figcaption>Your ${S.upload.type}</figcaption></figure><figure>${live?livePhoto(live,'tall'):photo(S.upload.type==='sketch'?'jacket':viewImg(S.kind,S.view),hex)}<figcaption>${cn} · ${L.short}</figcaption></figure>`;}
   else{a.style.display='';a.innerHTML=live?livePhoto(live):photo(viewImg(S.kind,S.view),hex);}
-  $('badge').textContent=live?'AI image · live · for inspiration':'AI image · for inspiration';
-  if(why)toast('Live generation failed ('+why+'). Showing the pregenerated image.');
-  renderStep3();renderNext();
+  $('badge').textContent='Preview · for reference';
+  if(why)toast('Live preview failed ('+why+'). Showing the saved preview.');
+  renderStep3();renderNext();renderTabs();
 }
 function compareTwo(){
   const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const altKey=S.leather==='nappa'?'bambino':'nappa';const alt=LEATHERS[altKey];const ai=S.leather==='nappa'?0:3;const [an,ah]=alt.colors[ai];
   $('stage').classList.add('two');const a=$('imArt');a.style.display='contents';
   a.innerHTML=`<figure>${photo(viewImg(S.kind,S.view),hex)}<figcaption>${cn} · ${L.short}</figcaption></figure><figure>${photo(viewImg(S.kind,S.view),ah)}<figcaption>${an} · ${alt.short}</figcaption></figure>`;
-  $('badge').textContent='AI images · for inspiration';
+  $('badge').textContent='Preview · for reference';
   renderStep3({n:'',c:[[S.leather,S.color],[altKey,ai]]});
 }
-function renderStep3Spec(){const L=LEATHERS[S.leather];const G3=GARMENTS[S.kind],P3=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,lg=P3?P3.longest:G3.longest;const r3=G3.type==='garment'?compute(S.kind,S.leather,S.fit,S.size,S.waste,P3):null;
-   $('spec3').innerHTML=`<div><p class="lbl">Thickness</p><b>${L.thick.split(' · ')[0]}</b><br>${L.thick.split(' · ')[1]||''}</div><div><p class="lbl">Drape</p><b>${L.drape}/5</b> ${drapeWord(L.drape)}</div><div><p class="lbl">Stretch</p><b>${L.stretch}</b></div><div><p class="lbl">Hide size</p><b>${L.low}–${L.high}</b> sq ft</div><div><p class="lbl">Longest piece</p>${lg?`<b class="${L.useful>=lg?'ok':'warn'}">${lg} cm ${L.useful>=lg?'fits':'needs a seam'}</b><br>hide ≈ ${L.useful} cm`:'<b>By table</b>'}</div><div><p class="lbl">Weight</p>${r3?`<b>≈ ${r3.weight.toFixed(1)} kg</b>`:'<b>n/a</b>'}</div>`;}
+function renderStep3Spec(){const L=LEATHERS[S.leather];const G3=GARMENTS[S.kind],P3=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null,lg=P3?P3.longest:G3.longest;const r3=G3.type==='garment'?compute(S.kind,S.leather,S.fit,S.size,S.waste,P3):null;const th=L.thick.split(' · ');
+   $('spec3').innerHTML=`<div><p class="lbl">Thickness</p><b>${L.mm?th[0]:'—'}</b><br>${L.mm?(th[1]||''):'to confirm'}</div><div><p class="lbl">Drape</p><b>${L.drape}/5</b> ${drapeWord(L.drape)}</div><div><p class="lbl">Stretch</p><b>${L.stretch}</b></div><div><p class="lbl">Hide size</p><b>${L.low}–${L.high}</b> sq ft</div><div><p class="lbl">Longest piece</p>${lg?`<b class="${L.useful>=lg?'ok':'warn'}">${lg} cm ${L.useful>=lg?'fits':'needs a seam'}</b><br>hide ≈ ${L.useful} cm`:'<b>By table</b>'}</div><div><p class="lbl">Extra</p>${r3?`<b>≈ ${Math.round(r3.extra*10)/10} sq ft</b><br>over what you need`:'<b>n/a</b>'}</div>`;}
+function renderViewTog(){const vt=$('viewtog');if(!vt)return;vt.innerHTML='';const L=LEATHERS[S.leather];if(S.kind==='pants'&&S.fit!=='men'&&!S.liveImg&&!S.upload&&S.tab==='garment'&&!$('stage').classList.contains('two')){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderViewTog();};vt.appendChild(b);});}}
 function renderStep3(pal){
   const L=LEATHERS[S.leather],[cn]=L.colors[S.color];const up=GARMENTS[S.kind].type==='upholstery';
   $('cap3').innerHTML=pal?pal.c.map(([k,i])=>`<span><b>${LEATHERS[k].colors[i][0]}</b> · ${LEATHERS[k].short}</span>`).join(''):`<span><b>${cn}</b> · ${L.short}</span>`;
   $('btnCompareFull').style.display=S.kind==='pants'?'':'none';
   renderRefine(pal);
   renderStep3Spec();
-  const vt=$('viewtog');vt.innerHTML='';if(!pal&&S.kind==='pants'&&!S.liveImg&&!S.upload){[['front','Front'],['back','Back']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S.view===v?' on':'');b.textContent=l;b.onclick=()=>{S.view=v;$('imArt').innerHTML=photo(viewImg(S.kind,v),L.colors[S.color][1]);renderStep3();};vt.appendChild(b);});}
+  renderViewTog();
   const w=$('sw3');w.innerHTML='';
-  Object.values(LEATHERS).forEach(LL=>{if(up!==!!LL.upholstery)return;if(S.persona==='first'&&!['nappa','bambino','semi'].includes(LL.key))return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
+  Object.values(LEATHERS).forEach(LL=>{if(up?LL.key!==UPH:(LL.key===UPH&&S.persona==='first'))return;const g=document.createElement('div');g.className='swg';g.innerHTML=`<span class="n">${LL.name}</span><div class="swatches"></div>`;const ws=g.querySelector('.swatches');
     LL.colors.forEach(([n,hx],i)=>{const b=document.createElement('button');b.className='sw'+(!pal&&LL.key===S.leather&&i===S.color?' on':'');b.title=LL.name+' · '+n;b.innerHTML=photo('hide',hx);b.onclick=()=>{S.leather=LL.key;S.color=i;S.picked=true;renderLeathers();generate();};ws.appendChild(b);});w.appendChild(g);});
   const ps=$('pals');ps.innerHTML='';
   PALETTES.forEach(p=>{const b=document.createElement('button');b.className='pal'+(pal===p?' on':'');b.innerHTML=`<div class="d">${p.c.map(([k,i])=>`<i style="background:${LEATHERS[k].colors[i][1]}"></i>`).join('')}</div><b>${p.n}</b><span>${p.c.map(([k,i])=>LEATHERS[k].colors[i][0]).join(' + ')}</span>`;b.onclick=()=>showPalette(p);ps.appendChild(b);});
@@ -988,208 +1100,287 @@ function renderStep3(pal){
 function showPalette(p){
   $('stage').classList.add('two');const a=$('imArt');a.style.display='contents';
   a.innerHTML=p.c.map(([k,i])=>{const L=LEATHERS[k];return `<figure>${photo(viewImg(S.kind,S.view),L.colors[i][1])}<figcaption>${L.colors[i][0]} · ${L.short}</figcaption></figure>`;}).join('');
-  $('badge').textContent='AI images · for inspiration';renderStep3(p);
+  $('badge').textContent='Preview · for reference';renderStep3(p);
 }
-function renderNext(changed){updateSum();applySize();if(changed)setTimeout(()=>flash('#nextStep .big,#nextStep .needline,#sumbar,#szBadge,#spec3'),0);if(changed&&S.kind&&GARMENTS[S.kind].type==='garment'&&$('spec3'))renderStep3Spec();
+function otherLeather(){return S.leather==='nappa'?'bambino':'nappa';}
+function switchLeather(k){const cur=LEATHERS[S.leather].colors[S.color][0];const L=LEATHERS[k];const i=L.colors.findIndex(c=>c[0]===cur);S.leather=k;S.color=i<0?0:i;S.picked=true;renderLeathers();generate();}
+function renderNext(changed){updateSum();applySize();if(changed){setTimeout(()=>flash('#nextStep .big,#nextStep .needline,#szBadge'),0);if(S.kind&&GARMENTS[S.kind].type==='garment'){if($('spec3'))renderStep3Spec();if(!S.upload&&!S.liveImg&&S.tab==='garment'){const im=$('imArt');if(im&&!$('stage').classList.contains('two'))im.innerHTML=photo(viewImg(S.kind,S.view),LEATHERS[S.leather].colors[S.color][1]);renderRefine();renderViewTog();}}}
   const n=$('nextStep');const L=LEATHERS[S.leather],G=GARMENTS[S.kind],[cn]=L.colors[S.color];
   if(G.type==='upholstery'){
     const r=compute(S.kind,S.leather,S.fit,S.size,.25);const tbl=G.table==='auto'?"District's auto upholstery table":"District's furniture table (1 yard of fabric ≈ 18 sq ft)";
-    n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How many hides?</div><div class="muted">Closest base: <b>${G.label}</b></div><div class="big">${r.rec}<small>${r.label}</small></div><div class="muted">${G.area} sq ft from ${tbl} + 25% waste = ${Math.round(r.sq)} sq ft. Estimate only.</div>
-      <div class="small ${r.stockOk?'ok':'warn'}" style="margin-top:6px">${r.stockOk?'✓ Same lot '+L.lot+' · '+L.stock+' left':'✗ Only '+L.stock+' left in lot '+L.lot+'. Talk to District first.'}</div>
-      <div class="small ok">✓ ${r.rec} × ${money(r.price)} = ${money(r.total)}</div></div>
+    n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How much leather?</div><div class="muted">Closest base: <b>${G.label}</b></div>
+      <div class="needline" style="margin-top:8px">Needs about <b>${r.need} sq ft</b> <span class="muted">(${G.area} sq ft from ${tbl} + 25% cutting waste)</span></div>
+      <div class="big">${r.rec}<small>${r.label}</small></div><div class="muted">Estimate only. A District specialist confirms the leather and the amount for seats and furniture.</div></div>
       <div class="spacer"></div><button class="btn" onclick="startProject()">Send to a District expert</button>
-      <div class="muted" style="margin-top:8px">The request arrives with the image, car model or piece, use, budget and photos. Your project stays private.</div>`;return;}
+      <div class="spacer"></div><button class="btn ghost" onclick="Chat.open()">Ask District a question</button>
+      <div class="muted" style="margin-top:8px">The request arrives with the preview, car model or piece, use, budget and photos. Your project stays private.</div>`;return;}
   const P=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null;const r=compute(S.kind,S.leather,S.fit,S.size,S.waste,P);
-  n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How many hides?</div><div class="muted">${P?`From your pattern: <b>${P.pieces.reduce((q,p)=>q+p[2],0)} pieces · ${P.area} sq ft net</b> (exact, not an estimate)`:`<span class="pro-only">Closest base pattern: <b>${G.label}</b></span><span class="first-only">For your ${G.label.split(',')[0]}, in your size</span>`}</div>
+  const ok=otherLeather(),O=LEATHERS[ok],ro=compute(S.kind,ok,S.fit,S.size,S.waste,P);const what=G.label.split(',')[0];
+  n.innerHTML=`<p class="lbl">Next step</p><div class="card"><div style="font-weight:600;font-size:13px">How many hides?</div><div class="muted">${P?`From your pattern: <b>${P.pieces.reduce((q,p)=>q+p[2],0)} pieces · ${P.area} sq ft</b>`:`<span class="pro-only">Base pattern: <b>${G.label}</b></span><span class="first-only">For your ${what}, in your size</span>`}</div>
     ${P?`<table class="t" style="margin:8px 0;font-size:11px">${P.pieces.map(p=>`<tr><td><b>${p[0]}</b> ${p[1]}</td><td>×${p[2]}</td><td>${p[3]} sq ft</td><td>${p[4]} cm</td></tr>`).join('')}</table>`:`<div class="chips" style="margin:8px 0" id="nFit"></div><div class="chips" style="margin:0 0 8px" id="nSize"></div>`}
-    <div class="big"><span class="pro-only">${r.min===r.rec?r.rec:r.min+'–'+r.rec}</span><span class="first-only">${r.rec}</span><small>${r.label}</small>${r.min!==r.rec?`<span class="rec pro-only">Recommended: ${r.rec}</span>`:''}</div>
-    <div class="muted pro-only needline">${P?r.area:Math.round(r.area)} sq ft + ${Math.round(S.waste*100)}% waste = ${Math.round(r.sq)} sq ft. ${r.note}</div>
-    <div class="muted first-only needline">Size ${S.size} needs about <b>${Math.round(r.sq)} sq ft</b> of leather, with room for mistakes.</div>
-    <div class="small ${r.stockOk?'ok':'warn'}" style="margin-top:6px">${r.stockOk?'✓ Same lot '+L.lot+' · '+L.stock+' left':'✗ Only '+L.stock+' left in lot '+L.lot+'. Talk to District before buying.'}</div>
-    <div class="small ok">✓ ${r.rec} × ${money(r.price)}${r.disc?' · '+Math.round(r.disc*100)+'% off':''} = ${money(r.total)}${r.total>=250?' · free shipping':''}</div>
-    ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <span class="pro-only"><a href="#" onclick="go('cutmap');return false">See cutting map</a> or pick a bigger hide.</span></div>`}
-    ${r.nudge?`<div class="nudge pro-only" style="margin-top:10px"><b>Add ${r.nudge.q-r.rec} spare → ${r.nudge.q} for ${money(r.nudge.total)} (${Math.round(r.nudge.d*100)}% off).</b><br>Same lot, in case a piece needs recutting.</div>`:''}</div>
-    <div class="spacer pro-only"></div><button class="btn pro-only" onclick="openHides()">Pick my exact hides · lot ${L.lot}</button>
-    <div class="spacer"></div><button class="btn${S.persona==='first'?'':' ghost'}" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>
-    <div class="spacer"></div><button class="btn ghost first-only" onclick="openHides()">See the hides and what I can save</button>
-    <div class="spacer first-only"></div><button class="btn ghost first-only" onclick="Chat.open()">Ask District a question</button>
-    <div class="spacer pro-only"></div><button class="btn ghost pro-only" onclick="${S.kind==='pants'?"go('cutmap')":"toast('Cutting map for the jacket: Phase 1 (drawn by the pattern maker)')"}">See cutting map</button>
-    <div class="row pro-only" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button><button class="btn link" onclick="Chat.open();Chat.handoff('asked')">Chat with an expert</button></div>`;
+    <div class="needline">Needs <b>${r.need} sq ft</b> <span class="muted">(${r.formula})</span></div>
+    <div class="big">${r.rec}<small>${r.label}${r.label==='pieces'?' · '+mixText(r.mix):''}${r.spare?` (${r.spare} spare)`:''}</small></div>
+    <div class="muted">${r.note}</div>
+    <div class="small ${r.stockOk?'ok':'warn'}" style="margin-top:6px">${r.stockOk?'✓ Same lot '+L.lot+' · '+L.stock+' left':'✗ Lot '+L.lot+' has '+L.stock+' left. The rest comes from a newer lot: ask for a swatch.'}</div>
+    <div class="small ok">✓ ${r.line} = ${money(r.total)}${r.total>=250?' · free shipping':''}</div>
+    ${r.longOk?'':`<div class="warnbox" style="margin-top:8px">Legs will need a seam at the knee with this leather (longest piece ${P?P.longest:G.longest} cm, hide ≈ ${L.useful} cm). <span class="pro-only"><a href="#" onclick="go('cutmap');return false">See cutting map</a>.</span></div>`}
+    <details class="how first-only"><summary>How we calculated this</summary><div>Your ${what} uses about <b>${r.area} sq ft</b> of leather. We add <b>${Math.round(r.waste*100)}%</b> for cutting and <b>${Math.round(r.shape*100)}%</b> for the hide's shape = <b>${r.need} sq ft</b>. One ${L.short} ${L.kind==='cow'?'full hide':'hide'} is at least <b>${L.low} sq ft</b>.</div></details></div>
+    <div class="spacer"></div><button class="btn" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}',${r.total.toFixed(2)})">Add ${r.rec} ${r.label} to cart</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="Chat.open()">Ask District a question</button>
+    ${L.kind==='cow'&&S.kind==='jacket'?`<div class="spacer pro-only"></div><button class="btn ghost pro-only" onclick="openPlace()">Place my patterns on the hide</button>`:''}
+    ${S.kind==='pants'?`<div class="spacer pro-only"></div><button class="btn ghost pro-only" onclick="go('cutmap')">See cutting map</button>`:''}
+    <div class="same"><span>Same ${what} in <b>${O.name}</b>: ${ro.rec} ${ro.label} · ${money(ro.total)}</span><a href="#" onclick="switchLeather('${ok}');return false">Compare</a></div>
+    <div class="row pro-only" style="margin-top:10px"><button class="btn link" onclick="openCalc()">Full calculator</button><button class="btn link" onclick="toast('Saved to My District account (uses your Shopify login)')">Save project</button></div>`;
   if(!P){chips('nFit',[['women','Women'],['men','Men']],S.fit,v=>{S.fit=v;renderFit();renderLive();renderNext(true);});chips('nSize',Object.keys(SIZES).map(s=>[s,s]),S.size,v=>{S.size=v;renderFit();renderLive();renderNext(true);});}
 }
-function startProject(){const G=GARMENTS[S.kind];const r=compute(S.kind,S.leather,S.fit,S.size,.25);Object.assign(PRJ,{what:G.what,kind:S.kind,leather:S.leather,color:S.color,hides:r.rec,live:S.liveImg,model:S.kind==='seats'?'1967 Corvette, 2 front seats':''});go('project');}
+function startProject(){const G=GARMENTS[S.kind];const r=compute(S.kind,S.leather,S.fit,S.size,.25);Object.assign(PRJ,{what:G.what,kind:S.kind,leather:S.leather,color:S.color,hides:r.rec,need:r.need,live:S.liveImg,model:S.kind==='seats'?'1967 Corvette, 2 front seats':''});go('project');}
 
 
 /* ======================= WHO ARE YOU (segmentation) ======================= */
 const WHO={
-  first:{t:'First time with leather',d:'I have an idea and I want to see it. Keep it simple.',pts:['Three leathers explained in plain words','See your idea, get the number of hides and the price','Ask anything, a person is one tap away'],sub:'Pick a leather, tell us what you want to make and see it. We tell you how many hides to buy.',ic:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'},
-  pro:{t:'I work with leather',d:'Designer, brand, workshop or upholsterer. Show me the technical side.',pts:['Thickness, drape, longest piece, cutting map','Upload a sketch or your own pattern (DXF / PDF)','Pick the exact hides from the lot'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/>'},
-  back:{t:"I've bought from District",d:'Reorder from the same lot or pick up a saved project.',pts:['Your last orders and saved projects','Reorder with the same dye lot','Start something new with your settings'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/><path d="M12 8v4l3 2"/>'}};
+  first:{t:'First time with leather',d:'I have an idea and I want to see it. Keep it simple.',pts:['Our most popular leathers, in plain words','See your idea, get the number of hides and the price','Quick answers, or talk to our team'],sub:'Pick a leather, tell us what you want to make and see it. We tell you how many hides to buy.',ic:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'},
+  pro:{t:'I work with leather',d:'Designer, brand, workshop or upholsterer. Show me the technical side.',pts:['Thickness, drape, hide sizes, every line of the math','Upload a sketch or your own pattern (DXF / PDF)','Place your patterns on the hide'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/>'},
+  back:{t:"I've bought from District",d:'Repeat a past order in one tap, from the same dye lot.',pts:['Your past orders','Reorder with the same dye lot','Start something new with your settings'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/><path d="M12 8v4l3 2"/>'}};
+/* test customer for the returning-customer path */
+const ORDERS=[{when:'Oct 2026',leather:'bambino',color:0,what:'10 bomber jackets · M',lot:188,kind:'jacket',fit:'men',size:'M',units:10,same:true},
+  {when:'Aug 2026',leather:'nappa',color:0,what:'4 jackets · Women S–M',lot:214,kind:'jacket',fit:'women',size:'M',units:4,same:false}];
+function makeAgain(i){const o=ORDERS[i],L=LEATHERS[o.leather];const r=compute(o.kind,o.leather,o.fit,o.size,.25,null,{units:o.units});
+  addCart(r.rec,`${L.short} · ${L.colors[o.color][0]} · Lot ${o.lot} · ${hidesText(r)} (reorder)`,r.total);
+  const b=document.getElementById('again'+i);if(b){b.textContent='Added · same lot '+o.lot;b.disabled=true;}}
 function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)return;
   document.body.classList.remove('p-first','p-pro','p-back');if(S.persona)document.body.classList.add('p-'+S.persona);
-  const N=LEATHERS.nappa;
   w.style.display=S.persona?'none':'';bh.style.display=S.persona==='back'&&!S.backStarted?'':'none';fl.style.display=S.persona&&!(S.persona==='back'&&!S.backStarted)?'':'none';
   if(!S.persona)w.innerHTML=`<div class="welcome"><h1 class="h1">Imagine it in our leather</h1><div class="muted" style="font-size:14px">Welcome to District. Tell us what brings you in and we show you only what you need.</div><div class="wcards">${Object.entries(WHO).map(([k,v])=>`<button class="wc" onclick="setWho('${k}')"><svg viewBox="0 0 24 24">${v.ic}</svg><b>${v.t}</b><span>${v.d}</span><ul>${v.pts.map(x=>`<li>${x}</li>`).join('')}</ul><i>Start ›</i></button>`).join('')}</div></div>`;
-  if(S.persona==='back'&&!S.backStarted)bh.innerHTML=`<div class="backhome"><div class="hero"><div><h1 class="h1" style="font-size:28px">Welcome back, Sofía</h1><div class="muted">Your orders and saved projects. Reorders stay in the same dye lot while it has stock.</div></div><span class="pill">${WHO.back.t}<button onclick="setWho(null)">Change</button></span></div>
-    <p class="lbl">Last order</p>
-    <div class="proj"><div class="th">${photo('mjacket',N.colors[0][1])}</div><div style="flex:1"><b>Bomber jacket · M</b><div class="muted">Italian Nappa Lamb · Black · 5 hides · Lot 214</div><div class="small ok">✓ Lot 214 still has 14 hides. The color will match.</div></div><span class="chips"><button class="chip on" onclick="addCart(5,'Nappa Lamb · Black · Lot 214 (reorder)')">Reorder same lot</button><button class="chip" onclick="openHides('jacket','nappa',0)">Pick the hides</button></span></div>
-    <p class="lbl" style="margin-top:18px">Saved project</p>
-    <div class="proj"><div class="th">${photo('mpantsf',N.colors[3][1])}</div><div style="flex:1"><b>Wide-leg pants · M</b><div class="muted">Italian Nappa Lamb · Cognac · 4 to 5 hides · not ordered yet</div></div><span class="chips"><button class="chip" onclick="resumeSaved()">Open project</button></span></div>
-    <div class="stepnav"><div class="muted">Need something else? A person at District is one tap away.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
+  if(S.persona==='back'&&!S.backStarted)bh.innerHTML=`<div class="backhome"><div class="hero"><div><h1 class="h1" style="font-size:28px">Welcome back, Sofía</h1><div class="muted">Repeat a past order in one tap. We use the waste % and sizes you saved last time.</div></div><span class="pill">${WHO.back.t}<button onclick="setWho(null)">Change</button></span></div>
+    <p class="lbl">Your orders</p>
+    ${ORDERS.map((o,i)=>{const L=LEATHERS[o.leather],[cn,hex]=L.colors[o.color];const r=compute(o.kind,o.leather,o.fit,o.size,.25,null,{units:o.units});
+      return `<div class="proj"><div class="th">${photo(o.fit==='men'?'mmjacket':'mjacket',hex)}</div><div style="flex:1"><b>${o.when} · ${L.name} · ${cn}</b><div class="muted">${o.what} · Lot ${o.lot} · ${hidesText(r)} · ${money(r.total)}</div>${o.same?`<div class="small ok">✓ Same lot available: ${L.stock} hides</div>`:`<div class="small warn" style="color:#8a5a00">Lot sold out · new lot in stock</div>`}</div><span class="chips">${o.same?`<button class="chip on" id="again${i}" onclick="makeAgain(${i})">Make it again</button>`:`<button class="chip" onclick="this.textContent='Swatch requested';this.disabled=true;toast('We send a swatch of the new lot so you can compare the color')">Request a swatch to compare</button>`}</span></div>`;}).join('')}
+    <div class="stepnav"><div class="muted">Need something else? <a href="#" onclick="Chat.open();return false">Quick answers</a>, or talk to our team.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
   if(S.persona){$('heroSub').textContent=WHO[S.persona].sub;$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
-function setWho(k){S.persona=k;S.backStarted=false;H.view=k==='pro'?'pattern':'simple';if(k==='first'&&!['nappa','bambino','semi'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);setStart('file',true);$('idea').value='';S.pattern=null;window.scrollTo({top:0});}
-function resumeSaved(){S.backStarted=true;S.leather='nappa';S.color=3;S.picked=true;renderLeathers();goStep(2);setIdeaText('pants');generate();}
+function setWho(k){S.persona=k;S.backStarted=false;if(k==='first'&&!['nappa','amour','bambino'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';S.tab='garment';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);setStart('file',true);$('idea').value='';S.pattern=null;window.scrollTo({top:0});}
 
 /* ======================= CHANGE A DETAIL ======================= */
 const VARIANTS=[['','Shirt collar'],['hood','Hood'],['puffy','Puffy collar']];
 function renderRefine(pal){const el=$('refine');if(!el)return;
-  if(pal||S.kind!=='jacket'||S.upload){el.innerHTML='';return;}
+  if(pal||S.kind!=='jacket'||S.upload||S.fit==='men'||S.tab!=='garment'){el.innerHTML='';return;}
   el.innerHTML=`<p class="lbl">Change a detail</p><div class="row"><span class="chips">${VARIANTS.map(([v,l])=>`<button class="chip${S.variant===v&&!S.liveImg?' on':''}" onclick="setVariant('${v}')">${l}</button>`).join('')}</span><input type="text" id="refineIn" placeholder="or describe it: hood instead of the collar" onkeydown="if(event.key==='Enter')applyRefine()"><button class="btn sm ghost" onclick="applyRefine()">Apply</button></div>`;}
 function setVariant(v){S.variant=v;S.liveImg=null;const base=IDEAS.jacket;$('idea').value=v==='hood'?base.replace('oversized collar','hood instead of the collar'):v==='puffy'?base.replace('oversized collar','large puffy padded collar'):base;S.pattern='jacket';S.patternFilled=true;generate();}
 function applyRefine(){const t=($('refineIn').value||'').trim();if(!t)return;const low=t.toLowerCase();
   if(AI.enabled()&&navigator.onLine){$('idea').value=$('idea').value.replace(/\.?\s*$/,'')+'. Change: '+t;S.pattern='jacket';S.patternFilled=true;generate();return;}
   if(/hood/.test(low))return setVariant('hood');if(/puff|padded|quilt|shearling|big collar/.test(low))return setVariant('puffy');if(/shirt|classic|regular|normal/.test(low))return setVariant('');
-  toast('Try: hood, puffy collar or shirt collar. Any other change is generated when the AI service is connected.');}
+  toast('Try: hood, puffy collar or shirt collar.');}
 
-/* ======================= PICK YOUR HIDES ======================= */
-const HMARGIN=1.08; /* extra for hide shape: pieces never tile a hide perfectly */
-const H={ctx:null,sel:new Set(),view:'simple',cache:{}};
-function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-const MARKS=['Small scar near the edge','Healed scratch on the belly side','Slight shade variation at the neck'];
-function hidesFor(key){if(H.cache[key])return H.cache[key];const L=LEATHERS[key];const out=[];
-  for(let i=1;i<=L.stock;i++){const r=rng(L.lot*131+i*977);const area=Math.round((L.low+r()*(L.high-L.low))*10)/10;const len=Math.round(L.useful*(.93+r()*.14));const wid=Math.round(area*929/len/.78);
-    const marked=r()<.28;const mark=marked?MARKS[Math.floor(r()*MARKS.length)]:'';out.push({id:`${L.lot}-${String(i).padStart(2,'0')}`,seed:L.lot*31+i*7,area,usable:Math.round((area-(marked?.4:0))*10)/10,len,wid,mark,mx:.25+r()*.5,my:.25+r()*.5});}
-  return H.cache[key]=out;}
-function hidePath(seed,w,h,pad){const r=rng(seed),n=16,pts=[];const cx=w/2,cy=h/2,rx=w/2-pad,ry=h/2-pad;
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let k=.8+r()*.1;[.9,2.25,4.03,5.38].forEach(b=>{const d=Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));if(d<.42)k+=.2*(1-d/.42);});const d0=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));if(d0<.3)k+=.08;pts.push([cx+Math.cos(a)*rx*Math.min(k,1.02),cy+Math.sin(a)*ry*Math.min(k,1.02)]);}
-  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];let d='';for(let i=0;i<n;i++){const p1=pts[(i+1)%n],m=mid(p1,pts[(i+2)%n]);if(i===0){const m0=mid(pts[0],pts[1]);d+=`M${m0[0].toFixed(1)} ${m0[1].toFixed(1)}`;}d+=` Q${p1[0].toFixed(1)} ${p1[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`;}return d+'Z';}
-const PIECES={jacket:{lamb:['F','F','B','B','S','S','S','S','C','P'],cow:['F','F','B','S','S','C','P']},pants:{lamb:['A1','A1','A2','A2','B1','B1','B2','B2','C','D'],cow:['A','A','B','B','C','D']}};
-const PIECE_LEGEND={jacket:'F front · B back · S sleeve · C collar · P pocket',pants:'A front leg · B back leg · C waistband · D pocket · 1 / 2 = top / bottom half'};
-function hideSVG(h,hex,pieces){const w=200,ht=150;const dark=tintHex(hex);
-  let inner='';if(pieces&&pieces.length){const n=pieces.length,gw=Math.min(30,104/n-4),tot=n*(gw+4)-4,x0=(w-tot)/2;pieces.forEach((l,i)=>{const small=/^[CDP]/.test(l),ph=small?30:74,x=x0+i*(gw+4),y=(ht-ph)/2+(small?(i%2?14:-14):0);inner+=`<path d="M${x} ${y} L${x+gw} ${y} L${x+gw-2} ${y+ph} L${x+2} ${y+ph}Z" fill="#efe5d3" stroke="#9c8c70" stroke-width=".8"/><text x="${x+gw/2}" y="${y+ph/2+3}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3b2416">${l}</text>`;});}
-  const mark=h.mark?`<circle cx="${(w*h.mx).toFixed(0)}" cy="${(ht*h.my).toFixed(0)}" r="5" fill="none" stroke="#e9f33b" stroke-width="2"/><circle cx="${(w*h.mx).toFixed(0)}" cy="${(ht*h.my).toFixed(0)}" r="1.6" fill="#e9f33b"/>`:'';
-  return `<svg viewBox="0 0 ${w} ${ht}" aria-label="Hide ${h.id}"><path d="${hidePath(h.seed,w,ht,8)}" fill="${dark}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/><path d="${hidePath(h.seed,w,ht,8)}" fill="url(#hsheen)"/>${inner}${mark}<line x1="14" y1="${ht-7}" x2="${w-14}" y2="${ht-7}" stroke="#999" stroke-width=".8"/><text x="${w/2}" y="${ht-9.5}" font-size="7.5" text-anchor="middle" fill="#666">${h.len} cm</text></svg>`;}
-function priceFor(n,L){const d=(TIERS.find(t=>n>=t[0])||[0,0])[1];return n*L.price*(1-d);}
-function bestHides(hs,need){const clean=hs.slice().sort((a,b)=>(a.mark?1:0)-(b.mark?1:0)||b.usable-a.usable);let pick=[],sum=0;
-  for(const h of hs.slice().sort((a,b)=>b.usable-a.usable)){if(sum>=need)break;pick.push(h);sum+=h.usable;}
-  const k=pick.length;let cand=clean.filter(h=>!h.mark).sort((a,b)=>b.usable-a.usable).slice(0,k);if(cand.length===k&&cand.reduce((q,h)=>q+h.usable,0)>=need)pick=cand;
-  let improved=true;while(improved){improved=false;const rest=hs.filter(h=>!pick.includes(h)&&!h.mark).sort((a,b)=>a.usable-b.usable);for(const p of pick.slice().sort((a,b)=>b.usable-a.usable)){const tot=pick.reduce((q,h)=>q+h.usable,0);const sw=rest.find(h=>h.usable<p.usable&&tot-p.usable+h.usable>=need);if(sw){pick[pick.indexOf(p)]=sw;improved=true;break;}}}
-  return pick;}
-function openHides(kind,leather,color){const c={kind:kind||S.kind||'jacket',leather:leather||S.leather,color:color!=null?color:S.color,fit:S.fit,size:S.size,waste:S.waste,P:(!kind&&S.upload&&S.upload.type==='pattern')?S.upload.pattern:null};
-  if(GARMENTS[c.kind].type!=='garment'){c.kind='jacket';}if(LEATHERS[c.leather].upholstery){c.leather='nappa';c.color=3;}
-  H.ctx=c;const r=compute(c.kind,c.leather,c.fit,c.size,c.waste,c.P);H.sel=new Set(bestHides(hidesFor(c.leather),r.sq*HMARGIN).map(h=>h.id));H.best=new Set(H.sel);go('hides');}
-function renderHides(){if(!H.ctx)return openHides();const c=H.ctx,L=LEATHERS[c.leather],[cn,hex]=L.colors[c.color],G=GARMENTS[c.kind];const hs=hidesFor(c.leather);const r=compute(c.kind,c.leather,c.fit,c.size,c.waste,c.P);
-  $('hTitle').textContent=`Pick your hides · ${L.short} · ${cn} · Lot ${L.lot}`;
-  if(S.persona==='first')H.view='simple';chips('hView',[['simple','What I save'],['pattern','My pattern on each hide']],H.view,v=>{H.view=v;renderHides();});
-  const sel=hs.filter(h=>H.sel.has(h.id));const pcs=PIECES[c.kind][L.kind==='cow'?'cow':'lamb'];const kk=Math.max(1,sel.length);const assign={};sel.forEach((h,i)=>assign[h.id]=pcs.slice(Math.round(i*pcs.length/kk),Math.round((i+1)*pcs.length/kk)));
-  const list=$('hList');list.className='hlist'+(H.view==='pattern'?' big':'');
-  const show=H.view==='pattern'?sel.concat(hs.filter(h=>!H.sel.has(h.id))):hs;
-  list.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="hsheen" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>`+show.map(h=>{const on=H.sel.has(h.id);return `<button class="hd${on?' on':''}" onclick="toggleHide('${h.id}')">${H.best.has(h.id)?'<span class="best">Best fit</span>':''}<span class="ck">${on?'✓':''}</span>${hideSVG(h,hex,H.view==='pattern'&&on?assign[h.id]:null)}<span class="id">Hide ${h.id}</span><div class="sz">${h.area} sq ft <span class="muted">· ${h.len} × ${h.wid} cm</span></div>${h.mark?`<div class="mk">● ${h.mark}</div>`:'<div class="muted">Clean, grade A</div>'}</button>`;}).join('');
-  $('hFoot').innerHTML=H.view==='pattern'?`${PIECE_LEGEND[c.kind]}. Layout preview drawn from District's cutting maps; the workshop does the final cut. Yellow ring = a natural mark, pieces are placed away from it.`:`${hs.length} hides in lot ${L.lot}, each one measured when it arrives at the showroom. Yellow ring = a natural mark, shown before you buy.`;
-  const need=r.sq*HMARGIN;const tot=sel.reduce((q,h)=>q+h.usable,0),ok=tot>=need,n=sel.length;const blind=priceFor(r.rec,L),mine=priceFor(n,L);const waste=tot?Math.max(0,(tot-r.area)/tot):0,blindWaste=Math.max(0,(r.rec*L.avg-r.area)/(r.rec*L.avg));
-  const unit=L.kind==='cow'?'full hide':'hide';const u=k=>k===1?unit:unit+'s';const ids=sel.map(h=>h.id.split('-')[1]).join(', ');
-  $('hSum').innerHTML=`<p class="lbl">Your selection</p><div class="card"><div class="muted">${c.P?'Your pattern':G.label}${c.P?'':` · ${c.fit==='women'?'Women':'Men'} ${c.size}`} · needs <b>${Math.round(need)} sq ft</b> (${c.P?c.P.area:Math.round(r.area)} + ${Math.round(c.waste*100)}% waste + 8% for hide shape)</div>
-    <div class="big">${n}<small>${u(n)}</small></div>
-    <div class="savebar"><i style="width:${Math.min(100,tot/need*100).toFixed(0)}%"></i></div>
-    <div class="small ${ok?'ok':'warn'}">${ok?`✓ ${tot.toFixed(1)} sq ft selected. Covers your ${G.label.split(',')[0]}.`:`✗ ${tot.toFixed(1)} of ${Math.round(need)} sq ft. Add ${Math.max(1,Math.ceil((need-tot)/L.avg))} more.`}</div>
-    <div class="cmp2"><div><div class="lbl">Ordering blind</div><div class="n">${r.rec}</div><div class="muted">${u(r.rec)} · ${money(blind)}<br>we must assume small hides</div></div><div class="win"><div class="lbl">Picking yours</div><div class="n">${n}</div><div class="muted">${u(n)} · ${money(mine)}<br>${Math.round(waste*100)}% left over${blindWaste>waste?`, not ${Math.round(blindWaste*100)}%`:''}</div></div></div>
-    ${ok&&blind-mine>0.5?`<div class="nudge"><b>You save ${money(blind-mine)}</b> and ${r.rec-n} ${u(r.rec-n)} by choosing the exact hides.</div>`:ok&&n===r.rec?`<div class="note">Same number of hides, but you know exactly which ones arrive${sel.some(h=>h.mark)?'':' and none has a mark'}.</div>`:''}
-    <div class="small ok" style="margin-top:8px">✓ All from lot ${L.lot}: the color matches.</div></div>
-    <div class="spacer"></div><button class="btn" ${ok?'':'disabled style="opacity:.45"'} onclick="addCart(${n},'${L.short} · ${cn} · Lot ${L.lot} · hides ${ids}')">Add these ${n} ${u(n)} · ${money(mine)}</button>
-    <div class="spacer"></div><button class="btn ghost" onclick="H.sel=new Set(H.best);renderHides()">Reset to best fit</button>
-    <div class="muted" style="margin-top:10px">The hide numbers go on the order, so the showroom pulls exactly these. Not sure? <a href="#" onclick="Chat.open();Chat.ask('Help me choose my hides');return false">Ask the assistant</a>.</div>`;}
-function toggleHide(id){H.sel.has(id)?H.sel.delete(id):H.sel.add(id);renderHides();}
-
-/* ======================= CHAT: AI first, a person one tap away ======================= */
-const Chat={human:false,started:false,teased:false,
+/* ======================= CHAT: quick answers (buttons only) → talk to a person ======================= */
+const DISTRICT={hours:'Mon–Fri, 9 AM–5 PM',phone:'(212) 228-9589',addr:'263 W 38th St, New York'};
+const Chat={mode:'topics',started:false,teased:false,tapped:[],
   el:id=>document.getElementById(id),
-  open(){this.el('chat').classList.add('on');this.el('chatFab').style.display='none';this.el('chatTease').classList.remove('on');if(!this.started){this.started=true;this.bot(`Hi, I'm District's assistant. I know every leather in stock and I can see the project you are working on. What do you need?`);}this.quick();},
+  proj(){const L=LEATHERS[S.leather],[cn]=L.colors[S.color];const kind=S.generated&&S.kind&&GARMENTS[S.kind].type==='garment'?S.kind:null;const r=kind?compute(kind,S.leather,S.fit,S.size,S.waste,S.upload&&S.upload.type==='pattern'?S.upload.pattern:null):null;return{L,cn,kind,r,picked:S.picked};},
+  projLines(){const c=this.proj();const a=[];if(c.kind)a.push(`${GARMENTS[c.kind].label} · ${S.fit==='women'?'Women':'Men'} ${S.size}`);if(c.picked||c.kind)a.push(`${c.L.name} · ${c.cn} · Lot ${c.L.lot}`);if(c.r)a.push(`${hidesText(c.r)} · needs ${c.r.need} sq ft · ${money(c.r.total)}`);if(S.cart)a.push(`Cart: ${S.cart} item${S.cart>1?'s':''} · ${money(S.cartTotal)}`);return a;},
+  open(){this.el('chat').classList.add('on');this.el('chatFab').style.display='none';this.el('chatTease').classList.remove('on');this.topics(!this.started);this.started=true;},
   close(){this.el('chat').classList.remove('on');this.el('chatFab').style.display='';},
-  tease(){if(this.teased||this.started)return;this.teased=true;const t=this.el('chatTease');t.textContent='Questions about this leather or how many hides? Ask me.';t.classList.add('on');t.onclick=()=>this.open();setTimeout(()=>t.classList.remove('on'),4500);},
-  add(cls,who,html){const b=this.el('chatBody');const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=(who?`<span class="who2">${who}</span>`:'')+html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;},
-  bot(html){return this.add('bot','District assistant · AI',html);},
-  ctx(){const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const kind=S.kind&&GARMENTS[S.kind].type==='garment'?S.kind:null;const r=kind?compute(kind,S.leather,S.fit,S.size,S.waste):null;return{L,cn,hex,kind,r};},
-  cards(keys){return `<div class="cards2">${keys.map(k=>{const L=LEATHERS[k];return `<button class="lcard" onclick="Chat.use('${k}')">${photo('hide',L.colors[k===S.leather?S.color:0][1])}<b>${L.short}</b>${L.thick.split(' · ')[0]} · drape ${L.drape}/5<br>${money(L.price)} ${L.unit}</button>`;}).join('')}</div>`;},
-  use(k){S.leather=k;S.color=0;S.picked=true;renderLeathers();go('fitting');goStep(2);this.bot(`Done. ${LEATHERS[k].name} is selected. Describe what you want to make and I'll show it in that leather.`);},
-  quick(){const q=this.human?['Can you hold the lot for me?','Send me photos of the hides','I will come to the showroom']:['Which leather for a jacket?','How many hides do I need?','What does drape mean?','Lamb or cow for pants?','Will a new lot match?','Leather for car seats','Shipping'];this.el('chatQuick').innerHTML=q.map(t=>`<button onclick="Chat.ask(this.textContent)">${t}</button>`).join('');},
-  send(){const i=this.el('chatIn');const t=i.value.trim();if(!t)return;i.value='';this.ask(t);},
-  ask(t){if(!this.el('chat').classList.contains('on'))this.open();this.add('me','',t.replace(/</g,'&lt;'));setTimeout(()=>this.human?this.humanReply(t):this.answer(t),550);},
-  answer(t){const q=t.toLowerCase(),c=this.ctx();
-    if(/person|human|someone|agent|call|speak|talk to|representative|expert/.test(q))return this.handoff('asked');
-    if(/choose my hides|pick.*hide|which hides/.test(q))return this.bot(`I preselect the hides that cover your piece with the least left over, and I skip the ones with marks. In lot ${c.L.lot} the big clean hides are the ones tagged "Best fit". You can swap any of them and I recount.<div class="act"><button class="chip" onclick="openHides();Chat.close()">Open the hides</button></div>`);
-    if(/\bcars?\b|seat|corvette|upholster|sofa|couch|chair|furniture/.test(q))return this.bot(`For seats and sofas you want a leather that takes sun and wear: Bambino Semi-Aniline Cow, in full hides of 45 to 55 sq ft. Two front bucket seats take about 2 full hides. These projects end with a District specialist who confirms the number.${this.cards(['semi'])}<div class="act"><button class="chip" onclick="go('fitting');goStep(2);setIdeaText('corvette');Chat.close()">Try the 1967 Corvette example</button></div>`);
-    if(/how many|hides do i|how much leather|quantity|sq ?ft|square/.test(q)){if(c.kind)return this.bot(`For your ${GARMENTS[c.kind].label}, ${S.fit==='women'?'women':'men'} ${S.size}, in ${c.L.name}: <b>${c.r.min===c.r.rec?c.r.rec:c.r.min+' to '+c.r.rec} ${c.r.label}</b>. That is ${Math.round(c.r.area)} sq ft plus ${Math.round(S.waste*100)}% waste. Lot ${c.L.lot} has ${c.L.stock} left, so all of them match.${c.r.longOk?'':' One thing: the legs are longer than this hide, so they get a seam at the knee.'}<div class="act"><button class="chip" onclick="openHides();Chat.close()">Pick my exact hides</button></div>`);
-      const a=compute('jacket',S.leather==='semi'?'nappa':S.leather,'women','M',.25),b=compute('pants',S.leather==='semi'?'nappa':S.leather,'women','M',.25),LL=LEATHERS[S.leather==='semi'?'nappa':S.leather];return this.bot(`It depends on the piece and the size. In ${LL.name}, size M: a cropped jacket takes <b>${a.min===a.rec?a.rec:a.min+' to '+a.rec} ${a.label}</b> and wide-leg pants <b>${b.min===b.rec?b.rec:b.min+' to '+b.rec} ${b.label}</b>. Tell me what you are making and I'll count it for your size.<div class="act"><button class="chip" onclick="go('fitting');goStep(2);Chat.close()">Describe my piece</button></div>`);}
-    if(/jacket|coat|bomber|biker|blazer/.test(q))return this.bot(`For a jacket most designers here choose Italian Nappa Lamb: 0.8 mm, soft, drape 5 of 5. If you want it to hold its shape, Bambino Cow Lightweight is 1.2 mm and structured. Tap one to use it.${this.cards(['nappa','bambino'])}`);
-    if(/\bpants?\b|trouser|\blegs?\b/.test(q))return this.bot(`Both work, and they cut very differently. A lamb hide is 6 to 9 sq ft and shorter than a leg, so each leg gets a seam at the knee: 5 hides. A full cow hide fits every leg in one piece: 1 hide. If you want lamb-like drape without the seam, New England Thin Cow is 0.5 mm.${this.cards(['nappa','newengland'])}<div class="act"><button class="chip" onclick="go('cutmap');Chat.close()">See the cutting map</button><button class="chip" onclick="go('compare');Chat.close()">Compare drape</button></div>`);
-    if(/drape|stiff|soft|fluid|structur|\bhand\b/.test(q))return this.bot(`Drape is how the leather falls. We rate it 1 to 5 by hand in the showroom: 1 stands on its own (belts, seats), 5 falls like fabric (dresses, soft pants). Nappa Lamb is a 5. Bambino Cow Lightweight is a 2.<div class="act"><button class="chip" onclick="go('compare');Chat.close()">See both on the same pants</button></div>`);
-    if(/\blots?\b|same color|shade|reorder|will.*match/.test(q))return this.bot(`Leather is dyed in lots and two lots are never identical. That is why I keep your whole order in one lot: ${c.L.name} ${c.cn} is lot ${c.L.lot}, with ${c.L.stock} hides left. If you reorder later I tell you whether that lot still has stock before you pay.`);
-    if(/thick|oz|ounce|mm|weight/.test(q))return this.bot(`Leather thickness is given in ounces: 1 oz is about 0.4 mm. ${c.L.name} is ${c.L.thick}. Under 1 mm sews on a home machine with a leather needle; over 1.2 mm you want a walking foot.`);
-    if(/ship|deliver|arrive|processing/.test(q))return this.bot(`Domestic shipping is free on orders of $250 or more. Orders are processed in 1 to 5 days. When you pick your exact hides, those hide numbers go on the order, so what you chose is what arrives.`);
-    if(/discount|price|cheaper|save|cost/.test(q))return this.bot(`${c.L.name} is ${money(c.L.price)} ${c.L.unit}. Buy more, save more: 4 to 5 hides get 5% off and 6 or more get 10% off. Picking your exact hides often saves one more, because we do not have to assume small ones.`);
-    if(/sample|swatch/.test(q))return this.bot(`Yes. Every leather has a "Sample" size on its product page, so you can feel it before you commit to hides.`);
-    if(/^(hi|hello|hey|hola)\b/.test(q))return this.bot(`Hello. Ask me which leather fits your piece, how many hides you need, or anything about thickness, drape and lots.`);
-    this.bot(`That is one for a District specialist. I'm passing you over with your project attached so you do not repeat anything.`);setTimeout(()=>this.handoff('auto'),700);},
-  handoff(why){if(this.human)return;if(!this.el('chat').classList.contains('on'))this.open();this.human=true;const c=this.ctx();
-    this.add('sys','',`<b>Connecting you to the District showroom.</b><br>They receive, without you typing it again:<br>• ${c.L.name} · ${c.cn} · Lot ${c.L.lot}${c.kind?`<br>• ${GARMENTS[c.kind].label} · ${S.fit==='women'?'Women':'Men'} ${S.size}<br>• ${c.r.min===c.r.rec?c.r.rec:c.r.min+'–'+c.r.rec} ${c.r.label}, ${Math.round(c.r.sq)} sq ft with waste`:''}${S.persona?`<br>• ${WHO[S.persona].t}`:''}<br>• This conversation. It is also saved on your customer record.`);
-    this.el('chatHum').style.display='none';this.el('chatName').textContent='District showroom';this.el('chatSub').textContent='A person from the sales floor · replies here and by email';this.quick();
-    setTimeout(()=>this.add('human','District specialist · person',`Hi, this is the showroom on 38th St. I have your project open${c.kind?`: ${GARMENTS[c.kind].label} in ${c.L.short} ${c.cn}`:''}. I can pull the hides from lot ${c.L.lot} and look at them with you. What would you like to know?`),1500);},
-  humanReply(t){const q=t.toLowerCase(),c=this.ctx();let a=`Got it. Let me check on the floor and I'll answer here and by email within the hour.`;
-    if(/hold|reserve/.test(q))a=`Done, I'm holding lot ${c.L.lot} under your name until tomorrow at 6 pm. You'll get an email with a link to finish the order.`;
-    else if(/photo|picture|video/.test(q))a=`Sure. I'll lay them on the table and send photos of each hide, front and back, in the next 20 minutes.`;
-    else if(/showroom|visit|come|appointment/.test(q))a=`Great. We are at 263 W 38th St. I'll have your hides from lot ${c.L.lot} pulled and waiting. Want me to book you a time?`;
-    setTimeout(()=>this.add('human','District specialist · person',a),900);}
+  tease(){if(this.teased||this.started)return;this.teased=true;const t=this.el('chatTease');t.textContent='Questions about this leather? Quick answers or talk to our team.';t.classList.add('on');t.onclick=()=>this.open();setTimeout(()=>t.classList.remove('on'),4500);},
+  head(a,b){this.el('chatName').textContent=a;this.el('chatSub').textContent=b;},
+  add(cls,html){const b=this.el('chatBody');const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;},
+  btns(list){return `<div class="tbtns">${list.map(([l,fn])=>`<button onclick="${fn}">${l}</button>`).join('')}</div>`;},
+  TOPICS:[['ship','Shipping & delivery'],['lot','Will a new lot match my color?'],['which','Which leather for my project?'],['thick','Thickness & splitting'],['sample','Samples & swatches'],['stock','Stock & restock'],['visit','Visit the showroom / FaceTime']],
+  topics(first){this.mode='topics';this.head('Quick answers','Leather, hides, shipping · District Leathers');this.el('chatHum').style.display='';
+    const b=this.el('chatBody');if(first)b.innerHTML='';const pl=this.projLines();
+    if(first&&pl.length)this.add('sys',`<b>Your project</b><br>${pl.join('<br>')}`);
+    this.add('bot',(first?'Hi! Pick a topic, or talk to our team.':'Anything else?')+this.btns(this.TOPICS.map(([k,l])=>[l,`Chat.topic('${k}')`])));
+    this.el('chatFoot').innerHTML=`<button class="btn ghost" onclick="Chat.person()">Something else? Write to our team</button>`;},
+  topic(k){const lbl=this.TOPICS.find(t=>t[0]===k)[1];this.tapped.push(lbl);this.add('me',lbl);const c=this.proj();const L=c.L;let a='',live='',more=[];
+    if(k==='ship'){a='Free domestic shipping on orders over $250. Orders are processed in 1–5 days.';const t=S.cartTotal||(c.r?c.r.total:0);if(t)live=`${S.cartTotal?'Your cart':'Your project'}: <b>${money(t)}</b> → ${t>=250?'free shipping ✓':'add '+money(250-t)+' more for free shipping'}`;more=[['International shipping',"Chat.person('International shipping')"]];}
+    if(k==='lot'){a='Leather is dyed in lots and the shade can vary a little from one lot to the next. To be sure it matches, order all your hides from the same lot.';live=`${L.name} · ${c.cn}: <b>Lot ${L.lot} · ${L.stock} left</b>`;more=[['Request a swatch of a new lot',"Chat.person('Swatch of a new lot')"]];}
+    if(k==='which'){a='Tell us what you are making:';more=[['Jacket, pants, lining',"Chat.which('nappa')"],['Lightweight apparel in one big hide',"Chat.which('amour')"],['Firm bags, belts, straps',"Chat.which('bambino')"],['High-end bags and small goods',"Chat.which('exo')"]];}
+    if(k==='thick'){a='Thinner leather is softer and drapes more (garments). Thicker leather is firmer (bags, belts).';live=`Nappa Lamb <b>0.8 mm</b> · Bambino Lightweight <b>1.2 mm</b> · Bambino Standard <b>1.5 mm</b>`;more=[['Ask about splitting a hide thinner',"Chat.person('Splitting')"]];}
+    if(k==='sample'){a='Samples are $1. Order one from the product page to feel the leather before you buy hides.';more=[['Open the product page',"go('product');Chat.close()"]];}
+    if(k==='stock'){a='What is in stock right now:';live=Object.values(LEATHERS).map(x=>`${x.short}: <b>${x.stock}</b> · lot ${x.lot}`).join('<br>');more=[['I need more than that',"Chat.person('Stock and restock')"]];}
+    if(k==='visit'){a=`The showroom is at ${DISTRICT.addr}. ${DISTRICT.hours}. You can book a visit or a FaceTime call and see the hides live.`;more=[['Book a visit or FaceTime',"toast('Opens District\\'s appointment page');"]];}
+    setTimeout(()=>{this.add('bot',a+(live?`<div class="livebox">${live}</div>`:'')+this.btns([...(k==='which'?[]:[['That helps','Chat.thanks()']]),...more,['Back to topics','Chat.topics()']]));this.el('chatFoot').innerHTML=`<button class="btn" onclick="Chat.person()">Talk to a person</button>`;},250);},
+  which(k){const M={nappa:['Jacket, pants, lining','Italian Nappa Lamb is our most popular leather for garments: soft, 0.8 mm, hides of 6–9 sq ft.'],amour:['Lightweight apparel in one big hide','Amour Cow comes in full hides of 38–45 sq ft, so large pieces can be cut in one.'],bambino:['Firm bags, belts, straps','Bambino Cow is firm and holds its shape. Lightweight is 1.2 mm, Standard is 1.5 mm.'],exo:['High-end bags and small goods','Alligator, crocodile and caiman. Each skin is one of a kind and has its own photo.']};
+    this.tapped.push(M[k][0]);this.add('me',M[k][0]);const act=k==='exo'?['See every skin',"go('exotics');Chat.close()"]:['Use '+LEATHERS[k].short,`Chat.use('${k}')`];
+    setTimeout(()=>this.add('bot',M[k][1]+this.btns([act,['Back to topics','Chat.topics()']])),250);},
+  use(k){S.leather=k;S.color=0;S.picked=true;if(!S.persona)S.persona='first';renderLeathers();go('fitting');goStep(2);this.close();},
+  thanks(){this.add('me','That helps');setTimeout(()=>this.topics(),200);},
+  person(topic){if(topic)this.tapped.push(topic);if(!this.el('chat').classList.contains('on')){this.el('chat').classList.add('on');this.el('chatFab').style.display='none';this.started=true;}
+    this.mode='person';this.head('Talk to District',"We send your project, so you don't repeat it.");this.el('chatHum').style.display='none';const pl=this.projLines();
+    this.el('chatBody').innerHTML=`<div class="msg sys"><b>We'll send:</b><br>${pl.length?pl.join('<br>'):'Your question'}${this.tapped.length?`<br><span class="muted">Topics: ${[...new Set(this.tapped)].join(' → ')}</span>`:''}</div>
+      <div class="pform"><input type="text" id="cName" placeholder="Name" autocomplete="name"><input type="email" id="cEmail" placeholder="Email" autocomplete="email"><textarea id="cQ" placeholder="Your question">${topic?topic+': ':''}</textarea>
+      <button class="btn" onclick="Chat.sendPerson()">Send to District</button><div class="muted">${DISTRICT.hours}. After hours we reply the next business day.<br>Or call ${DISTRICT.phone} · <a href="#" onclick="toast('Opens District\\'s appointment page');return false">Book a visit or FaceTime</a></div></div>`;
+    this.el('chatFoot').innerHTML=`<button class="btn ghost" onclick="Chat.topics(true)">Back to topics</button>`;},
+  sendPerson(){const nm=(this.el('cName').value||'').trim(),em=(this.el('cEmail').value||'').trim(),q=(this.el('cQ').value||'').trim();if(!em&&!nm){toast('Add your name and email so we can reply');return;}
+    const c=this.proj();const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;const esc=s=>s.replace(/</g,'&lt;');
+    this.el('chatBody').innerHTML=`<div class="msg bot"><b>Sent.</b> A person at District replies by email. ${DISTRICT.hours}; after hours, the next business day.</div>
+      <div class="rcv"><div class="rh"><span>New question from the website</span><i>via Sumak</i></div><table>${row('Customer',`${esc(nm)||'—'} · ${esc(em)||'—'}${S.persona?' · '+WHO[S.persona].t:''}`)}${c.kind?row('Project',`${GARMENTS[c.kind].label} · ${S.fit==='women'?'Women':'Men'} ${S.size}`):''}${row('Leather',`${c.L.name} · ${c.cn} · Lot ${c.L.lot}`)}${c.r?row('Calculation',`${hidesText(c.r)} · needs ${c.r.need} sq ft · ${c.r.line} = ${money(c.r.total)}`):''}${row('Cart',S.cart?`Added · ${money(S.cartTotal)}`:'Empty')}${this.tapped.length?row('Topics tapped',[...new Set(this.tapped)].join(' → ')):''}${row('Question',`<i>${esc(q)||'(none)'}</i>`)}</table></div><div class="muted" style="font-size:11px">This is what the person at District receives.</div>`;
+    this.el('chatFoot').innerHTML=`<button class="btn ghost" onclick="Chat.topics(true)">Back to topics</button>`;this.tapped=[];}
 };
 
-/* ======================= SCREEN 3 · CALCULATOR ======================= */
-function renderCalc(){
-  const L=LEATHERS[K.leather],G=GARMENTS[K.kind];
-  chips('kGarment',[['jacket','Jacket'],['pants','Pants'],['sofa','Chair / Sofa'],['seats','Car seat']],K.kind,v=>{K.kind=v;if(GARMENTS[v].type==='upholstery'&&!LEATHERS[K.leather].upholstery){K.leather='semi';K.color=0;}if(GARMENTS[v].type==='garment'&&LEATHERS[K.leather].upholstery){K.leather='nappa';K.color=0;}renderCalc();});
-  $('kFitWrap').style.display=G.type==='garment'?'':'none';$('kWasteWrap').style.display=G.type==='garment'?'':'none';
-  chips('kFit',[['women','Women'],['men','Men']],K.fit,v=>{K.fit=v;renderCalc();});
-  chips('kSize',Object.keys(SIZES).map(s=>[s,s]),K.size,v=>{K.size=v;renderCalc();});
-  chips('kWaste',[[.2,'20%'],[.25,'25%'],[.3,'30%']],K.waste,v=>{K.waste=v;renderCalc();});
-  chips('kLeather',Object.values(LEATHERS).filter(x=>G.type==='upholstery'?x.upholstery:!x.upholstery).map(x=>[x.key,x.short]),K.leather,v=>{K.leather=v;K.color=0;renderCalc();});
-  $('kColor').innerHTML=L.colors.map(([n,h],i)=>swatch(h,i===K.color,n)).join('');[...$('kColor').children].forEach((b,i)=>b.onclick=()=>{K.color=i;renderCalc();});
-  const waste=G.type==='garment'?K.waste:.25;const r=compute(K.kind,K.leather,K.fit,K.size,waste);const [cn,hex]=L.colors[K.color];
-  const ctx=G.type==='garment'?`${G.label} · ${K.fit==='women'?'Women':'Men'} ${K.size}`:G.label;
-  $('kResult').innerHTML=`<div class="result"><div class="muted">${ctx} · ${L.name} · ${cn} · Lot ${L.lot}</div>
-    <div class="big">${r.min===r.rec?r.rec:r.min+'–'+r.rec}<small>${r.label}</small>${r.min!==r.rec?`<span class="rec">Recommended: ${r.rec}</span>`:''}</div>
-    <div class="muted">${Math.round(r.area)} sq ft + ${Math.round(waste*100)}% waste = ${Math.round(r.sq)} sq ft ÷ ${L.low}–${L.high} sq ft per ${L.kind==='cow'?'hide':'hide'}. ${r.note}</div>
-    <div class="kv"><span>Same lot ${L.lot}</span><b class="${r.stockOk?'ok':'warn'}">${r.stockOk?'✓ '+L.stock+' hides left. The color matches.':'✗ Only '+L.stock+' left. Talk to District before buying.'}</b>
-    <span>${r.rec} × ${money(r.price)}${r.disc?' · '+Math.round(r.disc*100)+'% off':''}</span><b class="ok">${money(r.total)}${r.total>=250?' · free shipping':''}</b>
-    <span>Garment weight</span><b>≈ ${r.weight.toFixed(1)} kg</b>
-    ${G.longest?`<span>Longest piece ${G.longest} cm</span><b class="${r.longOk?'ok':'warn'}">${r.longOk?'✓ Fits in one piece (hide ≈ '+L.useful+' cm)':'✗ Needs a seam at the knee (hide ≈ '+L.useful+' cm)'}</b>`:''}</div>
-    ${r.nudge?`<div class="nudge" style="margin-top:12px"><b>Add ${r.nudge.q-r.rec} spare hide${r.nudge.q-r.rec>1?'s':''} → ${r.nudge.q} for ${money(r.nudge.total)} (${Math.round(r.nudge.d*100)}% off).</b><br>A spare from the same lot, in case a piece needs recutting.</div>`:''}
-    ${r.acc.length?`<div class="note" style="margin-top:10px"><b>Optional:</b> your leftover ≈ ${r.leftover.toFixed(0)} sq ft from the same lot is enough for ${r.acc.join(' and ')}.</div>`:''}
-    ${!r.longOk&&K.kind==='pants'?`<div class="warnbox" style="margin-top:10px">Want the legs in one piece? Compare with a full cow hide. <a href="#" onclick="CMP.left='${K.leather}';go('compare');return false">Compare</a></div>`:''}
-    </div>
-    <div class="spacer"></div>
-    <div class="row"><button class="btn" style="flex:1;min-width:200px" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot}')">Add ${r.rec} ${r.label} to cart</button>${K.kind==='pants'?`<button class="btn ghost" style="flex:1;min-width:200px" onclick="go('cutmap')">See cutting map</button>`:''}</div>
-    <div class="spacer"></div>
-    <div class="expert"><input type="email" placeholder="you@shop.com"><button class="btn ghost" onclick="toast('Calculation sent by email, with the lot and a link to reorder')">Send me this calculation</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn link" onclick="toast('Opens District chat with the leather, garment, size and calculation already written')">Chat with an expert</button><button class="btn link" onclick="S.leather=K.leather;S.color=K.color;S.picked=true;S.kind=K.kind;openFitting()">See it on my garment</button>${G.type==='garment'?`<button class="btn link" onclick="S.fit=K.fit;S.size=K.size;S.waste=K.waste;openHides('${K.kind}','${K.leather}',${K.color})">Pick my exact hides</button>`:''}</div>
-    <div class="muted" style="margin-top:12px">Rule: sq ft = garment area (District's table) × (1 + waste); hides = sq ft ÷ hide size. Minimum uses the average hide; recommended uses the small end of the range. Cow: cheapest combination that covers it (full or half hides).</div>`;
-}
+/* ======================= CALCULATOR · one tool, three levels of detail ======================= */
+const STYLES={jacket:[['cropped','Bomber, cropped',1],['classic','Bomber, classic',1.1],['long','Jacket, long',1.3]],pants:[['wide','Pants, wide leg',1],['straight','Pants, straight',.92]]};
+const BASE_AREA={jacket:20,pants:24};
+function setStyle(kind,key){const st=STYLES[kind].find(s=>s[0]===key);S.style=S.style||{};S.style[kind]=key;GARMENTS[kind].label=st[1].toLowerCase();GARMENTS[kind].area=Math.round(BASE_AREA[kind]*st[2]*10)/10;}
+function pickStyle(kind,key){setStyle(kind,key);renderLive();flash('#liveCalc');if(S.generated&&S.kind===kind)renderNext(true);}
+Object.assign(K,{kind:'jacket',leather:'bambino',color:0,fit:'men',waste:.25,shape:SHAPE,run:[{size:'M',qty:10}]});
+function openCalc(leather,kind){if(leather)K.leather=leather;else if(S.picked)K.leather=S.leather;K.color=S.picked&&K.leather===S.leather?S.color:0;if(kind)K.kind=kind;else if(S.kind&&GARMENTS[S.kind].type==='garment'){K.kind=S.kind;K.fit=S.fit;K.waste=S.waste;K.run=[{size:S.size,qty:1}];}go('calc');}
+function kStep(f,d){K[f]=Math.max(0,Math.min(.6,Math.round((K[f]+d)*100)/100));renderCalc();}
+function kQty(i,d){K.run[i].qty=Math.max(0,K.run[i].qty+d);if(K.run[i].qty===0&&K.run.length>1)K.run.splice(i,1);else if(K.run[i].qty===0)K.run[i].qty=1;renderCalc();}
+function kAddSize(){const used=K.run.map(r=>r.size);const next=Object.keys(SIZES).find(s=>!used.includes(s));if(next){K.run.push({size:next,qty:1});renderCalc();}}
+function kSize(i,s){K.run[i].size=s;renderCalc();}
+function kCalc(){const G=GARMENTS[K.kind];const per=r=>Math.round(G.area*SIZES[r.size]*(K.fit==='men'?1.1:1)*10)/10;const units=K.run.reduce((a,r)=>a+r.qty,0);const areaTotal=K.run.reduce((a,r)=>a+per(r)*r.qty,0);
+  return {per,units,areaTotal,r:compute(K.kind,K.leather,K.fit,K.run[0].size,K.waste,null,{areaTotal,shape:K.shape})};}
+function renderCalc(){const L=LEATHERS[K.leather],[cn]=L.colors[K.color]||L.colors[0];const {per,units,areaTotal,r}=kCalc();
+  const allFull=L.kind==='cow'?Math.ceil(r.sq/L.low-1e-9)*L.units[0][2]:null;const short=r.fullCount>L.stock;
+  const ed=(f,l)=>`<span class="edit"><button onclick="kStep('${f}',-.01)" aria-label="less">−</button><b>${Math.round(K[f]*100)}%</b><button onclick="kStep('${f}',.01)" aria-label="more">+</button></span>`;
+  $('kMain').innerHTML=`<div class="kgrid"><div><p class="lbl">Template</p><div class="chips">${Object.keys(STYLES).flatMap(k=>STYLES[k].map(s=>[k,s])).map(([k,s])=>`<button class="chip${K.kind===k&&(S.style&&S.style[k]||STYLES[k][0][0])===s[0]?' on':''}" onclick="setStyle('${k}','${s[0]}');K.kind='${k}';renderCalc()">${s[1]}</button>`).join('')}</div></div>
+    <div><p class="lbl">Or upload patterns</p><button class="dash" onclick="go('fitting');goStep(2);setStart('file')">DXF · Illustrator · PDF (1:1)</button></div></div>
+    <div class="kgrid"><div><p class="lbl">Leather</p><div class="chips">${Object.values(LEATHERS).map(x=>`<button class="chip${x.key===K.leather?' on':''}" onclick="K.leather='${x.key}';K.color=0;renderCalc()">${x.short}</button>`).join('')}</div></div>
+    <div><p class="lbl">Fit</p><div class="chips">${[['women','Women'],['men','Men']].map(([v,l])=>`<button class="chip${K.fit===v?' on':''}" onclick="K.fit='${v}';renderCalc()">${l}</button>`).join('')}</div></div></div>
+    <p class="lbl">Units and size run</p>
+    <div class="runs">${K.run.map((x,i)=>`<div class="run"><select onchange="kSize(${i},this.value)">${Object.keys(SIZES).map(s=>`<option${s===x.size?' selected':''}>${s}</option>`).join('')}</select><span class="edit"><button onclick="kQty(${i},-1)">−</button><b>${x.qty}</b><button onclick="kQty(${i},1)">+</button></span><span class="muted">${per(x)} sq ft each</span></div>`).join('')}<button class="chip" onclick="kAddSize()">+ add size</button></div>
+    <table class="t math"><tr><td>Pattern area${K.run.length===1?` per unit (${K.run[0].size})`:' (all sizes)'}</td><td>${K.run.length===1?per(K.run[0])+' sq ft':''}</td></tr>
+      <tr><td>× units</td><td>× ${units} = ${Math.round(areaTotal*10)/10} sq ft</td></tr>
+      <tr><td>+ cutting waste <span class="tag">editable</span></td><td>${ed('waste')}</td></tr>
+      <tr><td>+ hide shape <span class="tag">editable</span></td><td>${ed('shape')}</td></tr>
+      <tr class="hl"><td><b>Leather needed</b></td><td><b>${Math.round(areaTotal*10)/10} × ${(1+K.waste+K.shape).toFixed(2)} = ${Math.round(r.sq*10)/10} sq ft</b></td></tr>
+      <tr><td>Hide size (District: ${L.units.map(u=>u[0]+' '+u[1]+(u[0]==='hide'?'–'+L.high:'')).join(', ')})</td><td>counted at ${L.units.map(u=>u[1]).join(' / ')}</td></tr>
+      <tr><td><b>${L.kind==='cow'?'Cheapest mix that covers it':'Hides that cover it'}</b></td><td><b>${L.kind==='cow'?mixText(r.mix):r.rec+' hides'}</b> = ${r.covered} sq ft</td></tr>
+      <tr><td>Price</td><td>${money(r.total)}${allFull&&allFull-r.total>1?` <span class="ok">(${Math.ceil(r.sq/L.low-1e-9)} full = ${money(allFull)})</span>`:r.disc?` <span class="ok">(${Math.round(r.disc*100)}% off)</span>`:''}</td></tr></table>
+    ${short?`<div class="nudge" style="margin-top:10px">Lot ${L.lot} has <b>${L.stock}</b> ${L.kind==='cow'?'full hides':'hides'} left. The other ${r.fullCount-L.stock}${L.kind==='cow'?' full':''}${r.mix&&r.mix.nh?' + '+r.mix.nh+' half':''} come from a newer lot. <a href="#" onclick="toast('We send a swatch of the new lot so you can compare the color');return false">Request a swatch of the new lot</a></div>`:`<div class="small ok" style="margin-top:8px">✓ Same lot ${L.lot} · ${L.stock} left</div>`}
+    <div class="row" style="margin-top:14px"><button class="btn" style="flex:1;min-width:200px" onclick="addCart(${r.rec},'${L.short} · ${cn} · Lot ${L.lot} · ${hidesText(r)}',${r.total.toFixed(2)})">Add to cart</button><button class="btn ghost" style="flex:1;min-width:200px" onclick="cutSheet()">Download cut sheet (PDF)</button></div>
+    <div class="muted" style="margin-top:10px">Pattern areas are sample numbers until District's yield tables are loaded. Waste and hide shape come from District and you can change them for your workshop.</div>`;}
+function cutSheet(){const L=LEATHERS[K.leather],{per,units,areaTotal,r}=kCalc();const rows=[['Template',GARMENTS[K.kind].label+' · '+(K.fit==='men'?'Men':'Women')],['Size run',K.run.map(x=>x.size+' × '+x.qty+' ('+per(x)+' sq ft each)').join(', ')],['Units',units],['Pattern area',Math.round(areaTotal*10)/10+' sq ft'],['Cutting waste',Math.round(K.waste*100)+'%'],['Hide shape',Math.round(K.shape*100)+'%'],['Leather needed',Math.round(r.sq*10)/10+' sq ft'],['Leather',L.name+' · Lot '+L.lot],['Hides',hidesText(r)+' = '+r.covered+' sq ft'],['Price',money(r.total)]];
+  const html=`<!doctype html><meta charset="utf-8"><title>Cut sheet · District Leathers</title><style>body{font:14px/1.5 Helvetica,Arial,sans-serif;margin:40px;color:#1c1c1c}h1{font-size:18px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}td{padding:7px 14px 7px 0;border-bottom:1px solid #ddd}td:first-child{color:#666}small{color:#666}</style><h1>District Leathers · Cut sheet</h1><table>${rows.map(([a,b])=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('')}</table><p><small>Sizes counted at the smallest hide District publishes. Powered by Sumak.</small></p><script>onload=()=>print()<\/script>`;
+  const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();}else toast('Allow pop-ups to open the cut sheet');}
+
+/* ======================= DRAG BOARD: pattern pieces on a hide or on a skin photo (by hand, no auto-nesting) ======================= */
+const Board={list:{},
+  html(id,W,H,bg,pieces,opt){this.list[id]={pieces,W,H};opt=opt||{};
+    return `<svg class="board" id="${id}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${bg}<g class="pcs">${pieces.map((p,i)=>this.piece(p,i,opt)).join('')}</g></svg>`;},
+  piece(p,i,opt){const fs=Math.max(opt.minFont||7,Math.min(Math.min(p.w,p.h)*.22,p.w/(p.label.length*.66)));return `<g class="pc" data-i="${i}" transform="translate(${p.x} ${p.y}) rotate(${p.r||0})"><rect x="${-p.w/2}" y="${-p.h/2}" width="${p.w}" height="${p.h}" rx="${Math.min(p.w,p.h)*.06}" fill="${p.fill||'rgba(239,229,211,.9)'}" stroke="${p.stroke||'#e9f33b'}" stroke-width="${opt.sw||1.6}" stroke-dasharray="${opt.dash||''}"/><text y="${fs*.35}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="${p.ink||'#1c1c1c'}">${p.label}</text></g>`;},
+  bind(id){const svg=document.getElementById(id);if(!svg)return;const B=this.list[id];let drag=null;
+    const pt=e=>{const m=svg.getScreenCTM().inverse();const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m);};
+    const upd=g=>{const p=B.pieces[+g.dataset.i];g.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.r||0})`);};
+    svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.pc');if(!g)return;e.preventDefault();svg.querySelectorAll('.pc').forEach(x=>x.classList.remove('sel'));g.classList.add('sel');B.sel=+g.dataset.i;g.parentNode.appendChild(g);const q=pt(e),p=B.pieces[B.sel];drag={g,dx:q.x-p.x,dy:q.y-p.y};g.setPointerCapture(e.pointerId);});
+    svg.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e),p=B.pieces[+drag.g.dataset.i];p.x=Math.max(0,Math.min(B.W,q.x-drag.dx));p.y=Math.max(0,Math.min(B.H,q.y-drag.dy));upd(drag.g);});
+    const end=()=>{drag=null;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);},
+  rotate(id,deg){const B=this.list[id];if(!B)return;const i=B.sel!=null?B.sel:0;const p=B.pieces[i];p.r=((p.r||0)+deg)%360;const g=document.querySelector(`#${id} .pc[data-i="${i}"]`);if(g){g.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.r})`);g.classList.add('sel');}}
+};
+
+/* ======================= EXOTICS: every skin with its own photo ======================= */
+/* Titles, belly widths and prices as listed on District's site (corrections doc, Dec 2026). Fields District has not given yet stay empty.
+   Photos: files in src/img/exotics/<id>.jpg are used when present; otherwise one reference photo tinted to the skin's color. */
+const EXO_PHOTOS={{EXO_PHOTOS}};
+const EXO=[
+  {id:'charcoal',type:'alligator',species:'American alligator',name:'"Charcoal" Glazed Wild American Alligator',short:'Charcoal Alligator',belly:41,price:619.99,was:799.99,only:1,hex:'#3a3a3d',mark:[.42,.33]},
+  {id:'blackgold',type:'alligator',species:'American alligator',name:'"Black/Gold Wash" Wild American Alligator',short:'Black/Gold Alligator',belly:38,price:584.99,was:729.99,only:1,hex:'#2b2620'},
+  {id:'burgundy',type:'alligator',species:'American alligator',name:'"Burgundy" Glazed Wild American Alligator',short:'Burgundy Alligator',belly:34,price:499.99,was:699.99,only:1,hex:'#6a2231'},
+  {id:'millennium',type:'alligator',species:'American alligator',name:'Floridian Wild Alligator (Millenium Finish)',short:'Floridian Alligator',belly:null,price:599.99,from:true,hex:'#6b4a36'},
+  {id:'cinnamon',type:'nile',species:'Nile crocodile',name:'"Cinnamon Beige" Large Nile Crocodile, hand-painted',short:'Cinnamon Nile Croc',belly:45,price:594.99,was:849.99,only:1,hex:'#b99a78'},
+  {id:'clementine',type:'alligator',species:'American alligator',name:'25% OFF Floridian Alligator "Sunny Clementine"',short:'Sunny Clementine Alligator',belly:39,price:564.99,sale:true,hex:'#d6953f'},
+  {id:'sandy',type:'caiman',species:'Caiman',name:'Sandy Dunes Metallic Caiman',short:'Sandy Dunes Caiman',belly:null,price:99.99,from:true,note:'Only 20 skins available',hex:'#a98a62'},
+  {id:'mini',type:'nile',species:'Nile crocodile',name:'Mini Nile Crocodile (23–26 cm)',short:'Mini Nile Crocodile',belly:null,price:329.99,made:true,note:'Ships in 4 weeks · made to order',hex:'#9a9a9a'}
+];
+const X={f:'all',sort:'size',need:4,sel:new Set(),cur:'charcoal',mold:'hobo',layer:'pattern'};
+function exoPhoto(x,extra){return EXO_PHOTOS[x.id]?`<div class="ph k-exotic real ${extra||''}"><img src="${EXO_PHOTOS[x.id]}" alt="${x.short}"></div>`:photo('exotic',x.hex,extra||'');}
+function exoList(){let l=EXO.filter(x=>X.f==='all'||(X.f==='sale'?(x.was||x.sale):x.type===X.f));const k=X.sort;return l.slice().sort((a,b)=>k==='price'?a.price-b.price:(b.belly||0)-(a.belly||0));}
+function exoToggle(id){const x=EXO.find(e=>e.id===id);if(x.made)return toast('Made to order: ships in 4 weeks. Ask our team.');X.sel.has(id)?X.sel.delete(id):X.sel.add(id);if(X.sel.size>X.need)X.need=X.sel.size;renderExotics();if($('skinMatch'))renderSkin();}
+function exoNeed(d){X.need=Math.max(1,Math.max(X.sel.size,X.need+d));renderExotics();if($('skinMatch'))renderSkin();}
+function exoSum(){const sel=EXO.filter(x=>X.sel.has(x.id));const tot=sel.reduce((a,x)=>a+x.price,0);
+  return `<div class="needrow">I need <span class="edit"><button onclick="exoNeed(-1)">−</button><b>${X.need}</b><button onclick="exoNeed(1)">+</button></span> skins</div>
+    ${sel.length?sel.map(x=>`<div class="small ok" style="font-weight:400">✓ ${x.short}${x.belly?' · '+x.belly+' cm':''} · ${money(x.price)}</div>`).join(''):'<div class="muted">Tap the circle on a skin to select it.</div>'}
+    <hr class="sep"><div style="font-weight:600;font-size:15px">${sel.length} of ${X.need} skin${X.need>1?'s':''} · ${money(tot)}</div>
+    <div class="spacer"></div><button class="btn" ${sel.length?'':'disabled style="opacity:.45"'} onclick="addCart(${sel.length},'exotic skin${sel.length>1?'s':''}: ${sel.map(x=>x.short).join(', ')}',${tot.toFixed(2)})">Add ${sel.length||''} skin${sel.length===1?'':'s'} to cart</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="toast('Opens District\'s appointment page for a FaceTime call')">See them live on FaceTime</button>
+    <div class="muted" style="margin-top:8px">Ships from ${DISTRICT.addr}. Each skin is one of a kind: when it sells, it leaves the site.</div>`;}
+function renderExotics(){
+  chips('xFilter',[['all','All exotics'],['alligator','Alligator'],['nile','Nile Crocodile'],['caiman','Caiman'],['sale','On sale']],X.f,v=>{X.f=v;renderExotics();});
+  chips('xSort',[['size','Sort: size'],['price','Price']],X.sort,v=>{X.sort=v;renderExotics();});
+  $('xGrid').innerHTML=exoList().map(x=>{const on=X.sel.has(x.id);return `<div class="xc${on?' on':''}${x.made?' made':''}"><button class="ck" onclick="exoToggle('${x.id}')" aria-label="Select">${on?'✓':''}</button><div class="xi" onclick="openSkin('${x.id}')">${exoPhoto(x)}${x.made?'':`<span class="one">${EXO_PHOTOS[x.id]?'photo 1×1':'sample photo'}</span>`}</div><div class="xn" onclick="openSkin('${x.id}')">${x.name}</div><div class="muted">${x.belly?x.belly+' cm belly · Skin':(x.note||'Skin')}</div><div class="xp">${x.from?'from ':''}${money(x.price)}${x.was?` <s>${money(x.was)}</s>`:''}</div>${x.only?'<div class="warn small">Only 1</div>':''}</div>`;}).join('');
+  $('xSum').innerHTML=`<p class="lbl">Your selection</p><div class="card">${exoSum()}</div>`;}
+const MOLDS={wallet:{name:'Wallet',p:[['OUTER',21,9.5],['POCKET',10,8.5],['POCKET',10,8.5]]},hobo:{name:'Hobo bag',p:[['FRONT',32,28],['BACK',32,28],['STRAP',55,4]]},moto:{name:'Moto jacket L',p:[['FRONT',30,62],['FRONT',30,62],['BACK',56,66],['SLEEVE',24,64],['SLEEVE',24,64]]}};
+function openSkin(id){const x=EXO.find(e=>e.id===id);if(x.made)return toast('Made to order: ships in 4 weeks. Ask our team.');X.cur=id;X.layer='pattern';go('skin');}
+function skinPieces(x,upc){const m=MOLDS[X.mold];let cx=420;return m.p.map(([l,w,h],i)=>{const p={label:l,w:w*upc,h:h*upc,x:cx+w*upc/2,y:280+(i%2?10:-10),r:0,fill:'rgba(233,243,59,.16)',stroke:i===2&&X.mold!=='moto'?'#7fd0ff':'#e9f33b',ink:'#fff'};cx+=w*upc+10;return p;});}
+function renderSkin(){const x=EXO.find(e=>e.id===X.cur);const W=1000,H=560;const belly=x.belly||40,upc=190/belly;
+  $('skinTitle').textContent='Exotic skin · '+x.species;
+  $('skinSum').innerHTML=`<span class="sw on" style="background:${x.hex}"></span><b>${x.name}</b><span class="sep">|</span><span>Skin</span>${x.belly?`<span class="sep">|</span><span>${x.belly} cm belly</span>`:''}`;
+  const pieces=X.layer==='pattern'?skinPieces(x,upc):[];
+  const mark=x.mark&&X.layer!=='front'?`<circle cx="${W*x.mark[0]}" cy="${H*x.mark[1]}" r="20" fill="none" stroke="#ff5a4d" stroke-width="4"/>`:'';
+  const ruler=`<g stroke="#1c1c1c" stroke-width="2" fill="#1c1c1c"><line x1="40" y1="${H-26}" x2="${40+10*upc*5}" y2="${H-26}"/>${[0,1,2,3,4,5].map(i=>`<line x1="${40+i*10*upc}" y1="${H-34}" x2="${40+i*10*upc}" y2="${H-18}"/>`).join('')}<text x="${40+10*upc*5+10}" y="${H-21}" font-size="16" stroke="none">50 cm · approx.</text></g>`;
+  const bg=`<rect width="${W}" height="${H}" fill="#f7f7f7"/><image id="skinImg" x="30" y="20" width="${W-60}" height="${H-80}" preserveAspectRatio="xMidYMid meet"/>${mark}${ruler}`;
+  $('skinStage').innerHTML=`<span class="badge">${EXO_PHOTOS[x.id]?'This exact skin':'Sample photo'} · approx. scale</span>`+Board.html('skinBoard',W,H,bg,pieces,{sw:3,dash:'10 6',minFont:15});
+  Board.bind('skinBoard');
+  if(EXO_PHOTOS[x.id])$('skinImg').setAttribute('href',EXO_PHOTOS[x.id]);else PH.render('exotic',x.hex).then(u=>{const im=$('skinImg');if(im&&u)im.setAttribute('href',u);});
+  $('skinTools').innerHTML=`<span class="chips">${[['front','Front'],['marks','Marks'],['pattern','My pattern']].map(([v,l])=>`<button class="chip${X.layer===v?' on':''}" onclick="X.layer='${v}';renderSkin()">${l}</button>`).join('')}</span>
+    ${X.layer==='pattern'?`<span class="chips">${Object.entries(MOLDS).map(([k,m])=>`<button class="chip${X.mold===k?' on':''}" onclick="X.mold='${k}';renderSkin()">${m.name}</button>`).join('')}</span><span class="chips"><button class="chip" onclick="Board.rotate('skinBoard',15)">Rotate ↻</button><button class="chip" onclick="renderSkin()">Center on belly</button></span>`:''}`;
+  $('skinLegend').innerHTML=`${X.layer==='pattern'?'<b style="color:#8a8f00">- - -</b> your pattern pieces: drag and rotate them · ':''}${x.mark?'<b style="color:#ff5a4d">○</b> natural mark · ':''}${x.belly?'belly width: '+x.belly+' cm':''}${X.layer==='pattern'&&X.mold==='moto'?'<br>A jacket needs several skins. See the skins that match below.':''}`;
+  const tc='<span class="muted">to confirm</span>';const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  $('skinNext').innerHTML=`<p class="lbl">Next step</p><div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:13px">This skin</b><span><b style="font-size:18px">${x.from?'from ':''}${money(x.price)}</b>${x.was?` <s class="muted">${money(x.was)}</s>`:''}</span></div>${x.only?'<div class="warn small" style="text-align:right">Only 1</div>':''}
+    <table class="t sheet">${row('Species',x.species)}${row('CITES tag',tc)}${row('Origin',tc)}${row('Tannery',tc)}${row('Belly · length',(x.belly?x.belly+' cm':'—')+' · '+tc)}${row('Grade · marks',tc+(x.mark?' · 1 mark':''))}</table>
+    <div class="muted" style="margin-top:6px">Sizes and fit are approximate. Ask for a video to be sure.</div></div>
+    <div class="spacer"></div><button class="btn" onclick="addCart(1,'${x.short}',${x.price})">Add this skin to cart</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="toast('We ask the showroom for a 30-second video of this skin')">Get a 30-second video of this skin</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="Chat.open()">Ask District a question</button>`;
+  const match=EXO.filter(e=>e.type===x.type&&!e.made).sort((a,b)=>(a.id===x.id?-1:b.id===x.id?1:Math.abs((a.belly||belly)-belly)-Math.abs((b.belly||belly)-belly)));
+  const sel=EXO.filter(e=>X.sel.has(e.id)),tot=sel.reduce((a,e)=>a+e.price,0);
+  $('skinMatch').innerHTML=`<div class="hero" style="margin:18px 0 8px"><div><h2 class="h2">Need more than one? Skins that match this one</h2><div class="muted">Same species, closest belly width first.</div></div></div>
+    <div class="xrow">${match.map(e=>{const on=X.sel.has(e.id);return `<div class="xc sm${on?' on':''}"><button class="ck" onclick="exoToggle('${e.id}')">${on?'✓':''}</button><div class="xi" onclick="X.cur='${e.id}';renderSkin();window.scrollTo({top:0,behavior:'smooth'})">${exoPhoto(e)}</div><div class="small">${e.id===x.id?'This skin':e.short}${e.belly?' · '+e.belly+' cm':''} · ${money(e.price)}</div></div>`;}).join('')}
+    <div class="xadd"><b>${sel.length} skin${sel.length===1?'':'s'} selected</b><div class="muted">${money(tot)}</div><button class="btn sm" ${sel.length?'':'disabled style="opacity:.45"'} onclick="addCart(${sel.length},'exotic skins: ${sel.map(e=>e.short).join(', ')}',${tot.toFixed(2)})">Add ${sel.length||''} to cart</button><button class="btn sm ghost" onclick="go('exotics')">All skins</button></div></div>`;}
+
+/* ======================= PLACE YOUR PATTERNS (cow hides, standard silhouette from District's published size) ======================= */
+const BOMBER=[['BACK',68,80,'#3c62a8'],['FRONT L',40,78,'#3c62a8'],['FRONT R',40,78,'#3c62a8'],['SLEEVE L',74,51,'#b9722e'],['SLEEVE R',74,51,'#b9722e'],['COLLAR · FACINGS',68,17,'#2e8b57']];
+function openPlace(){go('place');}
+function renderPlace(){const L=LEATHERS[S.leather].kind==='cow'?LEATHERS[S.leather]:LEATHERS.bambino;const r=compute('jacket',L.key,S.fit,S.size,S.waste);const [cn,hex]=L.colors[L.key===S.leather?S.color:0];
+  const base=BOMBER.reduce((a,p)=>a+p[1]*p[2],0)/929;const f=Math.sqrt(r.area/base);const W=250,H=200;
+  const hideW=Math.sqrt(L.low*929/.8*1.24),hideH=hideW/1.24,x0=(W-hideW)/2,y0=(H-hideH)/2-4;
+  const sil=`M${x0+hideW*.06} ${y0+hideH*.30} C${x0-hideW*.02} ${y0+hideH*.05} ${x0+hideW*.25} ${y0-hideH*.02} ${x0+hideW*.5} ${y0+hideH*.03} C${x0+hideW*.78} ${y0-hideH*.03} ${x0+hideW*1.03} ${y0+hideH*.1} ${x0+hideW*.97} ${y0+hideH*.42} C${x0+hideW*1.04} ${y0+hideH*.8} ${x0+hideW*.8} ${y0+hideH*1.02} ${x0+hideW*.5} ${y0+hideH*.97} C${x0+hideW*.2} ${y0+hideH*1.03} ${x0-hideW*.03} ${y0+hideH*.85} ${x0+hideW*.06} ${y0+hideH*.30}Z`;
+  let px=x0+hideW*.1,py=y0+hideH*.07;const rows=[[0,1,2],[3,4],[5]];const pieces=[];rows.forEach(rw=>{let cx=px,mh=0;rw.forEach(i=>{const [l,w,h,c]=BOMBER[i];const pw=w*f,phh=h*f;pieces[i]={label:l,w:pw,h:phh,x:cx+pw/2,y:py+phh/2,r:0,fill:c,stroke:'#fff',ink:'#fff'};cx+=pw+3;mh=Math.max(mh,phh);});py+=mh+3;});
+  const grid=`<g stroke="#eee" stroke-width=".3">${[...Array(26)].map((_,i)=>`<line x1="${i*10}" y1="0" x2="${i*10}" y2="${H}"/>`).join('')}${[...Array(21)].map((_,i)=>`<line x1="0" y1="${i*10}" x2="${W}" y2="${i*10}"/>`).join('')}</g>`;
+  const bg=`<rect width="${W}" height="${H}" fill="#fff"/>${grid}<path d="${sil}" fill="${tintHex(hex)}" stroke="rgba(0,0,0,.5)" stroke-width=".8"/><line x1="${x0}" y1="${H-6}" x2="${x0+hideW}" y2="${H-6}" stroke="#666" stroke-width=".6"/><text x="${W/2}" y="${H-8}" font-size="5" text-anchor="middle" fill="#444">≈ ${Math.round(hideW)} cm · width from District's published size</text>`;
+  $('placeTitle').textContent='Place your patterns · '+L.short+' · '+cn;
+  $('placeStage').innerHTML=Board.html('placeBoard',W,H,bg,pieces,{sw:.5,minFont:3.4});Board.bind('placeBoard');
+  const area=(i)=>Math.round(BOMBER[i][1]*BOMBER[i][2]*f*f/929*10)/10;const row=(a,b)=>`<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
+  $('placeSide').innerHTML=`<div class="card"><p class="lbl">Hide used</p><div class="small">${L.name} · full hide · counted at <b>${L.low} sq ft</b> <span class="muted">(District: ${L.low}–${L.high})</span></div>
+    <p class="lbl" style="margin-top:12px">Pieces (sample bomber pattern · ${S.fit==='men'?'Men':'Women'} ${S.size})</p>
+    <table class="t sheet">${row('Back',area(0)+' sq ft')}${row('Front ×2',(area(1)*2).toFixed(1)+' sq ft')}${row('Sleeve ×2',(area(3)*2).toFixed(1)+' sq ft')}${row('Collar, facings',area(5)+' sq ft')}${row('<b>Total pattern</b>','<b>'+r.area+' sq ft</b>')}</table>
+    <div class="small" style="margin-top:8px">${r.rec===1?`<b>All 6 pieces fit on 1 full hide</b> · ≈ ${Math.round(r.covered-r.area)} sq ft left over (counted at ${L.low})`:`<b>This size needs ${hidesText(r)}</b> once cutting waste is added. The drawing shows the full hide; the small pieces go on the extra piece.`}</div>
+    <div class="spacer"></div><button class="btn" onclick="toast('Layout saved with your project');go('fitting')">Use this layout</button>
+    <div class="row" style="margin-top:8px"><button class="chip" onclick="Board.rotate('placeBoard',90)">Rotate ↻</button><button class="chip" onclick="renderPlace()">Reset</button></div></div>
+    <div class="nudge" style="margin-top:10px">Hide and pieces are drawn at the same scale, using District's published hide size. Drag the pieces by hand. This drawing is only an example layout; the workshop does the final cut.</div>`;}
+
+/* ======================= VIEWER TABS: On the garment · Drape · Flat ======================= */
+S.tab='garment';
+function renderTabs(){const el=$('viewTabs');if(!el)return;const show=S.generated&&S.kind&&GARMENTS[S.kind].type==='garment'&&!S.upload;el.style.display=show?'':'none';if(!show){$('drapeBox').innerHTML='';return;}
+  el.innerHTML=[['garment','On the garment'],['drape','Drape'],['flat','Flat']].map(([v,l])=>`<button class="${S.tab===v?'on':''}" onclick="setTab('${v}')">${l}</button>`).join('');}
+function setTab(t){S.tab=t;const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const st=$('stage'),a=$('imArt');const ok=otherLeather(),O=LEATHERS[ok],oh=O.colors[0][1];
+  st.classList.toggle('two',t==='drape');st.classList.toggle('noscale',t!=='garment');
+  if(t==='garment'){a.style.display='';a.innerHTML=S.liveImg?livePhoto(S.liveImg):photo(viewImg(S.kind,S.view),hex);$('drapeBox').innerHTML='';}
+  if(t==='flat'){a.style.display='';a.innerHTML=`<div class="flatph">${photo('hide',hex)}</div>`;$('drapeBox').innerHTML=`<div class="muted" style="margin-top:8px">${L.name} · ${cn}. District's own photo of this leather.</div>`;}
+  if(t==='drape'){a.style.display='contents';a.innerHTML=`<figure>${photo('hide',hex)}<figcaption>${L.short} · ${L.mm?L.mm+' mm':'thickness to confirm'}</figcaption></figure><figure>${photo('hide',oh)}<figcaption>${O.short} · ${O.mm?O.mm+' mm':'thickness to confirm'}</figcaption></figure>`;
+    const pos=m=>Math.max(2,Math.min(98,(m-.5)/(1.6-.5)*100));const mk=(X_,cls)=>X_.mm?`<i class="${cls}" style="left:${pos(X_.mm)}%"><b>${X_.short}</b></i>`:'';
+    $('drapeBox').innerHTML=`<div class="card drape"><p class="lbl">How it drapes</p><div class="dbar"><span>Very soft · falls close to the body</span><span>Firm · holds its shape</span></div><div class="dtrack">${mk(L,'a')}${mk(O,'b')}</div>
+      <table class="t sheet" style="margin-top:26px"><tr><td>Thickness</td><td>${L.thick}</td></tr><tr><td>District says it's for</td><td>${L.uses}</td></tr><tr><td>Hide size</td><td>${L.low}–${L.high} sq ft</td></tr></table>
+      <div class="muted" style="margin-top:8px">Drape view is approximate, based on thickness and District's leather guide. Order a $1 sample to feel it.</div>
+      <div class="spacer"></div><button class="btn ghost" onclick="addCart(1,'Sample · ${L.short} · ${cn}',1)">Order a $1 sample</button></div>`;}
+  applySize();renderTabs();renderRefine();renderViewTog();}
 
 /* ======================= SCREEN 8 · COMPARE ======================= */
 function renderCompare(){
   const A=LEATHERS[CMP.left],B=LEATHERS[CMP.right];const ca=A.colors[0],cb=B.colors[0];
   const rA=compute('pants',A.key,'women','M',.25),rB=compute('pants',B.key,'women','M',.25);
-  const fig=(L,c,r)=>`<figure><div class="stage">${photo(imgFor('pants',L.key),c[1])}</div><div><div class="h2" style="margin-bottom:2px">${L.name}</div><div class="muted">${c[0]} · ${money(L.price)} ${L.unit}</div><span class="tag" style="background:var(--ink);color:#fff;margin:8px 0">${L.drape>=4?'Fluid drape':L.drape<=2?'Structured':'Medium drape'}</span><div class="small" style="margin-top:6px">${L.drape>=4?'Falls close to the body. Soft folds at knee and ankle.':'Holds its shape. Straight leg, crisp break at the hem.'}</div></div></figure>`;
+  const fig=(L,c,r)=>`<figure><div class="stage noscale">${photo(imgFor('pants',L.key),c[1])}</div><div><div class="h2" style="margin-bottom:2px">${L.name}</div><div class="muted">${c[0]} · ${money(L.price)} ${L.unit}</div><span class="tag" style="background:var(--ink);color:#fff;margin:8px 0">${L.drape>=4?'Fluid drape':L.drape<=2?'Structured':'Medium drape'}</span><div class="small" style="margin-top:6px">${L.drape>=4?'Falls close to the body. Soft folds at knee and ankle.':'Holds its shape. Straight leg, crisp break at the hem.'}</div></div></figure>`;
   $('cmpTop').innerHTML=fig(A,ca,rA)+fig(B,cb,rB);
   const dd=n=>`<span class="dots">${[1,2,3,4,5].map(i=>i<=n?'●':'<i>●</i>').join('')}</span> ${n} · ${drapeWord(n)}`;
-  const hides=(L,r)=>`<b>${r.min===r.rec?r.rec:r.min+'–'+r.rec} ${r.label}</b> · ${r.longOk?'legs in one piece':'seam at the knee'}`;
+  const hides=(L,r)=>`<b>${hidesText(r)}</b> · ${r.longOk?'legs in one piece':'seam at the knee'}`;
   $('cmpSpec').innerHTML=`<table class="t"><tr><td></td><th>${A.name}</th><th>${B.name}</th></tr>
     <tr><td>Thickness</td><td>${A.thick}</td><td>${B.thick}</td></tr>
     <tr><td>Drape</td><td>${dd(A.drape)}</td><td>${dd(B.drape)}</td></tr>
     <tr><td>Stretch</td><td>${A.stretch}</td><td>${B.stretch}</td></tr>
-    <tr><td>Hide size</td><td>${A.low}–${A.high} sq ft${A.half?' full · '+A.half+' half':''}</td><td>${B.low}–${B.high} sq ft${B.half?' full · '+(B.low/2)+'–'+(B.high/2)+' half':''}</td></tr>
+    <tr><td>Hide size</td><td>${A.low}–${A.high} sq ft</td><td>${B.low}–${B.high} sq ft</td></tr>
     <tr class="hl"><td>For these pants</td><td>${hides(A,rA)}</td><td>${hides(B,rB)}</td></tr>
-    <tr><td>Garment weight</td><td>≈ ${rA.weight.toFixed(1)} kg</td><td>≈ ${rB.weight.toFixed(1)} kg</td></tr>
-    <tr><td>Leather cost</td><td>${rA.rec} × ${money(rA.price)} = ${money(rA.rec*rA.price)}</td><td>${rB.rec} × ${money(rB.price)} = ${money(rB.rec*rB.price)}</td></tr></table>`;
-  const sim=LEATHERS.newengland;
-  $('cmpSimilar').innerHTML=CMP.right==='newengland'?`<span><b>Back to the structured option?</b> Bambino Cow Lightweight · 1.2 mm · drape 2 · holds its shape · $499.99</span><button class="btn sm ghost" onclick="CMP.right='bambino';renderCompare()">Compare</button>`:`<span><b>Want lamb-like drape with the legs in one piece?</b> ${sim.name} · 0.5 mm · drape ${sim.drape} · full hide ${sim.low}–${sim.high} sq ft · ${money(sim.price)}</span><button class="btn sm ghost" onclick="CMP.right='newengland';renderCompare()">Compare</button>`;
+    <tr><td>Leather needed</td><td>${rA.need} sq ft</td><td>${rB.need} sq ft</td></tr>
+    <tr><td>Leather cost</td><td>${rA.line} = ${money(rA.total)}</td><td>${rB.line} = ${money(rB.total)}</td></tr></table>`;
+  const sim=LEATHERS.amour;
+  $('cmpSimilar').innerHTML=CMP.right==='amour'?`<span><b>Back to the firm option?</b> Bambino Cow Lightweight · 1.2 mm · holds its shape · $499.99</span><button class="btn sm ghost" onclick="CMP.right='bambino';renderCompare()">Compare</button>`:`<span><b>Want a cow hide sold for apparel?</b> ${sim.name} · full hide ${sim.low}–${sim.high} sq ft · ${money(sim.price)}</span><button class="btn sm ghost" onclick="CMP.right='amour';renderCompare()">Compare</button>`;
 }
 
 /* ======================= SCREEN 9 · CUTTING MAP ======================= */
@@ -1197,14 +1388,16 @@ function renderCut(){
   const hide=(x,y,w,h,seed)=>{const k=seed%3;const d=k===0?`M${x+10} ${y+h*.35} C${x} ${y+h*.1} ${x+w*.3} ${y} ${x+w*.5} ${y+8} C${x+w*.75} ${y} ${x+w} ${y+h*.15} ${x+w-6} ${y+h*.5} C${x+w} ${y+h*.85} ${x+w*.7} ${y+h} ${x+w*.45} ${y+h-6} C${x+w*.2} ${y+h} ${x} ${y+h*.8} ${x+10} ${y+h*.35}Z`:k===1?`M${x+6} ${y+h*.4} C${x+8} ${y+h*.08} ${x+w*.35} ${y+4} ${x+w*.55} ${y+10} C${x+w*.8} ${y} ${x+w} ${y+h*.25} ${x+w-4} ${y+h*.55} C${x+w-8} ${y+h*.9} ${x+w*.6} ${y+h} ${x+w*.4} ${y+h-4} C${x+w*.15} ${y+h-6} ${x} ${y+h*.75} ${x+6} ${y+h*.4}Z`:`M${x+12} ${y+h*.3} C${x+4} ${y+h*.05} ${x+w*.4} ${y} ${x+w*.6} ${y+6} C${x+w*.85} ${y} ${x+w} ${y+h*.3} ${x+w-10} ${y+h*.6} C${x+w} ${y+h*.9} ${x+w*.65} ${y+h} ${x+w*.35} ${y+h-8} C${x+w*.1} ${y+h} ${x} ${y+h*.7} ${x+12} ${y+h*.3}Z`;return `<path d="${d}" fill="#5a3a26" stroke="#3b2416" stroke-width="1.5"/>`;};
   const piece=(x,y,w,h,label,seam)=>`<g><path d="M${x} ${y} L${x+w} ${y} L${x+w-4} ${y+h} L${x+4} ${y+h}Z" fill="#efe5d3" stroke="#9c8c70" stroke-width="1"/>${seam?`<line x1="${x}" y1="${y+(seam==='top'?h:0)}" x2="${x+w}" y2="${y+(seam==='top'?h:0)}" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="5 3"/>`:''}<text x="${x+w/2}" y="${y+h/2+4}" font-size="11" font-weight="700" text-anchor="middle" fill="#3b2416">${label}</text></g>`;
   // lamb: 5 hides, each leg cut in two at the knee
-  const lambHides=[[0,0,'A1','A1','top'],[150,0,'A2','A2','bottom'],[300,0,'B1','B1','top'],[75,120,'B2','B2','bottom'],[225,120,'C','D','']];
-  let lamb='';lambHides.forEach(([x,y,l1,l2,seam],i)=>{lamb+=hide(x+4,y+6,138,106,i);if(l1==='C'){lamb+=piece(x+22,y+26,76,16,'C','')+piece(x+22,y+46,76,16,'C','')+piece(x+106,y+26,24,44,'D','')+piece(x+22,y+70,36,30,'D','');}else{lamb+=piece(x+22,y+22,46,76,l1,seam)+piece(x+76,y+22,46,76,l2,seam);}});
-  const lambSvg=`<svg viewBox="0 0 450 240" aria-label="Lamb cutting map: 5 hides">${lamb}</svg>`;
+  const rA=compute('pants','nappa','women','M',.25),rB=compute('pants','bambino','women','M',.25);
+  const bottom=[['B2','B2','bottom'],['C','D','']];for(let i=5;i<rA.rec;i++)bottom.push(['','','spare']);const bx=(450-150*bottom.length)/2;
+  const lambHides=[[0,0,'A1','A1','top'],[150,0,'A2','A2','bottom'],[300,0,'B1','B1','top'],...bottom.map((b,i)=>[bx+150*i,120,...b])];
+  let lamb='';lambHides.forEach(([x,y,l1,l2,seam],i)=>{lamb+=hide(x+4,y+6,138,106,i);if(seam==='spare'){lamb+=`<text x="${x+73}" y="${y+63}" font-size="11" font-weight="700" text-anchor="middle" fill="#efe5d3">SPARE</text>`;}else if(l1==='C'){lamb+=piece(x+22,y+26,76,16,'C','')+piece(x+22,y+46,76,16,'C','')+piece(x+106,y+26,24,44,'D','')+piece(x+22,y+70,36,30,'D','');}else{lamb+=piece(x+22,y+22,46,76,l1,seam)+piece(x+76,y+22,46,76,l2,seam);}});
+  const lambSvg=`<svg viewBox="0 0 450 240" aria-label="Lamb cutting map">${lamb}</svg>`;
   // cow: one full hide, legs in one piece
   const cow=`<svg viewBox="0 0 450 240" aria-label="Cow cutting map: 1 full hide"><path d="M40 90 C30 40 120 10 220 14 C330 10 420 30 430 95 C440 160 400 225 300 230 C200 236 90 226 60 190 C40 165 42 120 40 90Z" fill="#5a3a26" stroke="#3b2416" stroke-width="1.5"/>${piece(70,40,48,170,'A','')}${piece(126,40,48,170,'A','')}${piece(184,40,52,170,'B','')}${piece(246,40,52,170,'B','')}${piece(312,40,14,150,'C','')}${piece(332,40,14,150,'C','')}${piece(356,130,48,50,'D','')}${piece(356,60,48,50,'D','')}</svg>`;
-  const rA=compute('pants','nappa','women','M',.25),rB=compute('pants','bambino','women','M',.25);
-  $('cutMap').innerHTML=`<div><div class="h2">Italian Nappa Lamb · <span class="warn">${rA.rec} hides</span></div><div class="muted" style="margin-bottom:8px">A 6–9 sq ft hide is shorter than a leg. Each leg is cut in two and joined at the knee.</div>${lambSvg}</div>
-    <div><div class="h2">Bambino Cow · <span class="ok">${rB.rec} ${rB.label}</span></div><div class="muted" style="margin-bottom:8px">A 32–40 sq ft hide fits every leg in one piece. Or 2 half hides.</div>${cow}</div>`;
+  $('cutBtns').innerHTML=`<button class="btn ghost" style="flex:1;min-width:180px" onclick="go('compare')">Back to compare</button><button class="btn" style="flex:1;min-width:180px" onclick="addCart(${rA.rec},'Italian Nappa Lamb · Black · Lot 214',${rA.total.toFixed(2)})">Add ${rA.rec} lamb hides</button><button class="btn" style="flex:1;min-width:180px" onclick="addCart(${rB.rec},'Bambino Cow Lightweight · Dark Brown · Lot 188',${rB.total.toFixed(2)})">Add ${hidesText(rB)}</button>`;
+  $('cutMap').innerHTML=`<div><div class="h2">Italian Nappa Lamb · <span class="warn">${rA.rec} hides</span></div><div class="muted" style="margin-bottom:8px">A 6–9 sq ft hide is shorter than a leg. Each leg is cut in two and joined at the knee. Needs ${rA.need} sq ft, counted at 6 sq ft per hide.</div>${lambSvg}</div>
+    <div><div class="h2">Bambino Cow · <span class="ok">${rB.rec} ${rB.label}</span></div><div class="muted" style="margin-bottom:8px">A 32–40 sq ft hide fits every leg in one piece. Needs ${rB.need} sq ft, counted at 32.</div>${cow}</div>`;
 }
 
 /* ======================= SCREEN 5 · CUSTOM PROJECT ======================= */
@@ -1216,7 +1409,7 @@ function renderProject(){
   const L=LEATHERS[PRJ.leather],[cn,hex]=L.colors[PRJ.color],G=GARMENTS[PRJ.kind];
   $('pEstimate').innerHTML=`${PRJ.live?livePhoto(PRJ.live):photo(G.img,hex)}<div style="font-weight:600;font-size:13px">${G.label}</div><div class="muted">${L.name} · ${cn} · Lot ${L.lot}</div><div class="big" style="font-size:34px">${PRJ.hides}<small>full hides</small></div><div class="muted">From District's ${G.table==='auto'?'auto upholstery':'furniture'} table + 25% waste. Estimate only; the expert confirms.</div><div class="small ok" style="margin-top:6px">✓ ${PRJ.hides} × ${money(L.price)} = ${money(PRJ.hides*L.price)} · ${L.stock} in stock</div>`;
 }
-function sendProject(){$('projForm').innerHTML=`<div class="note" style="font-size:14px"><b>Sent.</b> A District expert replies by email with options, usually within one business day. The request includes the AI image, the leather and lot, ${PRJ.what==='Car interior'?'the car model':'the measurements'}, use, budget and your photos. It also appears in the owners' panel.</div><div class="spacer"></div><button class="btn ghost auto" onclick="go('fitting');goStep(1)">Start another project</button>`;toast('Project sent to District');}
+function sendProject(){$('projForm').innerHTML=`<div class="note" style="font-size:14px"><b>Sent.</b> A District expert replies by email with options, usually within one business day. The request includes the preview, the leather and lot, ${PRJ.what==='Car interior'?'the car model':'the measurements'}, use, budget and your photos. It also appears in the owners' panel.</div><div class="spacer"></div><button class="btn ghost auto" onclick="go('fitting');goStep(1)">Start another project</button>`;toast('Project sent to District');}
 
 /* ======================= SCREENS 4, 6, 7 · STATIC ======================= */
 function renderMocks(){
@@ -1241,29 +1434,30 @@ function renderMocks(){
     <div class="muted" style="margin-top:6px">Sent and stored through Loox, District's review app.</div></div></div>
   <div class="mock"><div class="toolbar"><span class="t">Automatic follow-up · nobody slips away</span></div><div class="body">
     <div class="h2" style="font-size:13px">Calculated but didn't buy</div>
-    <div class="kv" style="margin-top:6px"><span>Day 0 · assistant answers, saves the project</span><b class="ok">AI</b><span>Day 2 · email: "Your 4 hides are still in lot 214"</span><b class="ok">AI</b><span>Day 5 · lot running low: 6 left</span><b class="ok">AI</b><span>Replies or asks something technical</span><b>Person</b></div>
+    <div class="kv" style="margin-top:6px"><span>Day 0 · quick answers, project saved</span><b class="ok">Automatic</b><span>Day 2 · email: "Your 5 hides are still in lot 214"</span><b class="ok">Automatic</b><span>Day 5 · lot running low: 6 left</span><b class="ok">Automatic</b><span>Replies or asks something technical</span><b>Person</b></div>
     <p class="lbl" style="margin-top:14px">What the salesperson sees</p>
-    <div class="proj"><div class="th">${photo('hide',N.colors[3][1])}</div><div style="flex:1"><b>Studio A · Designer</b><div class="muted">Bomber M · Nappa Cognac · hides 214-03, 07, 11, 12 · asked about drape</div></div><button class="btn sm ghost">Reply</button></div>
+    <div class="proj"><div class="th">${photo('hide',N.colors[3][1])}</div><div style="flex:1"><b>Studio A · Designer</b><div class="muted">Bomber M · Nappa Cognac · 5 hides · tapped: Will a new lot match?</div></div><button class="btn sm ghost">Reply</button></div>
     <div class="muted" style="margin-top:8px">Routine questions never reach the floor. The team only gets the conversations that need a person, with the project attached.</div></div></div>
   <div class="mock wide"><div class="toolbar"><span class="t" style="text-align:left">District Leathers · Panel</span><span class="tag" style="color:#fff;border-color:#fff">Last 30 days ▾</span></div><div class="body">
     <div class="h2" style="font-size:15px;margin-bottom:10px">This month</div>
     <div class="kpis"><div class="kpi"><div class="l">Calculations</div><div class="n">212</div><div class="l">Web and showroom</div></div><div class="kpi"><div class="l">New contacts</div><div class="n">38</div><div class="l">Email and brand</div></div><div class="kpi"><div class="l">Purchases from the tool</div><div class="n">27</div><div class="l">9 took the spare hide</div></div><div class="kpi"><div class="l">Custom projects</div><div class="n">6</div><div class="l">Car, furniture, other</div></div><div class="kpi"><div class="l">Reviews with photo</div><div class="n">11</div><div class="l">From follow-up emails</div></div></div>
     <div class="panelgrid">
-      <div class="kpi"><div class="lbl">Most searched leathers</div><div class="barrow">Italian Nappa Lamb · Black<i style="width:100%"></i></div><div class="barrow">Italian Nappa Lamb · Cognac<i style="width:72%"></i></div><div class="barrow">Bambino Semi-Aniline Cow<i style="width:48%"></i></div><div class="barrow">Kid Skin Goat<i style="width:30%"></i></div><div class="muted" style="margin-top:6px">Most calculated: jacket, size M</div></div>
+      <div class="kpi"><div class="lbl">Most searched leathers</div><div class="barrow">Italian Nappa Lamb · Black<i style="width:100%"></i></div><div class="barrow">Italian Nappa Lamb · Cognac<i style="width:72%"></i></div><div class="barrow">Amour Cow<i style="width:48%"></i></div><div class="barrow">Bambino Cow · Standard<i style="width:30%"></i></div><div class="muted" style="margin-top:6px">Most calculated: jacket, size M</div></div>
       <div class="kpi"><div class="lbl">Who uses it</div><div class="kv" style="margin-top:0"><span>Designers</span><b>52%</b><span>Students</span><b>18%</b><span>Upholstery</span><b>12%</b><span>Brands</span><b>10%</b><span>Car interiors</span><b>6%</b><span>Hobby</span><b>2%</b></div></div>
-      <div class="kpi"><div class="lbl">Calculated but didn't buy</div><table class="t" style="font-size:11px"><tr><th>Brand</th><th>Type</th><th>Garment</th><th>Leather</th><th>When</th><th></th></tr><tr><td>Studio A</td><td>Designer</td><td>Jacket · M</td><td>Nappa · Black</td><td>2 days</td><td><button class="btn sm ghost" style="padding:4px 8px;min-height:0">Write</button></td></tr><tr><td>Brand B</td><td>Brand</td><td>Pants · S</td><td>Cow · Cognac</td><td>3 days</td><td><button class="btn sm ghost" style="padding:4px 8px;min-height:0">Write</button></td></tr><tr><td>Upholstery D</td><td>Car</td><td>Car seats</td><td>Semi-aniline · Tan</td><td>5 days</td><td><button class="btn sm ghost" style="padding:4px 8px;min-height:0">Write</button></td></tr></table></div>
+      <div class="kpi"><div class="lbl">Calculated but didn't buy</div><table class="t" style="font-size:11px"><tr><th>Brand</th><th>Type</th><th>Garment</th><th>Leather</th><th>When</th><th></th></tr><tr><td>Studio A</td><td>Designer</td><td>Jacket · M</td><td>Nappa · Black</td><td>2 days</td><td><button class="btn sm ghost" style="padding:4px 8px;min-height:0">Write</button></td></tr><tr><td>Brand B</td><td>Brand</td><td>Pants · S</td><td>Cow · Cognac</td><td>3 days</td><td><button class="btn sm ghost" style="padding:4px 8px;min-height:0">Write</button></td></tr><tr><td>Upholstery D</td><td>Car</td><td>Car seats</td><td>Bambino · Tan</td><td>5 days</td><td><button class="btn sm ghost" style="padding:4px 8px;min-height:0">Write</button></td></tr></table></div>
     </div><div class="muted" style="margin-top:8px">Example data. Customer data lives in Shopify; the panel only shows it. Export to CSV.</div></div></div>`;
 }
 
 /* ======================= INIT ======================= */
 const HIDE_SRC='{{IMG_HIDE}}';
+Object.keys(STYLES).forEach(k=>setStyle(k,STYLES[k][0][0]));
 renderFit();renderLeathers();goStep(1);
 $('idea').addEventListener('input',()=>{S.patternFilled=false;S.pattern=null;document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));renderLive();});
 document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>pickPattern(b.dataset.k)));
 $('idea').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')generate();});
 document.querySelectorAll('.steps li').forEach(li=>li.addEventListener('click',()=>{if(li.classList.contains('done'))goStep(+li.dataset.s);}));
 aiDot();
-(function(){const h=(location.hash||'').replace('#','');if(h==='setup'){go('fitting');openSetup();}else go(['product','fitting','calc','compare','cutmap','project','more','hides'].includes(h)?h:'fitting');})();
+(function(){const h=(location.hash||'').replace('#','');if(h==='setup'){go('fitting');openSetup();}else go(['product','fitting','calc','compare','cutmap','project','more','exotics','skin','place'].includes(h)?h:'fitting');})();
 </script>
 </body>
 </html>
