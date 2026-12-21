@@ -65,7 +65,8 @@ Carlos pidió una demo más simple (demasiadas opciones, tarjetas desalineadas) 
 - **Pantalla de carga para District** (`#upload`, enlace "District staff: add a skin" en la tienda de exóticos): foto con tarjeta de 10 × 10 cm → escala → contorno y medidas (del alfa de la foto de muestra) → tocar marcas → ficha → "Publish · stock 1" (la piel aparece en la tienda). La detección de la tarjeta es simulada.
 - **Reporte para District**: tabla en `#more` (días en stock, vistas, carritos, videos) con datos de ejemplo.
 - **Drape**: prueba animada de dos tiras sobre una forma (`Drape`), rigidez según grosor.
-- Sigue igual: 10 chaquetas dan 9 full + 1 quarter ($4,624.90), no 9 full + 1 half ($4,749.90) como el PDF; fotos de exóticos son una foto de referencia teñida.
+- 10 chaquetas: Carlos pidió igualar al PDF (21 dic). `cheapestMix` ya no mezcla cuartos con enteras o medias: un cuarto solo se vende solo, para piezas chicas. 292.6 sq ft → 9 full + 1 half = 304 sq ft, $4,749.90. La nota anterior de "9 full + 1 quarter" ya no aplica.
+- Las fotos de exóticos siguen siendo una foto de referencia teñida.
 
 ## Arquitectura decidida para Fase 1
 - NO es una web nueva ni rediseño. Se extiende su tema actual.

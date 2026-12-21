@@ -33,6 +33,7 @@ IMAGES = {
     'IMG_MMJHOOD': 'mm_jacket_hood_base.jpg', 'IMG_MMJHOOD_M': 'mm_jacket_hood_mask.png',     # male model, hood
     'IMG_MMPANTSB': 'mm_pants_b_base.jpg', 'IMG_MMPANTSB_M': 'mm_pants_b_mask.png',         # male model, pants from behind
     'IMG_EXOTIC': 'exotic_skin.png',   # reference exotic skin, tinted per skin until District's 1x1 photos are added
+    'IMG_WELCOME': 'welcome_leathers.jpg',   # District's own photo of hanging hides (from their site), for the entry screen
     'IMG_SAMPLE': 'sample_jacket.jpg',       # AI, customer-style photo of a cotton bomber (upload example)
     'IMG_SKETCH': 'sample_sketch.jpg',       # AI, pencil sketch of a bomber (upload example)
 }

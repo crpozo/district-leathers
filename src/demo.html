@@ -578,6 +578,19 @@ body.p-first .result3{margin-top:4px}
 .upform .lbl{margin:0 0 3px;font-size:9px}
 #drapeCv{width:100%;height:auto;display:block;background:#fafafa;border-radius:4px;margin-top:12px}
 .stafflink{display:block;margin-top:14px;font-size:11px;color:var(--ink-3)}
+/* entry screen: color and taller cards (21 Dec) */
+.welcome{max-width:1100px;margin:18px auto 30px}
+.whero{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;text-align:center}
+.whero img{width:100%;height:230px;object-fit:cover;border-radius:4px;display:block}
+.whero .h1{font-size:36px}
+.wcards{margin-top:22px}
+.wc{min-height:290px;padding:0 24px 26px;overflow:hidden;gap:12px}
+.wc .wband{display:block;height:10px;margin:0 -24px 22px}
+.wc svg{width:44px;height:44px}
+.wc b{font-size:17px;margin-top:8px}
+.wc span:not(.wband){font-size:15px;line-height:1.5}
+.wc i{font-size:12px;background:var(--ink);color:#fff;padding:12px 16px;text-align:center;border-radius:2px}
+@media(max-width:900px){.whero{grid-template-columns:1fr}.whero img{height:200px}.wc{min-height:250px}}
 </style>
 </head>
 <body>
@@ -627,7 +640,7 @@ body.p-first .result3{margin-top:4px}
   <div id="backHome"></div>
   <div id="flow">
   <div class="hero">
-    <div><h1 class="h1">Imagine it in our leather</h1><div class="muted" id="heroSub"></div></div>
+    <div><h1 class="h1">Imagine it in our leather</h1></div>
     <div id="whoPill"></div>
   </div>
   <ol class="steps" id="steps">
@@ -817,7 +830,7 @@ body.p-first .result3{margin-top:4px}
 </section>
 
 </main>
-<div class="pow"><span>Previews use District's own leather photos. Hide counts come from District's yield tables. A District specialist is always one tap away.</span><b>Powered by Sumak</b></div>
+<div style="height:90px"></div>
 
 <button class="chatfab" id="chatFab" onclick="Chat.open()" aria-label="Ask District"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask District</span></button>
 <div class="chattease" id="chatTease"></div>
@@ -962,7 +975,8 @@ function clearUpload(){S.upload=null;S.patRef=false;$('uplPrev').hidden=true;doc
 /* One rule everywhere: sq ft needed = pattern area × units × (1 + cutting waste + hide shape).
    Hides are counted at the smallest size District publishes. Cow: cheapest mix of full / half / quarter that covers it. */
 function cheapestMix(units,need){let best=null;const [f,h,q]=[units.find(u=>u[0]==='full'),units.find(u=>u[0]==='half'),units.find(u=>u[0]==='quarter')];
-  const maxF=Math.ceil(need/f[1]);for(let nf=0;nf<=maxF;nf++)for(let nh=0;nh<=(h?3:0);nh++)for(let nq=0;nq<=(q?3:0);nq++){const cov=nf*f[1]+(h?nh*h[1]:0)+(q?nq*q[1]:0);if(cov<need-1e-9)continue;const cost=nf*f[2]+(h?nh*h[2]:0)+(q?nq*q[2]:0),n=nf+nh+nq;
+  const maxF=Math.ceil(need/f[1]);for(let nf=0;nf<=maxF;nf++)for(let nh=0;nh<=(h?3:0);nh++)for(let nq=0;nq<=(q?3:0);nq++){if(nq&&(nf||nh||nq>1))continue; /* quarters are only sold alone, for small pieces: a mixed order tops up with a half (Martín, 18 Dec doc) */
+    const cov=nf*f[1]+(h?nh*h[1]:0)+(q?nq*q[1]:0);if(cov<need-1e-9)continue;const cost=nf*f[2]+(h?nh*h[2]:0)+(q?nq*q[2]:0),n=nf+nh+nq;
     if(!best||cost<best.cost-.5||(Math.abs(cost-best.cost)<=.5&&n<best.n))best={nf,nh,nq,cov,cost,n};}
   return best;}
 function mixText(m){const p=[];if(m.nf)p.push(`${m.nf} full`);if(m.nh)p.push(`${m.nh} half`);if(m.nq)p.push(`${m.nq} quarter`);return p.join(' + ');}
@@ -1201,9 +1215,9 @@ function startProject(){const G=GARMENTS[S.kind];const r=compute(S.kind,S.leathe
 
 /* ======================= WHO ARE YOU (segmentation) ======================= */
 const WHO={
-  first:{t:'First time with leather',d:'I have an idea and I want to see it. Keep it simple.',pts:['Our most popular leathers, in plain words','See your idea, get the number of hides and the price','Quick answers, or talk to our team'],sub:'Pick a leather, tell us what you want to make and see it. We tell you how many hides to buy.',ic:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'},
-  pro:{t:'I work with leather',d:'Designer, brand, workshop or upholsterer. Show me the technical side.',pts:['Thickness, drape, hide sizes, every line of the math','Upload a sketch or your own pattern (DXF / PDF)','Place your patterns on the hide'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/>'},
-  back:{t:"I've bought from District",d:'Repeat a past order in one tap, from the same dye lot.',pts:['Your past orders','Reorder with the same dye lot','Start something new with your settings'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/><path d="M12 8v4l3 2"/>'}};
+  first:{c:'#b3202a',t:'First time with leather',d:'I have an idea and I want to see it. Keep it simple.',pts:['Our most popular leathers, in plain words','See your idea, get the number of hides and the price','Quick answers, or talk to our team'],sub:'Pick a leather, tell us what you want to make and see it. We tell you how many hides to buy.',ic:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'},
+  pro:{c:'#1f7fa6',t:'I work with leather',d:'Designer, brand, workshop or upholsterer. Show me the technical side.',pts:['Thickness, drape, hide sizes, every line of the math','Upload a sketch or your own pattern (DXF / PDF)','Place your patterns on the hide'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/>'},
+  back:{c:'#a5672b',t:"I've bought from District",d:'Repeat a past order in one tap, from the same dye lot.',pts:['Your past orders','Reorder with the same dye lot','Start something new with your settings'],sub:'Pick a leather, describe the piece or upload your pattern, and get the hides for your size from the same lot.',ic:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/><path d="M12 8v4l3 2"/>'}};
 /* test customer for the returning-customer path */
 const ORDERS=[{when:'Oct 2026',leather:'bambino',color:0,what:'10 bomber jackets · M',lot:188,kind:'jacket',fit:'men',size:'M',units:10,same:true},
   {when:'Aug 2026',leather:'nappa',color:0,what:'4 jackets · Women S–M',lot:214,kind:'jacket',fit:'women',size:'M',units:4,same:false}];
@@ -1213,13 +1227,13 @@ function makeAgain(i){const o=ORDERS[i],L=LEATHERS[o.leather];const r=compute(o.
 function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)return;
   document.body.classList.remove('p-first','p-pro','p-back');if(S.persona)document.body.classList.add('p-'+S.persona);
   w.style.display=S.persona?'none':'';bh.style.display=S.persona==='back'&&!S.backStarted?'':'none';fl.style.display=S.persona&&!(S.persona==='back'&&!S.backStarted)?'':'none';
-  if(!S.persona)w.innerHTML=`<div class="welcome"><h1 class="h1">Imagine it in our leather</h1><div class="muted" style="font-size:14px">What brings you in? We show you only what you need.</div><div class="wcards">${Object.entries(WHO).map(([k,v])=>`<button class="wc" onclick="setWho('${k}')"><svg viewBox="0 0 24 24">${v.ic}</svg><b>${v.t}</b><span>${v.d}</span><i>Start ›</i></button>`).join('')}</div></div>`;
+  if(!S.persona)w.innerHTML=`<div class="welcome"><div class="whero"><div><h1 class="h1">Imagine it in our leather</h1><div class="muted" style="font-size:15px">What brings you in? We show you only what you need.</div></div><img src="{{IMG_WELCOME}}" alt="Hides in many colors"></div><div class="wcards">${Object.entries(WHO).map(([k,v])=>`<button class="wc" onclick="setWho('${k}')"><span class="wband" style="background:${v.c}"></span><svg viewBox="0 0 24 24">${v.ic}</svg><b>${v.t}</b><span>${v.d}</span><i>Start ›</i></button>`).join('')}</div></div>`;
   if(S.persona==='back'&&!S.backStarted)bh.innerHTML=`<div class="backhome"><div class="hero"><div><h1 class="h1" style="font-size:28px">Welcome back, Sofía</h1><div class="muted">Repeat a past order in one tap. We use the waste % and sizes you saved last time.</div></div><span class="pill">${WHO.back.t}<button onclick="setWho(null)">Change</button></span></div>
     <p class="lbl">Your orders</p>
     ${ORDERS.map((o,i)=>{const L=LEATHERS[o.leather],[cn,hex]=L.colors[o.color];const r=compute(o.kind,o.leather,o.fit,o.size,.25,null,{units:o.units});
       return `<div class="proj"><div class="th">${photo(o.fit==='men'?'mmjacketshirt':'mjacket',hex)}</div><div style="flex:1"><b>${o.when} · ${L.name} · ${cn}</b><div class="muted">${o.what} · Lot ${o.lot} · ${hidesText(r)} · ${money(r.total)}</div>${o.same?`<div class="small ok">✓ Same lot available: ${L.stock} hides</div>`:`<div class="small warn" style="color:#8a5a00">Lot sold out · new lot in stock</div>`}</div><span class="chips">${o.same?`<button class="chip on" id="again${i}" onclick="makeAgain(${i})">Make it again</button>`:`<button class="chip" onclick="this.textContent='Swatch requested';this.disabled=true;toast('We send a swatch of the new lot so you can compare the color')">Request a swatch to compare</button>`}</span></div>`;}).join('')}
     <div class="stepnav"><div class="muted">Need something else? <a href="#" onclick="Chat.open();return false">Quick answers</a>, or talk to our team.</div><button class="btn auto" onclick="S.backStarted=true;renderLeathers();goStep(1)">Start a new project ›</button></div></div>`;
-  if(S.persona){$('heroSub').textContent=WHO[S.persona].sub;$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
+  if(S.persona){$('whoPill').innerHTML=`<span class="pill">${WHO[S.persona].t}<button onclick="setWho(null)">Change</button></span>`;}}
 function setWho(k){S.persona=k;S.backStarted=false;if(k==='first'&&!['nappa','amour','bambino'].includes(S.leather)){S.leather='nappa';S.color=3;S.picked=false;}S.upload=null;S.patRef=false;S.variant='';S.tab='garment';const pv=$('uplPrev');if(pv)pv.hidden=true;document.querySelectorAll('.ut').forEach(b=>b.classList.remove('on'));renderLeathers();if(k)goStep(1);setStart('file',true);$('idea').value='';S.pattern=null;window.scrollTo({top:0});}
 
 /* ======================= CHANGE A DETAIL ======================= */
@@ -1306,7 +1320,7 @@ function renderCalc(){const L=LEATHERS[K.leather],[cn]=L.colors[K.color]||L.colo
       <tr><td>+ hide shape <span class="tag">editable</span></td><td>${ed('shape')}</td></tr>
       <tr class="hl"><td><b>Leather needed</b></td><td><b>${Math.round(areaTotal*10)/10} × ${(1+K.waste+K.shape).toFixed(2)} = ${Math.round(r.sq*10)/10} sq ft</b></td></tr>
       <tr><td>Hide size (District: ${L.units.map(u=>u[0]+' '+u[1]+(u[0]==='hide'?'–'+L.high:'')).join(', ')})</td><td>counted at ${L.units.map(u=>u[1]).join(' / ')}</td></tr>
-      <tr><td><b>${L.kind==='cow'?'Cheapest mix that covers it':'Hides that cover it'}</b></td><td><b>${L.kind==='cow'?mixText(r.mix):r.rec+' hides'}</b> = ${r.covered} sq ft</td></tr>
+      <tr><td><b>${L.kind==='cow'?'Cheapest mix of full and half hides':'Hides that cover it'}</b></td><td><b>${L.kind==='cow'?mixText(r.mix):r.rec+' hides'}</b> = ${r.covered} sq ft</td></tr>
       ${SPLIT.mm[K.leather]?`<tr><td><label style="cursor:pointer"><input type="checkbox" ${K.split?'checked':''} onchange="K.split=this.checked;renderCalc()" style="vertical-align:middle;margin-right:6px">Split to ${SPLIT.mm[K.leather]} mm at the 38th St workshop <span class="tag">sample price</span></label></td><td>${K.split?'+ '+r.rec+' × '+money(SPLIT.price):'optional'}</td></tr>`:''}
       <tr><td>Price</td><td>${money(r.total+(K.split&&SPLIT.mm[K.leather]?r.rec*SPLIT.price:0))}${allFull&&allFull-r.total>1?` <span class="ok">(${Math.ceil(r.sq/L.low-1e-9)} full = ${money(allFull)})</span>`:r.disc?` <span class="ok">(${Math.round(r.disc*100)}% off)</span>`:''}</td></tr></table>
     ${short?`<div class="nudge" style="margin-top:10px">Lot ${L.lot} has <b>${L.stock}</b> ${L.kind==='cow'?'full hides':'hides'} left. The other ${r.fullCount-L.stock}${L.kind==='cow'?' full':''}${r.mix&&r.mix.nh?' + '+r.mix.nh+' half':''} come from a newer lot. <a href="#" onclick="toast('We send a swatch of the new lot so you can compare the color');return false">Request a swatch of the new lot</a></div>`:`<div class="small ok" style="margin-top:8px">✓ Same lot ${L.lot} · ${L.stock} left</div>`}
