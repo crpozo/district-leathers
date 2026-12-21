@@ -68,6 +68,13 @@ Carlos pidió una demo más simple (demasiadas opciones, tarjetas desalineadas) 
 - 10 chaquetas: Carlos pidió igualar al PDF (21 dic). `cheapestMix` ya no mezcla cuartos con enteras o medias: un cuarto solo se vende solo, para piezas chicas. 292.6 sq ft → 9 full + 1 half = 304 sq ft, $4,749.90. La nota anterior de "9 full + 1 quarter" ya no aplica.
 - Las fotos de exóticos siguen siendo una foto de referencia teñida.
 
+## Portada, un viewport y teléfono (21 dic 2026, tarde)
+- **Portada**: banner con foto propia de rollos de cuero (`src/img/welcome_leathers.jpg`, generada con Higgsfield; no usar la foto de la web de District) con el título encima, y debajo las tres tarjetas. Cabe en un viewport sin scroll: `.welcome` mide `100dvh - --top` (`fitTop` mide dónde empieza). En teléfono las tarjetas son filas (ícono, texto, flecha). En la portada no hay botón de chat ni pie (`body.p-none`).
+- Quitados a pedido de Carlos: subtítulo del hero, pie "Powered by Sumak". Favicon LD en línea (redibujado, no el archivo de District).
+- **Paso 1 principiante**: cabe en un viewport en escritorio e iPad (la foto se achica con `max-height`); en teléfono las tarjetas son horizontales y la tercera necesita un poco de scroll. Color por defecto ya no es negro: `def` en `LEATHERS` (Nappa Cognac, Amour Navy) y la tarjeta de exóticos usa la piel burgundy.
+- **Paso 2**: caja "Closest pattern" con etiqueta y chips, luego Fit and size en una línea, y al final la barra "You need" (`#liveRes`, contiene `#liveCalc`).
+- **Teléfono**: probado a 390 px sin desborde horizontal en todas las pantallas. Los tooltips usan `display:none` hasta hover/focus (antes ensanchaban la página). La tabla profesional muestra los colores en pantallas chicas (antes quedaban ocultos bajo 900 px).
+
 ## Arquitectura decidida para Fase 1
 - NO es una web nueva ni rediseño. Se extiende su tema actual.
 - UI: modificar el tema de Shopify (duplicar el tema, trabajar en la copia; secciones Liquid + JS). Bloque de app en la página de producto debajo de "Buy more, save more!"; galería "Made with this leather"; pantallas de la herramienta.

@@ -141,7 +141,7 @@ body:not(.p-first) .ut{border-style:solid;min-height:96px}
 .lrow .nm span{color:var(--ink-3);font-size:11px}
 .lrow .swatches{gap:5px}.lrow .sw{width:26px;height:26px}
 .lrow .pr2 b{display:block;font-size:13px}
-@media (max-width:900px){.lrow{grid-template-columns:56px 1fr 1fr 1fr}.lrow.head{display:none}.lrow>*:nth-child(n+5):not(.swatches){display:none}.lrow .swatches{grid-column:1/-1}}
+@media (max-width:900px){.lrow{grid-template-columns:56px 1fr 1fr 1fr}.lrow.head{display:none}.lrow>*:nth-child(n+5):not(:last-child){display:none}.lrow>*:last-child:not([style]){grid-column:2/-1}.lrow .sw{width:30px;height:30px}}
 .spec3{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:4px;margin-top:12px;background:#fff}
 .spec3>div{padding:9px 10px;border-right:1px solid var(--line);font-size:12px;min-width:0}
 .spec3>div:last-child{border-right:0}
@@ -370,7 +370,7 @@ table.math .tag{background:#fbe6c8;border-color:#fbe6c8;color:#7a4b00;margin-lef
 .steps li.done b{background:var(--ink);color:#fff;border-color:var(--ink)}
 .steps li.done b::before{content:"✓";font-size:11px}
 .steps li.done b span{display:none}
-@media (max-width:620px){.steps li span{display:none}.steps li{padding:10px 6px 10px 0;gap:6px}}
+@media (max-width:620px){.steps li>span{display:none}.steps li{padding:10px 6px 10px 0;gap:6px}}
 .step{display:none}.step.on{display:block}
 .stepnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;margin:6px 0 26px;align-items:start}
@@ -532,8 +532,8 @@ table.math .tag{background:#fbe6c8;border-color:#fbe6c8;color:#7a4b00;margin-lef
 }
 /* ===== simplification pass (21 Dec) ===== */
 .tip{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid #999;color:#666;font-size:10px;font-weight:600;font-style:normal;line-height:1;cursor:help;vertical-align:middle;margin-left:4px;text-transform:none;letter-spacing:0;background:#fff;flex:none}
-.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:230px;background:#1c1c1c;color:#fff;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:4px;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .12s;z-index:60}
-.tip:hover::after,.tip:focus::after{opacity:1}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:230px;background:#1c1c1c;color:#fff;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:4px;text-align:left;white-space:normal;display:none;pointer-events:none;z-index:60}
+.tip:hover::after,.tip:focus::after{display:block}
 .tip:focus{outline:none;border-color:#111;color:#111}
 .tip.r::after{left:auto;right:-6px;transform:none}
 .tip.l::after{left:-6px;transform:none}
@@ -591,7 +591,73 @@ body.p-first .result3{margin-top:4px}
 .wc b{font-size:17px;margin-top:8px}
 .wc span:not(.wband){font-size:15px;line-height:1.5}
 .wc i{font-size:12px;background:var(--ink);color:#fff;padding:12px 16px;text-align:center;border-radius:2px}
-@media(max-width:900px){.whero{grid-template-columns:1fr}.whero img{height:200px}.wc{min-height:250px}}
+/* entry and step 1 in one viewport, clearer step 2, phone layout (21 Dec, round 3) */
+body.p-none:has(.screen[data-screen="fitting"].on) .endpad,body.p-none:has(.screen[data-screen="fitting"].on) .chatfab{display:none}
+body.p-none:has(.screen[data-screen="fitting"].on) .wrap{padding-top:14px;padding-bottom:0}
+.welcome{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px;height:calc(100dvh - var(--top,154px) - 14px);min-height:400px;text-align:left}
+.whero{position:relative;display:block;flex:1;min-height:100px;border-radius:6px;overflow:hidden;background:#2a2622}
+.whero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.whero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.74),rgba(0,0,0,.4) 50%,rgba(0,0,0,0) 85%)}
+.whero>div{position:absolute;z-index:1;left:32px;right:32px;bottom:26px;color:#fff;text-align:left}
+.whero .h1{font-size:clamp(24px,5vh,40px);color:#fff;margin:0 0 6px}
+.whero .muted{color:#f2f2f2!important}
+.wcards{margin-top:0;gap:14px}
+.wc{min-height:0;padding:0 22px 20px;gap:8px}
+.wc .wband{height:8px;margin:0 -22px 14px}
+.wc svg{width:36px;height:36px}
+.wc b{font-size:16px;margin-top:4px}
+.wc span:not(.wband){font-size:14px;line-height:1.45;margin-bottom:12px}
+@media(max-height:640px) and (min-width:761px){.wc svg{width:28px;height:28px}.wc .wband{margin-bottom:10px}.wc span:not(.wband){font-size:13px;margin-bottom:8px}.wc i{padding:9px 14px}}
+@media(max-width:760px){
+  .welcome{gap:10px;min-height:0;height:calc(100dvh - var(--top,110px) - 12px)}
+  .whero>div{left:16px;right:16px;bottom:14px}
+  .whero::after{background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 80%)}
+  .wcards{grid-template-columns:1fr;gap:10px}
+  .wc{display:grid;grid-template-columns:34px 1fr 18px;column-gap:12px;row-gap:2px;align-items:center;padding:13px 12px 13px 20px;position:relative}
+  .wc .wband{position:absolute;left:0;top:0;bottom:0;width:6px;height:auto;margin:0}
+  .wc svg{grid-row:1/3;width:30px;height:30px}
+  .wc b{grid-column:2;margin:0;font-size:14px}
+  .wc span:not(.wband){grid-column:2;font-size:13px;margin:0;line-height:1.35}
+  .wc i{grid-column:3;grid-row:1/3;background:none;color:var(--ink);padding:0;font-size:0;margin:0}
+  .wc i::after{content:"›";font-size:26px;font-weight:400}
+}
+@media(min-width:761px){
+  body.p-first .step[data-step="1"] .cards.three .lc .img{aspect-ratio:1/1;max-height:max(120px,calc(100dvh - 622px))}
+html,body{overflow-x:clip}
+  .cards.three .lc{min-width:0}
+  body.p-first .step[data-step="1"] .cards.three{margin-bottom:0}
+}
+@media(min-width:761px){body.p-first:has(.step[data-step="1"].on) .endpad{display:none}}
+@media(max-width:760px){#flow>.hero .h1{display:none}#flow>.hero{margin-bottom:6px}.tip::after{max-width:180px}}
+@media(max-width:760px){
+  .cards.three{gap:10px;margin-bottom:8px}
+  .cards.three .lc{display:grid;grid-template-columns:104px 1fr;column-gap:12px;text-align:left;padding:10px;align-content:start}
+  .cards.three .lc .img{grid-row:1/span 6;aspect-ratio:auto;height:100%;min-height:118px}
+  .cards.three .lc>*:not(.img){grid-column:2}
+  .cards.three .lc .name{min-height:0;margin:0 0 2px;font-size:14px}
+  .cards.three .lc .pr{margin:0 0 4px;font-size:13px}
+  .lc .plain2{min-height:0;font-size:12px;margin-bottom:6px}
+  .cards.three .lc .swatches{justify-content:flex-start;margin:0 0 6px;min-height:0}
+  .lc .cn{display:none}
+  .cards.three .lc .lcgo{min-height:38px;padding:8px 10px;width:100%}
+  .lbadge{font-size:8px;padding:3px 5px;letter-spacing:.08em}
+  .hero .h1{font-size:19px}
+}
+.live{align-items:flex-start;padding:14px;gap:14px}
+.live .ic{width:56px;height:56px}
+.live .plbl{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.live .stylechips{display:flex;flex-wrap:wrap;gap:8px}
+body.p-first .fitrow{grid-template-columns:1fr}
+#fitrow>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+#fitrow>div:first-child .lbl{width:100%;margin:0}
+#cFit{margin-bottom:0!important}
+.liveres{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:4px;font-size:14px}
+.liveres[hidden]{display:none}
+.liveres .lbl{margin:0 0 2px}
+.liveres b{font-size:17px;font-weight:600}
+@media(max-width:620px){.backhome .proj{flex-wrap:wrap}.backhome .proj>.chips{width:100%}}
+@media(max-width:760px){.live .ic{width:44px;height:44px}.liveres b{font-size:15px}.chip{padding:8px 10px}}
+
 </style>
 </head>
 <body>
@@ -700,6 +766,7 @@ body.p-first .result3{margin-top:4px}
         <div><p class="lbl">Fit and size</p><div class="chips" id="cFit" style="margin-bottom:8px"></div><div class="chips" id="cSize"></div></div>
         <div class="pro-only"><p class="lbl">Your workshop's waste</p><div class="chips" id="cWaste"></div><div class="muted" style="margin-top:6px">Most garment workshops run 20–30%.</div></div>
       </div>
+      <div class="liveres" id="liveRes" hidden></div>
       <div class="stepnav"><button class="btn ghost auto" style="min-width:0" onclick="goStep(1)">‹ Back</button><button class="btn auto" onclick="generate()">See it in this leather ›</button></div>
     </div>
   </div>
@@ -831,7 +898,7 @@ body.p-first .result3{margin-top:4px}
 </section>
 
 </main>
-<div style="height:90px"></div>
+<div class="endpad" style="height:90px"></div>
 
 <button class="chatfab" id="chatFab" onclick="Chat.open()" aria-label="Ask District"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask District</span></button>
 <div class="chattease" id="chatTease"></div>
@@ -863,10 +930,10 @@ body.p-first .result3{margin-top:4px}
    (corrections doc, 18 Dec 2026). Lots, stock, colors, drape ratings and usable length are sample data until District confirms them.
    units = what District sells, counted at the SMALLEST published size so the customer never comes up short. */
 const LEATHERS={
-  nappa:{key:'nappa',badge:'Most popular',plain:'Soft and thin, like a glove. The easiest one to start with.',name:'Italian Nappa Lamb',short:'Nappa Lamb',price:64.99,unit:'per hide',thick:'0.8 mm · 1.5 oz',mm:.8,drape:5,stretch:'Slight',low:6,high:9,kind:'lamb',lot:214,stock:14,useful:90,wsq:.045,reviews:122,tag:'Supple | Smooth | Buttery',best:'Jackets, pants, trim, lining',uses:'Apparel, jackets, pants, trim, lining',
+  nappa:{key:'nappa',def:3,badge:'Most popular',plain:'Soft and thin, like a glove. The easiest one to start with.',name:'Italian Nappa Lamb',short:'Nappa Lamb',price:64.99,unit:'per hide',thick:'0.8 mm · 1.5 oz',mm:.8,drape:5,stretch:'Slight',low:6,high:9,kind:'lamb',lot:214,stock:14,useful:90,wsq:.045,reviews:122,tag:'Supple | Smooth | Buttery',best:'Jackets, pants, trim, lining',uses:'Apparel, jackets, pants, trim, lining',
     units:[['hide',6,64.99]],
     colors:[['Black','#1b1b1d'],['Off White','#e6e1d6'],['Navy','#1f2b45'],['Cognac','#8b4a22'],['Camel','#b48b57'],['Burgundy','#5e1e2a'],['Forest','#214032'],['Grey','#6f7075'],['Blush','#c89aa0'],['Red','#9b1c22']]},
-  amour:{key:'amour',badge:'Commercial',plain:'One big hide instead of many small ones.',name:'Amour Cow',short:'Amour Cow',price:529.99,unit:'full hide',thick:'Thickness to confirm',mm:null,drape:4,stretch:'Slight',low:38,high:45,kind:'cow',lot:305,stock:8,useful:215,wsq:null,tag:'Lightweight | Apparel | Full hides',best:'Lightweight apparel',uses:'Lightweight apparel',
+  amour:{key:'amour',def:3,badge:'Commercial',plain:'One big hide instead of many small ones.',name:'Amour Cow',short:'Amour Cow',price:529.99,unit:'full hide',thick:'Thickness to confirm',mm:null,drape:4,stretch:'Slight',low:38,high:45,kind:'cow',lot:305,stock:8,useful:215,wsq:null,tag:'Lightweight | Apparel | Full hides',best:'Lightweight apparel',uses:'Lightweight apparel',
     units:[['full',38,529.99]],
     colors:[['Black','#1b1b1d'],['Dark Brown','#452718'],['Cognac','#8b4a22'],['Navy','#1f2b45']]},
   bambino:{key:'bambino',plain:'Firm, keeps its shape. Sold as full, half or quarter hides.',name:'Bambino Cow · Lightweight',short:'Bambino Cow',price:499.99,unit:'full hide',thick:'1.2 mm · 2–3 oz',mm:1.2,drape:2,stretch:'None',low:32,high:40,kind:'cow',lot:188,stock:6,useful:210,wsq:.067,tag:'Smooth | Semi-aniline | Firm',best:'Firm bags, belts, straps, footwear',uses:'Firm bags, belts, straps, footwear',
@@ -1073,11 +1140,11 @@ function renderLeathers(){
   if(S.picked){ps.innerHTML=`Selected: <b>${L0.name} · ${L0.colors[S.color][0]}</b> · ${money(L0.price)} ${L0.unit}`;pg.hidden=false;pg.textContent=`Continue with ${L0.colors[S.color][0]} ›`;}else{ps.textContent=S.persona==='first'?'Tap the color you like. You can change it later.':'Tap a color to see it on the hide.';pg.hidden=true;}
   const pro=S.persona&&S.persona!=='first';el.className='cards'+(pro?' ltable':' three');
   const exoFrom=Math.min(...EXO.map(x=>x.price));
-  if(pro){el.innerHTML=`<div class="lrow head"><span></span><span>Leather</span><span>Thickness</span><span>Drape${tip('How it falls. 5 = fluid like fabric, 1 = holds its shape.','d')}</span><span>Stretch</span><span>Hide size${tip('Range District publishes. We always count the smallest.','d')}</span><span>Usable length${tip('Longest piece you can cut without a seam. Approx.','d')}</span><span>Lot · stock${tip('Hides dyed together. Same lot = same color.','d')}</span><span>Colors</span></div>`+Object.values(LEATHERS).map(L=>{const sel=S.picked&&L.key===S.leather,ci=sel?S.color:0;
+  if(pro){el.innerHTML=`<div class="lrow head"><span></span><span>Leather</span><span>Thickness</span><span>Drape${tip('How it falls. 5 = fluid like fabric, 1 = holds its shape.','d')}</span><span>Stretch</span><span>Hide size${tip('Range District publishes. We always count the smallest.','d')}</span><span>Usable length${tip('Longest piece you can cut without a seam. Approx.','d')}</span><span>Lot · stock${tip('Hides dyed together. Same lot = same color.','d')}</span><span>Colors</span></div>`+Object.values(LEATHERS).map(L=>{const sel=S.picked&&L.key===S.leather,ci=sel?S.color:(L.def||0);
       return `<div class="lrow${sel?' sel':''}" data-k="${L.key}"><div class="th" onclick="pickLeather('${L.key}',${ci})">${photo('hide',L.colors[ci][1])}</div><div class="nm"><b>${L.name}</b><span>${L.best}</span><div class="pr2"><b>${money(L.price)} <span style="font-weight:400;color:var(--ink-3)">${L.unit}</span></b></div></div><div>${L.thick.replace(' · ','<br>')}</div><div>${dots(L.drape).replace('margin-left:6px','')}<br>${L.drape}/5 ${drapeWord(L.drape)}</div><div>${L.stretch}</div><div>${L.low}–${L.high} sq ft${L.units.length>1?'<br><span class="muted">'+L.units.slice(1).map(u=>u[0]+' '+u[1]).join(' · ')+'</span>':''}</div><div>≈ ${L.useful} cm</div><div>Lot ${L.lot}<br><span class="${L.stock<=5?'warn':'ok'}" style="font-weight:400">${L.stock} in stock</span></div><div><div class="swatches">${L.colors.map(([n,h],i)=>`<button class="sw${sel&&i===S.color?' on':''}" title="${n}" aria-label="${L.name} · ${n}" onclick="pickLeather('${L.key}',${i})">${photo('hide',h)}</button>`).join('')}</div><div class="muted" style="margin-top:3px;min-height:14px">${sel?L.colors[ci][0]:''}</div></div></div>`;}).join('')
       +`<div class="lrow exorow"><div class="th" onclick="go('exotics')">${exoPhoto(EXO[0])}</div><div class="nm"><b>Alligator · Crocodile · Caiman</b><span>Exotics &amp; high-end. One-of-a-kind skins, each with its own photo.</span><div class="pr2"><b>from ${money(exoFrom)}</b></div></div><div style="grid-column:3/-1;text-align:right"><button class="btn sm" onclick="go('exotics')">See every skin →</button></div></div>`;return;}
   ['nappa','amour'].forEach(k=>{const L=LEATHERS[k];
-    const sel=S.picked&&L.key===S.leather;const ci=sel?S.color:0;const open=S.moreSw===k||ci>4||L.colors.length<=6;
+    const sel=S.picked&&L.key===S.leather;const ci=sel?S.color:(L.def||0);const open=S.moreSw===k||ci>4||L.colors.length<=6;
     const g=document.createElement('div');g.className='lc'+(sel?' sel':'');
     g.innerHTML=`<div class="img">${photo('hide',L.colors[ci][1])}<span class="lbadge">${L.badge}</span></div><div class="name">${L.name}</div><div class="pr">${money(L.price)} ${L.unit}${tip(`One ${L.kind==='cow'?'full hide':'hide'} is ${L.low}–${L.high} sq ft. Best for: ${L.best.toLowerCase()}.`)}</div><div class="plain2">${L.plain}</div><div class="swatches"></div><div class="cn">${L.colors[ci][0]}</div><button class="btn lcgo">Continue ›</button>`;
     g.querySelector('.img').onclick=()=>pickLeather(L.key,ci);
@@ -1086,7 +1153,7 @@ function renderLeathers(){
     L.colors.forEach(([n,h],i)=>{if(!open&&i>4)return;const b=document.createElement('button');b.className='sw'+(i===ci?' on':'');b.title=L.name+' · '+n;b.setAttribute('aria-label',b.title);b.innerHTML=photo('hide',h);b.onclick=()=>pickLeather(L.key,i);w.appendChild(b);});
     if(!open){const m=document.createElement('button');m.className='more';m.textContent='+'+(L.colors.length-5);m.setAttribute('aria-label','More colors');m.onclick=()=>{S.moreSw=k;renderLeathers();};w.appendChild(m);}
     el.appendChild(g);});
-  const x=document.createElement('div');x.className='lc exo';x.innerHTML=`<div class="img" onclick="go('exotics')">${exoPhoto(EXO[0])}<span class="lbadge dark">Exotics &amp; high-end</span></div><div class="name">Alligator · Crocodile · Caiman</div><div class="pr">from ${money(exoFrom)} per skin${tip('Best for: high-end bags, small goods, accents.')}</div><div class="plain2">One-of-a-kind skins. You see each one and pick the exact skin.</div><button class="btn lcgo" onclick="go('exotics')">See every skin →</button>`;el.appendChild(x);
+  const x=document.createElement('div');x.className='lc exo';x.innerHTML=`<div class="img" onclick="go('exotics')">${exoPhoto(EXO[2])}<span class="lbadge dark">Exotics &amp; high-end</span></div><div class="name">Alligator · Crocodile · Caiman</div><div class="pr">from ${money(exoFrom)} per skin${tip('Best for: high-end bags, small goods, accents.')}</div><div class="plain2">One-of-a-kind skins. You see each one and pick the exact skin.</div><button class="btn lcgo" onclick="go('exotics')">See every skin →</button>`;el.appendChild(x);
   const all=document.createElement('div');all.className='allleathers';all.innerHTML=`<a href="#" onclick="toast('Opens District\'s full catalog');return false">See all leathers</a>`;el.appendChild(all);
 }
 function setStart(t,keep){S.start=t;const w=document.querySelector('.ideaWrap');if(w)w.dataset.start=t;document.querySelectorAll('#startTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
@@ -1103,15 +1170,15 @@ function detectKind(){const t=$('idea').value.toLowerCase();if(S.pattern&&S.patt
   if(/corvette|seat|car |car$|interior|upholster|bucket|mustang|porsche/.test(t))return 'seats';
   if(/pant|trouser|jean|legging/.test(t))return 'pants';
   return 'jacket';}
-function renderLive(){const t=$('idea').value.trim();const el=$('live');const fr=$('fitrow');
+function renderLive(){const t=$('idea').value.trim();const el=$('live');const fr=$('fitrow');const lr=$('liveRes');lr.hidden=true;lr.innerHTML='';
   if(!t){el.innerHTML=S.persona==='first'?'<span class="muted">Write it in your own words or tap an example above.</span>':S.start==='file'?'<span class="muted">Choose the file type. You can use our sample or a file from this iPad.</span>':S.start==='base'?'<span class="muted">Pick a base pattern. You set the fit and size next.</span>':'<span class="muted">Describe the piece or pick an example. We show the District base patterns that match.</span>';fr.style.display='none';return;}
   const k=detectKind();const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];const G=GARMENTS[k];const P0=S.upload&&S.upload.type==='pattern'?S.upload.pattern:null;
   const cur=(S.style&&S.style[k])||(STYLES[k]?STYLES[k][0][0]:'');
   const base=G.type==='upholstery'?`Closest base: <b>${G.label}</b> · estimated from District's upholstery table. <span class="muted">Finishes with a request to a District expert.</span>`
     :P0?`From your pattern: <b>${P0.pieces.reduce((n,p)=>n+p[2],0)} pieces · ${P0.area} sq ft · longest piece ${P0.longest} cm</b>. The count uses your exact pieces.`
-    :`${S.upload?`From your ${S.upload.type}: <b>${k==='pants'?'pants':'jacket'}</b>. `:''}<span class="pro-only">Pick the base pattern closest to your idea:</span><span class="first-only">Closest pattern${tip('District base patterns set how much leather the piece needs. Pick the one closest to your idea.','l')}</span> <span class="chips stylechips">${STYLES[k].map(s=>`<button class="chip${s[0]===cur?' on':''}" onclick="pickStyle('${k}','${s[0]}')">${s[1]}</button>`).join('')}</span>`;
+    :`${S.upload?`From your ${S.upload.type}: <b>${k==='pants'?'pants':'jacket'}</b>. `:''}<span class="pro-only plbl">Base pattern closest to your idea</span><span class="first-only plbl">Closest pattern${tip('District base patterns set how much leather the piece needs. Pick the one closest to your idea.','l')}</span> <span class="chips stylechips">${STYLES[k].map(s=>`<button class="chip${s[0]===cur?' on':''}" onclick="pickStyle('${k}','${s[0]}')">${s[1]}</button>`).join('')}</span>`;
   el.innerHTML=`<span class="ic">${photo(imgFor(k,S.leather),hex)}</span><span>${base}</span>`;
-  if(G.type==='garment'){const r0=compute(k,S.leather,S.fit,S.size,S.waste,P0);el.querySelector(':scope>span:last-child').insertAdjacentHTML('beforeend',`<span id="liveCalc" class="calcchip">${P0?'Your pattern':`${S.fit==='women'?'Women':'Men'} ${S.size}`}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span> → needs <b>${r0.need} sq ft · ${hidesText(r0)}</b></span>`);}
+  if(G.type==='garment'){const r0=compute(k,S.leather,S.fit,S.size,S.waste,P0);const sn=(STYLES[k].find(x=>x[0]===cur)||[])[1];lr.hidden=false;lr.innerHTML=`<div><p class="lbl">You need</p><span>${P0?'Your pattern':`${S.fit==='women'?'Women':'Men'} ${S.size}${sn?' · '+sn:''}`}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span></span></div><b id="liveCalc">approx. ${r0.need} sq ft · ${hidesText(r0)}</b>`;}
   fr.style.display=G.type==='upholstery'?'none':'grid';const sz=$('cSize');if(sz)sz.parentElement.style.display=P0?'none':'';}
 function updateSum(){const L=LEATHERS[S.leather],[cn,hex]=L.colors[S.color];
   $('sumbar').innerHTML=`<span class="sw on">${photo('hide',hex)}</span><b>${L.name} · ${cn}</b><span class="sep">|</span><span>${S.kind?GARMENTS[S.kind].label:''}</span>${S.kind&&GARMENTS[S.kind].type==='garment'?`<span class="sep">|</span><span>${S.fit==='women'?'Women':'Men'} ${S.size}<span class="pro-only"> · ${Math.round(S.waste*100)}% waste</span></span>`:''}`;}
@@ -1225,10 +1292,13 @@ const ORDERS=[{when:'Oct 2026',leather:'bambino',color:0,what:'10 bomber jackets
 function makeAgain(i){const o=ORDERS[i],L=LEATHERS[o.leather];const r=compute(o.kind,o.leather,o.fit,o.size,.25,null,{units:o.units});
   addCart(r.rec,`${L.short} · ${L.colors[o.color][0]} · Lot ${o.lot} · ${hidesText(r)} (reorder)`,r.total);
   const b=document.getElementById('again'+i);if(b){b.textContent='Added · same lot '+o.lot;b.disabled=true;}}
+function fitTop(){const w=document.querySelector('.welcome');if(w)document.documentElement.style.setProperty('--top',Math.round(w.getBoundingClientRect().top+scrollY)+'px');}
+addEventListener('resize',fitTop);addEventListener('load',fitTop);
 function renderWho(){const w=$('welcome'),bh=$('backHome'),fl=$('flow');if(!w)return;
-  document.body.classList.remove('p-first','p-pro','p-back');if(S.persona)document.body.classList.add('p-'+S.persona);
+  document.body.classList.remove('p-first','p-pro','p-back');document.body.classList.toggle('p-none',!S.persona);if(S.persona)document.body.classList.add('p-'+S.persona);
   w.style.display=S.persona?'none':'';bh.style.display=S.persona==='back'&&!S.backStarted?'':'none';fl.style.display=S.persona&&!(S.persona==='back'&&!S.backStarted)?'':'none';
-  if(!S.persona)w.innerHTML=`<div class="welcome"><div class="whero"><div><h1 class="h1">Imagine it in our leather</h1><div class="muted" style="font-size:15px">What brings you in? We show you only what you need.</div></div><img src="{{IMG_WELCOME}}" alt="Hides in many colors"></div><div class="wcards">${Object.entries(WHO).map(([k,v])=>`<button class="wc" onclick="setWho('${k}')"><span class="wband" style="background:${v.c}"></span><svg viewBox="0 0 24 24">${v.ic}</svg><b>${v.t}</b><span>${v.d}</span><i>Start ›</i></button>`).join('')}</div></div>`;
+  if(!S.persona)w.innerHTML=`<div class="welcome"><div class="whero"><img src="{{IMG_WELCOME}}" alt="Rolled hides in many colors"><div><h1 class="h1">Imagine it in our leather</h1><div class="muted" style="font-size:15px">What brings you in? We show you only what you need.</div></div></div><div class="wcards">${Object.entries(WHO).map(([k,v])=>`<button class="wc" onclick="setWho('${k}')"><span class="wband" style="background:${v.c}"></span><svg viewBox="0 0 24 24">${v.ic}</svg><b>${v.t}</b><span>${v.d}</span><i>Start ›</i></button>`).join('')}</div></div>`;
+  fitTop();
   if(S.persona==='back'&&!S.backStarted)bh.innerHTML=`<div class="backhome"><div class="hero"><div><h1 class="h1" style="font-size:28px">Welcome back, Sofía</h1><div class="muted">Repeat a past order in one tap. We use the waste % and sizes you saved last time.</div></div><span class="pill">${WHO.back.t}<button onclick="setWho(null)">Change</button></span></div>
     <p class="lbl">Your orders</p>
     ${ORDERS.map((o,i)=>{const L=LEATHERS[o.leather],[cn,hex]=L.colors[o.color];const r=compute(o.kind,o.leather,o.fit,o.size,.25,null,{units:o.units});
