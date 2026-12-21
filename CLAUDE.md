@@ -74,6 +74,7 @@ Carlos pidió una demo más simple (demasiadas opciones, tarjetas desalineadas) 
 - **Paso 1 principiante**: cabe en un viewport en escritorio e iPad (la foto se achica con `max-height`); en teléfono las tarjetas son horizontales y la tercera necesita un poco de scroll. Color por defecto ya no es negro: `def` en `LEATHERS` (Nappa Cognac, Amour Navy) y la tarjeta de exóticos usa la piel burgundy.
 - **Paso 2**: caja "Closest pattern" con etiqueta y chips, luego Fit and size en una línea, y al final la barra "You need" (`#liveRes`, contiene `#liveCalc`).
 - **Teléfono**: probado a 390 px sin desborde horizontal en todas las pantallas. Los tooltips usan `display:none` hasta hover/focus (antes ensanchaban la página). La tabla profesional muestra los colores en pantallas chicas (antes quedaban ocultos bajo 900 px).
+- (Noche) Foto de portada: ahora es la que mandó Carlos (taller con rollos de cuero), no la generada. Quitada la barra amarilla de anuncio. Filtros de exóticos en una sola barra (`.xbar`: Type / Belly / Sort). **Carrito**: panel lateral (`openCart`, `renderCart`, `S.items`) con artículos, quitar, subtotal, envío gratis y Check out; se abre al añadir y al tocar el ícono. **Video de piel** (`Vid`): reproductor de 30 s que recorre la foto de la piel (paneo y zoom), marcado "Sample video"; no es un video filmado.
 
 ## Arquitectura decidida para Fase 1
 - NO es una web nueva ni rediseño. Se extiende su tema actual.

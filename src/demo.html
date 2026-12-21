@@ -622,7 +622,7 @@ body.p-none:has(.screen[data-screen="fitting"].on) .wrap{padding-top:14px;paddin
   .wc i::after{content:"›";font-size:26px;font-weight:400}
 }
 @media(min-width:761px){
-  body.p-first .step[data-step="1"] .cards.three .lc .img{aspect-ratio:1/1;max-height:max(120px,calc(100dvh - 622px))}
+  body.p-first .step[data-step="1"] .cards.three .lc .img{aspect-ratio:1/1;max-height:max(120px,calc(100dvh - 574px))}
 html,body{overflow-x:clip}
   .cards.three .lc{min-width:0}
   body.p-first .step[data-step="1"] .cards.three{margin-bottom:0}
@@ -658,15 +658,55 @@ body.p-first .fitrow{grid-template-columns:1fr}
 @media(max-width:620px){.backhome .proj{flex-wrap:wrap}.backhome .proj>.chips{width:100%}}
 @media(max-width:760px){.live .ic{width:44px;height:44px}.liveres b{font-size:15px}.chip{padding:8px 10px}}
 
+/* exotics: one compact filter bar */
+.xbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.xbar .h2{margin:0 auto 0 0}
+.xg{display:flex;align-items:center;gap:8px}
+.xg>span{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.xg .chips{flex-wrap:nowrap;gap:0}
+.xg .chip{min-height:32px;padding:6px 10px;border-width:1px;margin-left:-1px;border-radius:0;white-space:nowrap}
+.xg .chip:first-child{margin-left:0;border-radius:3px 0 0 3px}.xg .chip:last-child{border-radius:0 3px 3px 0}
+.whero img{object-position:22% 72%}
+@media(max-width:760px){.xbar .h2{width:100%}.xg{width:100%}.xg>span{width:44px;flex:none}.xg .chips{overflow-x:auto}}
+
+/* cart drawer and skin video */
+.cartdrawer{position:fixed;inset:0;z-index:90;display:none}
+.cartdrawer.on{display:block}
+.cartdrawer .cbg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.cartdrawer aside{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;animation:cin .2s ease}
+@keyframes cin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.chead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.chead button{border:0;background:none;font-size:26px;line-height:1;padding:0 4px}
+.cbody{flex:1;overflow:auto;padding:6px 18px}
+.cfoot{padding:14px 18px 18px;border-top:1px solid var(--line)}
+.cadded{background:var(--tip-bg);border:1px solid #d6dca3;padding:8px 10px;border-radius:4px;font-size:13px;margin:8px 0}
+.citem{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.citem .cq{width:34px;height:34px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;font-weight:600}
+.citem .ca{text-align:right}
+.citem .ca button{display:block;margin:4px 0 0 auto;border:0;background:none;padding:0;font-size:11px;text-decoration:underline;color:var(--ink-3)}
+.crow{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:4px}
+.vidbox{max-width:720px;padding:0 18px 18px}
+.vidbox .chead{padding:14px 0;margin-bottom:12px}
+.vstage{position:relative;aspect-ratio:16/9;background:#f1efea;border-radius:4px;overflow:hidden;cursor:pointer}
+#vidPh{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+#vidPh .ph{height:100%}
+#vidSheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;mix-blend-mode:soft-light}
+.vtag{position:absolute;top:10px;left:10px;background:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px}
+.vcap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-size:13px;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.vctl{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12px}
+.vctl button{width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:12px;flex:none}
+.vtrack{flex:1;height:6px;background:#e3e3e3;border-radius:3px;cursor:pointer;overflow:hidden}
+.vtrack i{display:block;height:100%;background:var(--ink);width:0}
+@media(max-width:760px){.xbar .h2{width:100%}.xg{width:100%;align-items:flex-start}.xg>span{line-height:32px}.xg .chips{flex-wrap:wrap;gap:6px;overflow:visible}.xg .chip,.xg .chip:first-child,.xg .chip:last-child{margin:0;border-radius:3px}}
+
 </style>
 </head>
 <body>
 
-<div class="announce">Free domestic shipping on all orders $250+ &nbsp;|&nbsp; Order processing time: 1–5 days</div>
 <header class="hdr">
   <button class="logo" onclick="monoTap()" aria-label="District Leathers"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M11 6 V48 H31" fill="none" stroke="#fff" stroke-width="6"/><path d="M23 6 H31 a19 19 0 0 1 0 38 M23 6 V22" fill="none" stroke="#fff" stroke-width="6"/></svg><span><span class="w1">DISTRICT</span><br><span class="w2">LEATHERS</span></span></button>
   <nav class="nav"><a href="#product" onclick="go('product');return false">Shop</a><a href="#" onclick="return false">Leather Buying Guide</a><a href="#" onclick="return false">Reviews</a><a href="#" onclick="return false">Book an appointment</a><a href="#" onclick="return false">About us</a></nav>
-  <div class="icons"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="cart" onclick="emptyCart()" title="Tap to empty the cart" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></span></div>
+  <div class="icons"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="cart" onclick="openCart()" title="Cart" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></span></div>
 </header>
 
 <main class="wrap">
@@ -837,8 +877,7 @@ body.p-first .fitrow{grid-template-columns:1fr}
   <div class="toolbar"><button class="back" onclick="go('fitting')">‹</button><span class="t">Exotic skins · alligator · crocodile · caiman</span><span class="ld">LD</span></div>
   <div class="frame hidesgrid">
     <div>
-      <div class="hero" style="margin-bottom:10px"><div><h2 class="h2">Exotic skins</h2><div class="muted">Every photo is the exact skin that ships. Pick it like you pick clothes.</div></div><div class="chips" id="xSort"></div></div>
-      <div class="chips" id="xFilter" style="margin-bottom:8px"></div><div class="chips" id="xBelly" style="margin-bottom:12px"></div>
+      <div class="xbar"><h2 class="h2">Exotic skins<i class="tip l d" tabindex="0" data-tip="Every photo is the exact skin that ships. Pick it like you pick clothes.">i</i></h2><div class="xg"><span>Type</span><div class="chips" id="xFilter"></div></div><div class="xg"><span>Belly</span><div class="chips" id="xBelly"></div></div><div class="xg"><span>Sort</span><div class="chips" id="xSort"></div></div></div>
       <div class="xgrid" id="xGrid"></div>
       <a href="#" class="stafflink" onclick="go('upload');return false">District staff: add a skin ›</a>
     </div>
@@ -911,6 +950,12 @@ body.p-first .fitrow{grid-template-columns:1fr}
 
 <div class="toast" id="toast"></div>
 
+<div class="cartdrawer" id="cartDrawer"><div class="cbg" onclick="closeCart()"></div><aside><div class="chead"><b>Your cart</b><button onclick="closeCart()" aria-label="Close">×</button></div><div class="cbody" id="cartBody"></div><div class="cfoot" id="cartFoot"></div></aside></div>
+<div class="modal" id="vidModal" onclick="if(event.target===this)Vid.close()"><div class="box vidbox"><div class="chead"><b id="vidTitle"></b><button onclick="Vid.close()" aria-label="Close">×</button></div>
+  <div class="vstage" onclick="Vid.set(!Vid.play)"><div id="vidPh"></div><div id="vidSheen"></div><span class="vtag">Sample video · 30 sec</span><span class="vcap" id="vidCap"></span></div>
+  <div class="vctl"><button id="vidBtn" onclick="Vid.set(!Vid.play)" aria-label="Play or pause">▶</button><div class="vtrack" onclick="Vid.seek(event)"><i id="vidBar"></i></div><span id="vidTime">0:00 / 0:30</span></div>
+  <div class="muted small" style="margin-top:10px">The showroom films each skin the same way: full skin, scales up close, finish under light. Approx. scale.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn auto" onclick="Vid.close();addSkinFromVideo()">Add this skin to cart</button><button class="btn ghost auto" onclick="toast('Request sent. The showroom films this skin again the same day.')">Ask for another angle</button></div></div></div>
 <div class="modal" id="setup">
   <div class="box">
     <h2 class="h2">Live preview setup</h2>
@@ -996,8 +1041,15 @@ function livePhoto(dataUrl,extra=''){return `<div class="ph live ${extra}"><div 
 function swatch(hex,on,title){return `<button class="sw${on?' on':''}" title="${title||''}" aria-label="${title||''}">${photo('hide',hex)}</button>`;}
 function dots(n){return '<span class="drapebar">'+[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')+'</span>';}
 function drapeWord(n){return n<=2?'structured':n>=4?'fluid':'medium';}
-function addCart(n,what,amt){S.cart+=n;S.cartTotal+=(+amt||0);$('cartN').textContent=S.cart;toast(`Added ${n} × ${what} to cart`);}
-function emptyCart(){if(!S.cart)return;S.cart=0;S.cartTotal=0;$('cartN').textContent=0;toast('Cart emptied');}
+function addCart(n,what,amt){S.items=S.items||[];S.items.push({n,what,amt:+amt||0});cartSync();openCart(true);}
+function cartSync(){const it=S.items||[];S.cart=it.reduce((a,x)=>a+x.n,0);S.cartTotal=it.reduce((a,x)=>a+x.amt,0);$('cartN').textContent=S.cart;}
+function emptyCart(){S.items=[];cartSync();renderCart();}
+function cartDel(i){S.items.splice(i,1);cartSync();renderCart();}
+function openCart(added){renderCart(added);$('cartDrawer').classList.add('on');}
+function closeCart(){$('cartDrawer').classList.remove('on');}
+function renderCart(added){const it=S.items||[],t=S.cartTotal;
+  $('cartBody').innerHTML=(added?'<div class="cadded">✓ Added to your cart</div>':'')+(it.length?it.map((x,i)=>{const p=x.what.split(' · ');return `<div class="citem"><span class="cq">${x.n}</span><div><b>${p[0]}</b><div class="muted">${p.slice(1).join(' · ')}</div></div><div class="ca"><b>${x.amt?money(x.amt):''}</b><button onclick="cartDel(${i})" aria-label="Remove">Remove</button></div></div>`;}).join(''):'<div class="muted" style="padding:30px 0;text-align:center">Your cart is empty.</div>');
+  $('cartFoot').innerHTML=it.length?`<div class="crow"><span>Subtotal · ${S.cart} item${S.cart>1?'s':''}</span><b>${money(t)}</b></div><div class="crow small ${t>=250?'ok':'muted'}"><span>${t>=250?'✓ Free domestic shipping':'Add '+money(250-t)+' more for free shipping'}</span></div><button class="btn" style="width:100%;margin-top:10px" onclick="toast('Checkout continues in the store checkout')">Check out · ${money(t)}</button><div style="display:flex;justify-content:space-between;margin-top:10px"><a href="#" class="asklink" style="margin:0" onclick="closeCart();return false">Keep shopping</a><a href="#" class="asklink" style="margin:0" onclick="emptyCart();return false">Empty cart</a></div>`:`<button class="btn" style="width:100%" onclick="closeCart()">Keep shopping</button>`;}
 function chips(id,items,cur,on){const el=$(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>on(v);el.appendChild(b);});}
 function imgFor(kind,leatherKey){const L=LEATHERS[leatherKey];if(kind==='pants'&&L.drape<=2)return 'pantscow';return GARMENTS[kind].img;}
 /* viewer: garments on a model (front/back), upholstery as product shots */
@@ -1442,9 +1494,9 @@ function exoSum(){const sel=EXO.filter(x=>X.sel.has(x.id));const tot=sel.reduce(
     <div class="spacer"></div><button class="btn ghost" onclick="toast('Opens District\'s appointment page for a FaceTime call')">See them live on FaceTime</button>
     <div class="muted" style="margin-top:8px">Ships from ${DISTRICT.addr}. Each skin is one of a kind: when it sells, it leaves the site.</div>`;}
 function renderExotics(){
-  chips('xFilter',[['all','All exotics'],['alligator','Alligator'],['nile','Nile Crocodile'],['caiman','Caiman'],['sale','On sale']],X.f,v=>{X.f=v;renderExotics();});
-  chips('xSort',[['size','Sort: size'],['price','Price']],X.sort,v=>{X.sort=v;renderExotics();});
-  chips('xBelly',[['any','Any belly width'],['s','Under 40 cm'],['l','40 cm and up']],X.b,v=>{X.b=v;renderExotics();});
+  chips('xFilter',[['all','All'],['alligator','Alligator'],['nile','Nile Crocodile'],['caiman','Caiman'],['sale','On sale']],X.f,v=>{X.f=v;renderExotics();});
+  chips('xSort',[['size','Size'],['price','Price']],X.sort,v=>{X.sort=v;renderExotics();});
+  chips('xBelly',[['any','Any'],['s','Under 40 cm'],['l','40 cm +']],X.b,v=>{X.b=v;renderExotics();});
   $('xGrid').innerHTML=exoList().map(x=>{const on=X.sel.has(x.id);return `<div class="xc${on?' on':''}${x.made?' made':''}"><button class="ck" onclick="exoToggle('${x.id}')" aria-label="Select">${on?'✓':''}</button><div class="xi" onclick="openSkin('${x.id}')">${exoPhoto(x)}${x.made?'':`<span class="one">${EXO_PHOTOS[x.id]?'photo 1×1':'sample photo'}</span>`}</div><div class="xn" onclick="openSkin('${x.id}')">${x.name}</div><div class="muted">${x.belly?x.belly+' cm belly · Skin':(x.note||'Skin')}</div><div class="xp">${x.from?'from ':''}${money(x.price)}${x.was?` <s>${money(x.was)}</s>`:''}</div>${x.only?'<div class="warn small">Only 1</div>':''}</div>`;}).join('');
   $('xSum').innerHTML=`<p class="lbl">Your selection</p><div class="card">${exoSum()}</div>`;}
 const MOLDS={wallet:{name:'Wallet',p:[['OUTER',21,9.5],['POCKET',10,8.5],['POCKET',10,8.5]]},hobo:{name:'Hobo bag',p:[['FRONT',32,28],['BACK',32,28],['STRAP',55,4]]},moto:{name:'Moto jacket L',p:[['FRONT',30,62],['FRONT',30,62],['BACK',56,66],['SLEEVE',24,64],['SLEEVE',24,64]]}};
@@ -1462,7 +1514,21 @@ function skinCheck(){const B=Board.list.skinBoard,el=$('skinFit');if(!B||!el)ret
   const names=[...new Set(B.pieces.map(p=>p.label.toLowerCase()))].join(', ');
   el.className='fitline '+(off.length||onMark.length?'bad':'good');
   el.innerHTML=off.length||onMark.length?`${off.length?`✗ Off the skin: ${[...new Set(off)].join(', ')}. `:''}${onMark.length?`✗ On a natural mark: ${[...new Set(onMark)].join(', ')}. `:''}Move the piece${X.mold==='moto'?' or add matching skins below':''}.`:`✓ Your pattern fits: ${names} · approx.`;}
-function skinVideo(){const x=EXO.find(e=>e.id===X.cur);toast('Request sent. The showroom films a 30-second video of this skin the same day.');Chat.lastVideo=x.short;}
+const Vid={t:0,play:false,raf:0,last:0,
+  open(){const x=EXO.find(e=>e.id===X.cur);$('vidTitle').textContent=x.short;$('vidPh').innerHTML=exoPhoto(x);this.t=0;$('vidModal').classList.add('on');this.set(true);Chat.lastVideo=x.short;},
+  close(){this.set(false);$('vidModal').classList.remove('on');},
+  set(p){this.play=p;$('vidBtn').textContent=p?'❚❚':'▶';cancelAnimationFrame(this.raf);if(p){this.last=performance.now();const f=n=>{this.t=(this.t+(n-this.last)/1000)%30;this.last=n;this.draw();this.raf=requestAnimationFrame(f);};this.raf=requestAnimationFrame(f);}},
+  seek(e){const r=e.currentTarget.getBoundingClientRect();this.t=Math.max(0,Math.min(29.9,(e.clientX-r.left)/r.width*30));this.draw();},
+  draw(){const t=this.t,e=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),L=(a,b,u)=>a+(b-a)*e(Math.max(0,Math.min(1,u)));let sc,tx,ty=0,cap;
+    if(t<6){sc=L(1,1.25,t/6);tx=0;cap='Full skin';}
+    else if(t<9){sc=L(1.25,2.6,(t-6)/3);tx=L(0,30,(t-6)/3);cap='Head and jaw';}
+    else if(t<19){sc=2.6;tx=L(30,-30,(t-9)/10);cap=t<14?'Belly scales, up close':'Tail and edges';}
+    else if(t<25){sc=L(2.6,3.4,(t-19)/3);tx=L(-30,0,(t-19)/3);ty=L(0,6,(t-19)/6);cap='Grain and finish under showroom light';}
+    else{sc=L(3.4,1,(t-25)/5);tx=0;ty=L(6,0,(t-25)/5);cap='Full skin';}
+    $('vidPh').style.transform=`scale(${sc}) translate(${tx}%,${ty}%)`;$('vidSheen').style.backgroundPosition=`${(t*23)%300-100}% 0`;
+    $('vidCap').textContent=cap;$('vidBar').style.width=(t/30*100)+'%';const s=Math.floor(t);$('vidTime').textContent=`0:${String(s).padStart(2,'0')} / 0:30`;}};
+function skinVideo(){Vid.open();}
+function addSkinFromVideo(){const x=EXO.find(e=>e.id===X.cur);addCart(1,x.short,x.price);}
 function renderSkin(){const x=EXO.find(e=>e.id===X.cur);const W=1000,H=560;const belly=x.belly||40,upc=190/belly;
   $('skinTitle').textContent='Exotic skin · '+x.species;
   $('skinSum').innerHTML=`<span class="sw on" style="background:${x.hex}"></span><b>${x.name}</b><span class="sep">|</span><span>Skin</span>${x.belly?`<span class="sep">|</span><span>${x.belly} cm belly</span>`:''}`;
@@ -1482,7 +1548,7 @@ function renderSkin(){const x=EXO.find(e=>e.id===X.cur);const W=1000,H=560;const
     <table class="t sheet">${row('Species',x.species)}${row('CITES tag',tc)}${row('Origin',tc)}${row('Tannery',tc)}${row('Belly · length',(x.belly?x.belly+' cm':'—')+' · '+tc)}${row('Grade · marks',tc+(x.mark?' · 1 mark':''))}</table>
     <div class="muted" style="margin-top:6px">Sizes and fit are approximate. Ask for a video to be sure.</div></div>
     <div class="spacer"></div><button class="btn" onclick="addCart(1,'${x.short}',${x.price})">Add this skin to cart</button>
-    <div class="spacer"></div><button class="btn ghost" onclick="skinVideo()">Get a 30-second video of this skin</button>
+    <div class="spacer"></div><button class="btn ghost" onclick="skinVideo()">▶ Watch the 30-second video</button>
     <a href="#" class="asklink" onclick="Chat.open();return false">Questions? Ask District</a>
     <div class="muted" style="margin-top:8px">Outside the US, alligator and crocodile ship with a CITES export permit, so allow extra time.</div>`;
   const match=EXO.filter(e=>e.type===x.type&&!e.made).sort((a,b)=>(a.id===x.id?-1:b.id===x.id?1:Math.abs((a.belly||belly)-belly)-Math.abs((b.belly||belly)-belly)));
